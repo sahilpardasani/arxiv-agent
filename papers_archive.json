@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-13T23:20:16.448709",
+  "last_updated": "2026-12-14T22:53:34.873709",
   "dates": {
     "2026-12-08": {
       "count": 54,
@@ -10978,6 +10978,60 @@
         }
       ],
       "updated_at": "2026-12-13T23:20:16.448704"
+    },
+    "2026-12-13": {
+      "count": 1,
+      "papers": [
+        {
+          "paper": {
+            "title": "Generation in the Limit as a Criterion of Scientific Success",
+            "arxiv_id": "2612.20321v1",
+            "authors": [
+              "Brett Mullins"
+            ],
+            "published": "2026-12-13T00:13:22Z",
+            "updated": "2026-12-13T00:13:22Z",
+            "summary": "Generative models are judged to be learning, rather than reproducing their training data, when their outputs are valid and novel; Kleinberg and Mullainathan's generation in the limit idealizes this standard for the task of learning a formal language. We ask what it amounts to as a criterion of success for generative AI in science. In the topological framework of formal learning theory, generation is dual to the well-studied criterion of identification in the limit: identification seeks conjectures at least as strong as the true answer, generation seeks verifiable predictions at least as weak. Novelty in generation admits two readings: a prediction may be merely unobserved, or not entailed by the evidence. Only the second, logical novelty, commits a generator to predictions the evidence does not guarantee, and unlike the first it is insensitive to how evidence is labeled. Logical generation and identification are independent in general; however, on binary (yes/no) questions the former implies the latter.",
+            "categories": "cs.LG",
+            "comment": "Appeared at NeurIPS 2026 AI & Scientific Knowledge Workshop"
+          },
+          "analysis": {
+            "problem_statement": "The paper defines and analyzes 'generation in the limit' as a formal criterion for scientific success in generative AI, distinguishing it from identification in the limit and clarifying the role of logical novelty.",
+            "bottleneck_addressed": "Theoretical ambiguity in evaluating whether generative models are learning novel scientific insights versus merely reproducing training data.",
+            "executive_summary": "This work provides a topological framework to rigorously define when a generative model is successfully learning science, rather than just memorizing. It establishes that logical novelty, where predictions are not entailed by evidence, is the critical metric for scientific generation, and proves that for binary questions, logical generation implies identification in the limit.",
+            "key_metrics": {
+              "primary_metric": "Theoretical independence and implication relationships between logical generation and identification in the limit.",
+              "metric_value": "N/A (Theoretical paper)",
+              "baseline": "Kleinberg and Mullainathan's generation in the limit idealization.",
+              "improvement_percentage": "N/A"
+            },
+            "technical_breakdown": {
+              "method": "Utilizes the topological framework of formal learning theory to dualize identification in the limit (seeking strong conjectures) with generation in the limit (seeking weak, verifiable predictions).",
+              "architecture": "Conceptual framework based on formal language learning theory, distinguishing between 'unobserved' novelty and 'logical' novelty (not entailed by evidence).",
+              "implementation_details": "Analyzes the logical properties of generators, specifically proving that logical generation and identification are independent in general but that logical generation implies identification on binary (yes/no) questions.",
+              "code_complexity": "N/A (Theoretical analysis)"
+            },
+            "relevance_tags": [
+              "Formal Learning Theory",
+              "Generative AI",
+              "Scientific Discovery",
+              "Logical Novelty",
+              "Topological Framework"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-14T22:53:33.864220",
+          "conference_info": {
+            "conference": "NeurIPS",
+            "year": "2026",
+            "comment": "Appeared at NeurIPS 2026 AI & Scientific Knowledge Workshop",
+            "raw_comment": "Appeared at NeurIPS 2026 AI & Scientific Knowledge Workshop",
+            "category": "General ML/AI",
+            "rank": "A+"
+          }
+        }
+      ],
+      "updated_at": "2026-12-14T22:53:34.873707"
     }
   }
 }
