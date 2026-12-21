@@ -1,1091 +1,421 @@
 {
-  "last_updated": "2026-12-17T23:19:40.392499",
-  "total_papers": 21,
+  "last_updated": "2026-12-20T23:13:46.117582",
+  "total_papers": 8,
   "papers": [
     {
       "paper": {
-        "title": "CloudCLIP: Leveraging Point Clouds for Geolocalization of Images",
-        "arxiv_id": "2612.28410v1",
+        "title": "Factored Q-Chunking",
+        "arxiv_id": "2612.30343v1",
         "authors": [
-          "Noah Oberweis",
-          "Beltran Fiz",
-          "Radu State"
+          "Zecheng Zhu",
+          "Hongze Yu",
+          "Stephen James"
         ],
-        "published": "2026-12-17T11:07:05Z",
-        "updated": "2026-12-17T11:07:05Z",
-        "summary": "Image geo-localization has been studied extensively with deep learning. While recent methods nearly saturate retrieval benchmarks when the query is a panoramic image, performance on non-panoramic, ground-level queries still lags behind. We attribute this gap partly to appearance, lighting, and seasonal variations inherent to 2D imagery. We investigate whether 3D LiDAR point clouds, whose geometry is less sensitive to such nuisances, offer a more robust geo-localization target.   We introduce CloudCLIP, a contrastive image-to-point-cloud retrieval framework for ground-level geo-localization, and construct a country-wide multimodal benchmark over Luxembourg ($\\approx 2,600 \\text{km}^2$), with a city subset (Luxembourg City, $\\approx 43\\text{km}^2$), pairing ground images with airborne LiDAR scans and satellite imagery at city and country scales. We evaluate retrieval against LiDAR galleries of varying patch sizes and satellite-image baselines under held-out in-domain and cross-domain query sets. Building on this, we introduce TriCLIP, which uses point clouds as a shared geometric anchor between ground and satellite views, enabling auxiliary multimodal training. Across six patch configurations at two geographic scales, we find that point-cloud retrieval is strongest at fine granularity: at $50$ \\,m patches it raises R@1 from $3.7\\%$ to $5.5\\%$ and cuts the median localization error from $1191$\\,m to $420$\\,m relative to a fine-tuned satellite baseline, whereas the satellite gallery retains an advantage at country scale. Increasing the point budget and batch size narrows that gap, and the tri-modal variant improves zero-shot cross-domain retrieval from $0.9\\%$ to $6.9\\%$ R@1 at $1000$ \\,m patches, on par with a fine-tuned satellite baseline. Code, training scripts, and dataset construction tools are available at https://gitlab.com/uniluxembourg/snt/sedan/papers/CloudCLIP",
-        "categories": "cs.CV",
-        "comment": "accepted in WACV 2027"
+        "published": "2026-12-18T09:10:31Z",
+        "updated": "2026-12-18T09:10:31Z",
+        "summary": "Reinforcement learning (RL) from demonstrations can teach robots long-horizon manipulation skills despite sparse rewards. Q-chunking, a simple and effective recipe for this setting, has the policy output a short sequence (a chunk) of future actions and scores the whole chunk with one critic. However, it commits every joint of the robot to the same chunk, even though many robots combine parts that act on different time scales, such as a mobile base carrying two arms, or an arm carrying a dexterous hand. Letting some joints re-plan mid-chunk breaks value learning, because a critic over the full chunk then scores actions that are never executed. We propose Factored Q-Chunking (FQC), which commits a slow part of the action for the full chunk, re-plans a fast part halfway through, and gives each part its own critic that scores exactly the actions that part executes. FQC selects actions by ranking candidates with these critics; since ranking is itself the largest single step over released Q-chunking, we compare with a single critic that ranks the same candidates. Against it, FQC improves online fine-tuning on DexJoCo (arm and hand; pooled success 0.231 to 0.327), is on par on BiGym (base and two arms; 0.440 and 0.480), and succeeds in 40 of 60 episodes against 28 on a real humanoid arm with a dexterous hand. Ablations show that matching each critic to what is actually executed is essential.",
+        "categories": "cs.RO",
+        "comment": "Accepted to ICLR 2027"
       },
       "analysis": {
-        "problem_statement": "How to improve the robustness of ground-level image geo-localization against appearance, lighting, and seasonal variations by leveraging the geometric stability of 3D LiDAR point clouds.",
-        "bottleneck_addressed": "Sensitivity of 2D visual features to environmental nuisances (lighting, season, weather) which degrades retrieval performance for non-panoramic, ground-level queries.",
-        "executive_summary": "This paper addresses the performance gap in geo-localization for ground-level images by introducing a contrastive framework that aligns 2D images with 3D LiDAR point clouds, which are more invariant to visual nuisances. It contributes a country-scale multimodal benchmark and demonstrates that fine-grained point cloud retrieval significantly reduces localization error compared to satellite baselines, while a tri-modal variant enhances cross-domain generalization.",
+        "problem_statement": "Standard Q-chunking fails in multi-scale robotic systems because it forces all joints to commit to a single action chunk, preventing faster-acting components from re-planning mid-chunk without breaking value learning.",
+        "bottleneck_addressed": "Temporal mismatch in action commitment for heterogeneous robotic systems with components operating on different time scales.",
+        "executive_summary": "This paper addresses a critical limitation in imitation learning for complex, multi-limb robots by decoupling the planning horizon for slow and fast joints. By introducing separate critics for each action factor, it enables mid-chunk re-planning for dexterous or mobile components without corrupting the value function, thereby improving sample efficiency and success rates in long-horizon manipulation tasks.",
         "key_metrics": {
-          "primary_metric": "Retrieval Recall@1 (R@1) and median localization error at 50m patch granularity",
-          "metric_value": "R@1 increased from 3.7% to 5.5%; median error reduced from 1191m to 420m",
-          "baseline": "Fine-tuned satellite image baseline",
-          "improvement_percentage": "Approximately 48.6% relative improvement in R@1 (5.5/3.7 - 1)"
+          "primary_metric": "Pooled success rate on DexJoCo benchmark",
+          "metric_value": "0.327",
+          "baseline": "Single critic ranking the same candidates (0.231)",
+          "improvement_percentage": "41.6%"
         },
         "technical_breakdown": {
-          "method": "Contrastive image-to-point-cloud retrieval (CloudCLIP) and tri-modal alignment (TriCLIP) using point clouds as a geometric anchor between ground and satellite views.",
-          "architecture": "Dual-encoder framework for image and point cloud embeddings, extended to a tri-modal setup incorporating satellite imagery for auxiliary training.",
-          "implementation_details": "Construction of a Luxembourg-wide benchmark pairing ground images with airborne LiDAR and satellite data; evaluation across six patch configurations at city and country scales; use of held-out in-domain and cross-domain query sets.",
-          "code_complexity": "Requires processing of large-scale 3D LiDAR data and multi-modal alignment; computational cost increases with point budget and batch size, though these factors are noted to narrow the performance gap with satellite baselines."
+          "method": "Factored Q-Chunking (FQC) splits the action space into slow and fast components. The slow component is committed for the full chunk duration, while the fast component is re-planned halfway through. Distinct critics score the specific actions executed by each component, ensuring value consistency.",
+          "architecture": "Dual-critic architecture where one critic evaluates the slow action sequence and another evaluates the fast action sequence. Action selection is performed by ranking candidate actions using these respective critics.",
+          "implementation_details": "The method relies on ranking candidates with the factored critics rather than a single monolithic critic. It specifically targets the mismatch between committed actions and executed actions in standard Q-chunking.",
+          "code_complexity": "Increases computational overhead due to the ranking step and maintenance of multiple critics, but the paper notes that ranking is the largest single step in released Q-chunking, implying the additional cost is manageable relative to the baseline."
         },
         "relevance_tags": [
-          "Geo-localization",
-          "Point Clouds",
-          "Contrastive Learning",
-          "Multimodal Learning",
-          "LiDAR"
+          "Reinforcement Learning",
+          "Robotics",
+          "Imitation Learning",
+          "Multi-scale Control"
         ],
         "confidence": "high"
       },
-      "analyzed_at": "2026-12-17T23:15:39.183863",
+      "analyzed_at": "2026-12-20T23:10:54.437543",
       "conference_info": {
-        "conference": "WACV",
+        "conference": "ICLR",
         "year": "2027",
-        "comment": "accepted in WACV 2027",
-        "raw_comment": "accepted in WACV 2027",
-        "category": "Computer Vision",
-        "rank": "A"
+        "comment": "Accepted to ICLR 2027",
+        "raw_comment": "Accepted to ICLR 2027",
+        "category": "General ML/AI",
+        "rank": ""
       }
     },
     {
       "paper": {
-        "title": "Compress What You Can't Predict: Compressing Long Fixed-Camera Videos with a Learned Scene Prior",
-        "arxiv_id": "2612.27955v1",
+        "title": "ForceWorld: A Force World Simulator with Visual and Force Feedback",
+        "arxiv_id": "2612.30334v1",
         "authors": [
-          "Finn Eitreim",
-          "Konnor Kooi",
-          "Sean Allesina-McGrory",
-          "Scott Wehrwein"
+          "Yefei Chen",
+          "Yaxuan Li",
+          "Zhongyi Zhou",
+          "Junjie Wen",
+          "Jinming Li",
+          "Minjie Zhu",
+          "Yaxin Peng",
+          "Chaomin Shen",
+          "Yichen Zhu"
         ],
-        "published": "2026-12-17T05:39:51Z",
-        "updated": "2026-12-17T05:39:51Z",
-        "summary": "We study a restricted case of video compression, focusing on long, fixed-camera streams such as those captured by webcams and security cameras. When captured over long periods of time, these streams have unique redundancies and predictable structure not shared by general videos, which have been the focus of most recent compression research. In this work, we propose a generative scene prior, available to both the encoder and decoder, that predicts appearance based on diurnal and seasonal trends, leaving the compressed bitstream free to represent only less predictable phenomena. We show that straightforwardly integrating our learned prior into a traditional codec (H.266/VVC) by encoding only the residual at I-frames yields an average BD-rate improvement of 55.7% over the H.266/VVC baseline when compressing video from within the training timespan. Our work highlights the potential for compression efficiency gains on this class of video streams.",
-        "categories": "cs.CV",
-        "comment": "Accepted to WACV 2027. 20 pages, 12 figures, 13 tables, including supplementary material"
+        "published": "2026-12-18T09:05:15Z",
+        "updated": "2026-12-18T09:05:15Z",
+        "summary": "Many existing world models focus on predicting future visual observations conditioned on robot actions. In contact-rich manipulation, however, distinct physical outcomes can appear visually similar. In such cases, force signals can provide key information about how the robot interacts with its environment. Therefore, we present ForceWorld, an action-conditioned world simulator that provides visual and force feedback to support closed-loop rollouts and evaluation of force-aware policies. Built on a pretrained video diffusion transformer, ForceWorld jointly denoises video and force representations to generate multi-view RGB observations and external joint-torque. To capture evolving contact conditions and their dependence on robot actions, we therefore augment framewise torque embeddings with a temporal encoder and directly modulate torque denoising with action inputs. Across four real-world contact-rich manipulation tasks, ForceWorld reduces high-load torque prediction RMSE by 26.6% compared with TACO, while also outperforming both evaluated video-prediction baselines. The predicted feedback enables closed-loop policy rollouts over minute-scale task horizons. This supports downstream policy evaluation, with success rates strongly correlated with those in real-world execution (Pearson r = 0.956).",
+        "categories": "cs.RO",
+        "comment": "Accepted by ICLR 2027"
       },
       "analysis": {
-        "problem_statement": "The paper addresses the inefficiency of general-purpose video codecs when compressing long-duration, fixed-camera video streams that exhibit strong temporal predictability due to diurnal and seasonal patterns.",
-        "bottleneck_addressed": "Redundancy in temporal data and lack of context-aware priors in standard video compression pipelines.",
-        "executive_summary": "This work demonstrates that integrating a learned generative scene prior into traditional codecs can significantly reduce bitrates for static camera feeds by predicting predictable environmental changes. By offloading the encoding of diurnal and seasonal trends to the prior, the bitstream only needs to represent unpredictable residuals, leading to substantial compression gains for surveillance and webcam applications.",
+        "problem_statement": "Existing visual world models fail to distinguish between physically distinct but visually similar contact-rich manipulation outcomes, lacking the force feedback necessary for accurate closed-loop policy evaluation.",
+        "bottleneck_addressed": "The lack of multimodal (visual and tactile/force) state prediction in world models, which limits the ability to simulate and evaluate force-aware robotic policies in contact-rich environments.",
+        "executive_summary": "ForceWorld addresses the critical gap in robotic simulation where visual similarity masks physical differences in contact-rich tasks. By jointly predicting video and joint torques, it enables high-fidelity closed-loop rollouts that correlate strongly with real-world success rates, thereby improving the reliability of offline policy evaluation.",
         "key_metrics": {
-          "primary_metric": "BD-rate improvement",
-          "metric_value": "55.7%",
-          "baseline": "H.266/VVC baseline",
-          "improvement_percentage": "55.7"
+          "primary_metric": "Reduction in high-load torque prediction RMSE",
+          "metric_value": "26.6% reduction",
+          "baseline": "TACO",
+          "improvement_percentage": "26.6"
         },
         "technical_breakdown": {
-          "method": "A generative scene prior, shared by both encoder and decoder, predicts video appearance based on time-of-day and season. The codec then encodes only the residual difference between the actual video and the prior's prediction at I-frames.",
-          "architecture": "Integration of a learned generative model (scene prior) with a traditional video codec (H.266/VVC).",
-          "implementation_details": "The prior predicts appearance using diurnal and seasonal trends. The encoder computes the residual between the input frame and the prior's prediction, encoding only this residual at I-frames.",
-          "code_complexity": "Not specified in the abstract; implies additional inference cost for the generative prior on both encoder and decoder sides, but significant bitrate savings."
+          "method": "Action-conditioned world simulator that jointly denoises video and force representations using a pretrained video diffusion transformer.",
+          "architecture": "Pretrained video diffusion transformer augmented with a temporal encoder for torque embeddings and direct action modulation for torque denoising.",
+          "implementation_details": "Uses framewise torque embeddings, multi-view RGB generation, and external joint-torque prediction; supports minute-scale closed-loop rollouts.",
+          "code_complexity": "High computational cost due to diffusion-based joint denoising of video and force signals, though specific training times are not provided."
         },
         "relevance_tags": [
-          "video compression",
-          "generative models",
-          "surveillance video",
-          "H.266/VVC",
-          "scene prior"
+          "World Models",
+          "Robotics",
+          "Diffusion Models",
+          "Force Feedback",
+          "Policy Evaluation"
         ],
         "confidence": "high"
       },
-      "analyzed_at": "2026-12-17T23:18:05.450939",
+      "analyzed_at": "2026-12-20T23:11:22.560019",
       "conference_info": {
-        "conference": "WACV",
+        "conference": "ICLR",
         "year": "2027",
-        "comment": "Accepted to WACV 2027. 20 pages, 12 figures, 13 tables, including supplementary material",
-        "raw_comment": "Accepted to WACV 2027. 20 pages, 12 figures, 13 tables, including supplementary material",
-        "category": "Computer Vision",
-        "rank": "A"
+        "comment": "Accepted by ICLR 2027",
+        "raw_comment": "Accepted by ICLR 2027",
+        "category": "General ML/AI",
+        "rank": ""
       }
     },
     {
       "paper": {
-        "title": "Zero-Shot Document Image Quality Assessment from a Vision-Language Model's Internal States",
-        "arxiv_id": "2612.27669v1",
+        "title": "Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation",
+        "arxiv_id": "2612.30279v1",
         "authors": [
-          "Gwang Gook Lee",
-          "Jay Mohta",
-          "Kenan Emir Ak",
-          "Yan Xu",
-          "Dimitrios Dimitriadis"
+          "Kevin Yang",
+          "Kanpat Vesessook",
+          "Aaron Zhang"
         ],
-        "published": "2026-12-17T00:10:25Z",
-        "updated": "2026-12-17T00:10:25Z",
-        "summary": "Document Image Quality Assessment (DIQA) estimates how readable a captured document page is. Existing methods score the image itself, with handcrafted features from the pixels, a quality regressor trained on labels, or a vision-language model (VLM) prompted to rate the image. Instead of scoring the image, we ask the model to read the page and judge the reliability of that transcription from the model's own internal signals as it generates it. We hypothesize that a VLM asked simply to transcribe a page already encodes how readable that page is. One normal transcription pass yields per-token output confidence, image attention, and layer-wise signals, each reduced to one score per image, with no quality head trained, no labels at inference, and no rating prompted. We evaluate on SmartDocQA, choosing every configuration on a small labeled development split and building the readability label from three current open-weight readers. Pooling all test images, the model's output confidence over its first 128 generated tokens reaches a Spearman correlation of 0.77, above the same model's prompted quality rating (0.45) and close to a frontier model's rating (0.73). An equal-weight average of four internal signals reaches 0.86. Across six open models, output confidence is the most stable signal (0.65 to 0.81). We also find that the OCR-accuracy label shipped with the benchmark was produced by OCR engines run when it was released in 2015, and every zero-shot method, ours and prompted ratings alike, scores low against it (SRCC 0.23 to 0.46). Current readers recover more than half of the text on pages the shipped label scores zero, so we re-ground the label on current readers.",
-        "categories": "cs.CV",
-        "comment": "10 pages, 1 figure, accepted to WVAQ in WACV 2027"
+        "published": "2026-12-18T08:17:18Z",
+        "updated": "2026-12-18T08:17:18Z",
+        "summary": "Vision-language models (VLMs) are increasingly used as reward models for robot manipulation, where they filter and rerank a policy's rollouts. They are typically evaluated on how well they separate successful rollouts from failed ones. Most failures in these evaluations are obvious, such as a dropped object, yet reward models are now often applied to policies that are already competent, where nearly every rollout ends close to success. To measure this setting, we find for each task in simulation how far the object can be moved before the task no longer counts as complete, and we create failures just past that limit (near-misses) and far beyond it (gross failures). We test thirteen judges on four LIBERO suites. Every functional judge is worse at telling successes from near-misses than from gross failures. This also holds for failures that a robot policy (OpenVLA) makes on its own, not only for the failures we create. In a blinded study, people shown the judges' own frames see the near-misses that judges miss on two of the three suites. On the third, near-misses are close to the limit of what the images show. When a judge picks the best of three rollouts, near-misses erase on average 30-61% of its advantage over picking at random, depending on the suite. We also create rollouts in which the object is moved but the task still succeeds. Judges score these lower than untouched successes, so their scores fall with displacement. Across the judges we test, near-miss accuracy varies more from task to task than from judge to judge, so a benchmark's score depends heavily on which tasks it includes. Fine-tuning on our near-misses helps on new tasks from the suites it was trained on but does not transfer reliably to an unseen suite. We recommend that reward-model benchmarks report near-miss accuracy separately and show how it varies with task difficulty.",
+        "categories": "cs.RO",
+        "comment": "Accepted to ICLR 2027. 45 pages, 9 figures. Code: https://github.com/Keviny2007/nearmiss"
       },
       "analysis": {
-        "problem_statement": "The paper addresses the challenge of estimating document image quality (readability) without requiring explicit quality labels, trained regressors, or prompted rating instructions by leveraging the internal states of Vision-Language Models during transcription.",
-        "bottleneck_addressed": "It addresses the bottleneck of data dependency and task specificity in quality assessment, eliminating the need for labeled quality datasets and specialized quality heads by utilizing zero-shot internal model signals.",
-        "executive_summary": "This work demonstrates that the internal confidence and attention mechanisms of VLMs during standard transcription tasks contain robust signals for image quality assessment. By shifting from explicit quality prompting to analyzing internal states, the method achieves higher correlation with readability than prompted ratings, offering a label-free, efficient approach to document quality evaluation.",
+        "problem_statement": "Vision-language models (VLMs) used as reward models for robot manipulation fail to distinguish between successful rollouts and near-miss failures, leading to unreliable policy optimization in competent agents.",
+        "bottleneck_addressed": "Evaluation and reliability of reward models in high-competence robotic manipulation scenarios where failure modes are subtle rather than catastrophic.",
+        "executive_summary": "This paper exposes a critical blind spot in current VLM-based reward models: they are poor at distinguishing near-misses from successes, a distinction vital for refining already-competent robot policies. By demonstrating that near-miss accuracy varies more by task than by model, the work highlights the need for more granular, task-specific benchmarking in robotic reinforcement learning.",
         "key_metrics": {
-          "primary_metric": "Spearman correlation (SRCC) with readability labels",
-          "metric_value": "0.86",
-          "baseline": "Prompted quality rating (0.45) and frontier model rating (0.73)",
-          "improvement_percentage": "91.1% improvement over prompted rating (0.45 to 0.86)"
-        },
-        "technical_breakdown": {
-          "method": "The method extracts per-token output confidence, image attention, and layer-wise signals from a single transcription pass of a VLM. These signals are reduced to a single score per image using pooling strategies, with an equal-weight average of four internal signals yielding the best performance.",
-          "architecture": "Utilizes existing open-weight Vision-Language Models (VLMs) without adding any quality-specific heads or modifying the model architecture. The system relies on the internal representations generated during the standard text generation process.",
-          "implementation_details": "Key techniques include extracting output confidence over the first 128 generated tokens, analyzing image attention maps, and re-grounding the readability label using three current open-weight readers instead of the outdated 2015 OCR-based labels provided in the SmartDocQA benchmark.",
-          "code_complexity": "Low computational overhead as it requires only a single inference pass for transcription. No training is required, and no additional parameters are introduced, making it highly efficient compared to training dedicated quality regressors."
-        },
-        "relevance_tags": [
-          "Document Image Quality Assessment",
-          "Vision-Language Models",
-          "Zero-Shot Learning",
-          "Internal Model States",
-          "OCR"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:10:08.950455",
-      "conference_info": {
-        "conference": "WACV",
-        "year": "2027",
-        "comment": "10 pages, 1 figure, accepted to WVAQ in WACV 2027",
-        "raw_comment": "10 pages, 1 figure, accepted to WVAQ in WACV 2027",
-        "category": "Computer Vision",
-        "rank": "A"
-      }
-    },
-    {
-      "paper": {
-        "title": "Consensus-Anchored Expansion for Noise-Resilient Re-ranking",
-        "arxiv_id": "2612.27849v1",
-        "authors": [
-          "Nischal Subedi",
-          "Cencheng Shen"
-        ],
-        "published": "2026-12-17T03:46:38Z",
-        "updated": "2026-12-17T03:46:38Z",
-        "summary": "Dense retrievers bridge vocabulary gaps but suffer from semantic drift, ranking topically similar passages that are not actually relevant to the query. Sparse retrievers like BM25 are generally less prone to such false positives but miss paraphrases. We observe that these failure modes are complementary, with relevant passages concentrated in regions where both retrievers score highly, while single-retriever confidence proves unreliable. Building on this insight, we propose AgreRank, a re-ranking method that leverages sparse-dense consensus for query expansion. AgreRank identifies anchor documents where both retrievers agree, expands the query through these verified anchors, and applies geometric gating to suppress drift from the original intent. On TREC Deep Learning 2021 and 2022, AgreRank improves over Dense+CE by 3.4-5.7% and over RRF+CE by 3.7-5.6% with the same retrieval and reranking models, achieving nDCG@10 of 0.706 and 0.627 with a lightweight 33M-parameter cross-encoder. These gains require no additional parameters or training, demonstrating that more effective use of retrieval signals offers a practical alternative to model scaling. This extended version adds a statistical analysis of sparse and dense agreement. We express consensus seeding as a joint upper-tail event of the empirical copula of the two retrievers and show that its enrichment for relevance factors into two likelihood ratios and a ratio of class-conditional dependences. We prove that selecting the candidate pool with one retriever attenuates the evidence that retriever carries within the pool, which accounts for the weaker enrichment observed on TREC than on a diagnostic corpus. We also bound the enrichment under the non-random missingness of TREC relevance judgments, and we relate the expansion and fusion steps to contaminated-mean estimation, von Mises-Fisher shrinkage and forecast combination.",
-        "categories": "cs.IR",
-        "comment": "24 pages. Extended version of a paper published at SIGIR 2026, with a statistical supplement. Code: https://github.com/Nischal1011/agrerank-retrieval"
-      },
-      "analysis": {
-        "problem_statement": "Dense retrievers suffer from semantic drift leading to false positives, while sparse retrievers miss paraphrases, resulting in unreliable single-retriever confidence for re-ranking.",
-        "bottleneck_addressed": "Retrieval precision and semantic drift in dense retrieval systems.",
-        "executive_summary": "This paper addresses the complementary failure modes of dense and sparse retrievers by leveraging their consensus to identify high-confidence anchor documents for query expansion. By using geometric gating to suppress drift, the method achieves significant performance gains without requiring additional model parameters or training, offering a scalable alternative to increasing model size.",
-        "key_metrics": {
-          "primary_metric": "nDCG@10 improvement over Dense+CE and RRF+CE baselines",
-          "metric_value": "0.706 (TREC DL 2021) and 0.627 (TREC DL 2022)",
-          "baseline": "Dense+CE and RRF+CE using the same retrieval and reranking models",
-          "improvement_percentage": "3.4-5.7% over Dense+CE and 3.7-5.6% over RRF+CE"
-        },
-        "technical_breakdown": {
-          "method": "AgreRank identifies anchor documents where sparse and dense retrievers agree, expands the query using these anchors, and applies geometric gating to maintain alignment with the original query intent.",
-          "architecture": "Hybrid retrieval pipeline combining sparse (BM25) and dense retrievers, followed by a consensus-based query expansion module and a lightweight 33M-parameter cross-encoder for re-ranking.",
-          "implementation_details": "Uses empirical copula analysis for consensus seeding, likelihood ratios for relevance enrichment, and relates expansion/fusion to contaminated-mean estimation and von Mises-Fisher shrinkage.",
-          "code_complexity": "No additional parameters or training required; leverages existing retrieval and reranking models with lightweight computational overhead for consensus identification and gating."
-        },
-        "relevance_tags": [
-          "Information Retrieval",
-          "Re-ranking",
-          "Hybrid Search",
-          "Query Expansion",
-          "Semantic Drift"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:19:39.389829",
-      "conference_info": {
-        "conference": "SIGIR",
-        "year": "2026",
-        "comment": "24 pages. Extended version of a paper published at SIGIR 2026, with a statistical supplement. Code: https://github.com/Nischal1011/agrerank-retrieval",
-        "raw_comment": "24 pages. Extended version of a paper published at SIGIR 2026, with a statistical supplement. Code: https://github.com/Nischal1011/agrerank-retrieval",
-        "category": "Data Mining & IR",
-        "rank": "A+"
-      }
-    },
-    {
-      "paper": {
-        "title": "FAIR-ALLOC: A Trajectory-Level Audit of Fairness in Feedback-Driven LLM Multi-Agent Allocation Systems",
-        "arxiv_id": "2612.28372v1",
-        "authors": [
-          "Mingjie Bi",
-          "Haiyan Feng",
-          "Yuqiao Du",
-          "Huacong Tang",
-          "Junjie Liao",
-          "Yipeng Kang",
-          "Fangwei Zhong",
-          "Zhou Ziheng"
-        ],
-        "published": "2026-12-17T10:45:54Z",
-        "updated": "2026-12-17T10:45:54Z",
-        "summary": "Large language model (LLM)-based multi-agent systems increasingly allocate resources, receive stakeholder feedback, and revise decisions over time. However, endpoint metrics such as final allocations or approval scores cannot reveal whether adaptation changes overall transfer, recipient composition, or the distributive norm being enacted. We introduce FAIR-ALLOC, a trajectory-level audit spanning 5 LLM backbones across 4 agent architectures with different moral profiles in two resource allocation games: Stakeholder-Feedback Negotiation examines allocation revision within episodes, while Fairness Learning traces adaptation over game cycles under feedback, sanctions, reflection, and history. It separately measures allocation plans comparing traditional equality and contribution alignment, as well as acceptance, redistribution, and moral-profile fidelity. We find that feedback does not produce a uniform fairness improvement: acceptance is consistently associated with contribution alignment across backbones, but not with equality. Aggregate outcomes are also insufficient, as recipient composition can change by 4-16 points while total transfer remains nearly constant. Finally, neither agent architecture nor moral profiles provide LLM backbone-invariant fairness guarantees; prompted priorities are not always enacted or retained. These results show that fairness in adaptive LLM-based multi-agent systems is a closed-loop behavioral property that must be audited over full decision trajectory.",
-        "categories": "cs.MA",
-        "comment": "AAAI 2027 AISI Track"
-      },
-      "analysis": {
-        "problem_statement": "Endpoint metrics in LLM-based multi-agent systems fail to capture whether feedback-driven adaptation actually enacts intended distributive fairness norms or merely shifts recipient composition without changing aggregate outcomes.",
-        "bottleneck_addressed": "The lack of trajectory-level observability and auditability for fairness properties in adaptive, closed-loop LLM agent systems.",
-        "executive_summary": "This paper addresses a critical gap in the deployment of LLM multi-agent systems by demonstrating that final-state metrics are insufficient for verifying fairness. It introduces a framework to audit the entire decision trajectory, revealing that feedback mechanisms do not uniformly improve fairness and that architectural or prompt-based guarantees are not invariant across different LLM backbones.",
-        "key_metrics": {
-          "primary_metric": "Recipient composition shift vs. total transfer stability",
-          "metric_value": "4-16 points change in recipient composition",
-          "baseline": "Aggregate outcomes (total transfer) which remain nearly constant",
+          "primary_metric": "Reduction in judge advantage over random selection when near-misses are present",
+          "metric_value": "30-61%",
+          "baseline": "Judge's advantage over random selection when only gross failures are present",
           "improvement_percentage": null
         },
         "technical_breakdown": {
-          "method": "Trajectory-level audit framework (FAIR-ALLOC) that measures allocation plans, acceptance, redistribution, and moral-profile fidelity over time.",
-          "architecture": "5 LLM backbones across 4 agent architectures with different moral profiles, tested in two games: Stakeholder-Feedback Negotiation and Fairness Learning.",
-          "implementation_details": "Separate measurement of equality vs. contribution alignment; tracking of adaptation over game cycles under feedback, sanctions, reflection, and history.",
-          "code_complexity": "Not specified in metadata; implies significant computational overhead due to multi-backbone, multi-architecture, and multi-cycle simulation."
+          "method": "The authors construct a benchmark by identifying the displacement threshold for task completion in simulation, then generating 'near-miss' failures just past this limit and 'gross' failures far beyond it. They evaluate 13 VLM judges on 4 LIBERO suites, comparing their ability to rank successes against near-misses versus gross failures.",
+          "architecture": "Evaluation framework utilizing existing VLMs as judges (e.g., OpenVLA for policy rollouts) within the LIBERO simulation environment.",
+          "implementation_details": "Creation of controlled failure datasets based on object displacement limits; blinded human study to validate judge errors; fine-tuning experiments to test transferability of near-miss discrimination.",
+          "code_complexity": "Not specified; primarily an empirical evaluation and benchmarking study with fine-tuning experiments."
         },
         "relevance_tags": [
-          "LLM Multi-Agent Systems",
-          "Algorithmic Fairness",
-          "Trajectory Auditing",
-          "Resource Allocation",
-          "Closed-Loop Behavior"
+          "Robotics",
+          "Reward Modeling",
+          "Vision-Language Models",
+          "Benchmarking",
+          "Reinforcement Learning"
         ],
         "confidence": "high"
       },
-      "analyzed_at": "2026-12-17T23:10:39.999717",
+      "analyzed_at": "2026-12-20T23:11:48.905392",
       "conference_info": {
-        "conference": "AAAI",
+        "conference": "ICLR",
         "year": "2027",
-        "comment": "AAAI 2027 AISI Track",
-        "raw_comment": "AAAI 2027 AISI Track",
+        "comment": "Accepted to ICLR 2027. 45 pages, 9 figures. Code: https://github.com/Keviny2007/nearmiss",
+        "raw_comment": "Accepted to ICLR 2027. 45 pages, 9 figures. Code: https://github.com/Keviny2007/nearmiss",
         "category": "General ML/AI",
         "rank": ""
       }
     },
     {
       "paper": {
-        "title": "Where Does the Alignment Lie? What Language Models and Reading Brains Actually Share",
-        "arxiv_id": "2612.28320v1",
+        "title": "Code as Policies via Geometry-Conditioned Branching and Evolution",
+        "arxiv_id": "2612.30258v1",
         "authors": [
-          "Maria K. Tzevelekou",
-          "Alexandros Barmperis",
-          "George K. Matsopoulos"
+          "Yuanlin Duan",
+          "Wensen Mao",
+          "He Zhu"
         ],
-        "published": "2026-12-17T10:11:32Z",
-        "updated": "2026-12-17T10:11:32Z",
-        "summary": "Language models can predict neural activity recorded during reading, and this is frequently interpreted as evidence that models and human brains process language in similar ways. However, prediction alone does not explain what is being shared. We therefore ask which model features are responsible for this predictive alignment, testing the question at the word level where semantic effects can be distinguished from sentence-level topic. We evaluate Pythia and Gemma-3 against word-level EEG recorded during natural reading (ZuCo 2.0), and use sparse autoencoders (SAEs) to decompose the observed alignment while applying confound controls, permutation tests, held-out validation, and a language-free baseline. Three main findings emerge. First, a position-and-word-rate baseline (PWR), containing no linguistic information, predicts EEG at least as well as every model we evaluate. Second, the band with the strongest raw score, beta2 (r = 0.19), loses 76% of its score after confound control, indicating that the apparent effect primarily reflects word position rather than linguistic processing. Third, the features that remain after all controls are structural: they correspond to sentence boundaries and grammatical function words, which are not explained by tokenization, and carry part of the score, since ablating them lowers it while ablating random features does not. Within Gemma-3, this structural component increases with model scale before reaching a plateau, but it never becomes semantic and never outperforms PWR. Thus, word-level EEG-LLM alignment is genuine and interpretable, but its content is structural rather than semantic, and it does not surpass a language-free baseline even for modern models.",
-        "categories": "cs.CL",
-        "comment": "Accepted at the NewInML Workshop at NeurIPS 2026"
+        "published": "2026-12-18T08:00:56Z",
+        "updated": "2026-12-18T08:00:56Z",
+        "summary": "Synthesizing robot-control programs from language requires geometric information that object poses alone do not provide, including functional directions and interaction locations. We introduce LOGIC, a geometry-conditioned policy synthesis framework that maps task instructions to a search space structured around geometric hypotheses and task-relevant control parameters. For each hypothesis, an LLM constructs an execution plan, identifies the parameters needed to carry it out, and generates parameterized control programs. Environment rollouts guide both parameter optimization and selection among hypothesis-conditioned programs. Execution feedback also refines the search space itself: failures guide revisions to the geometric hypotheses and task-relevant parameterizations that define subsequent policy candidates. New programs are then generated and optimized within this revised space. This combination of search-space construction, execution-based optimization, and feedback-driven refinement enables the synthesis of policies that compute end-effector poses and gripper commands without predefined task-level skill APIs. Experiments across manipulation and tool-use tasks, using both simulator-provided geometry and geometry estimated from RGB-D observations, show substantial improvements over code-as-policies and evolutionary baselines.",
+        "categories": "cs.RO",
+        "comment": "Accepted in ICLR 2027"
       },
       "analysis": {
-        "problem_statement": "The paper investigates which specific features of Large Language Models (LLMs) are responsible for their ability to predict neural activity during reading, challenging the assumption that this alignment reflects shared semantic processing.",
-        "bottleneck_addressed": "Interpretability and validity of neuro-symbolic alignment metrics, specifically distinguishing between genuine linguistic understanding and superficial structural or positional artifacts in brain-computer interface (BCI) and cognitive modeling research.",
-        "executive_summary": "This study demonstrates that the predictive alignment between LLMs and human EEG signals during reading is primarily driven by structural features (sentence boundaries, grammatical function words) rather than semantic content. It reveals that a simple language-free baseline based on word position and rate performs as well as or better than advanced models like Pythia and Gemma-3, undermining the common interpretation that LLMs share semantic processing mechanisms with the human brain.",
+        "problem_statement": "The paper addresses the challenge of synthesizing robot control programs from natural language instructions when object poses alone are insufficient to provide necessary geometric context like functional directions and interaction locations.",
+        "bottleneck_addressed": "Lack of geometric grounding in language-to-code policy synthesis for robotic manipulation",
+        "executive_summary": "This work bridges the gap between high-level language instructions and low-level robot control by introducing a geometry-conditioned search space that incorporates functional directions and interaction locations. By using execution feedback to refine both the search space and generated policies, it enables more robust and adaptable robot control without relying on predefined skill APIs.",
         "key_metrics": {
-          "primary_metric": "Reduction in predictive alignment score after confound control for the strongest frequency band (beta2)",
-          "metric_value": "76% loss of score",
-          "baseline": "Position-and-word-rate baseline (PWR) containing no linguistic information",
-          "improvement_percentage": "N/A (The paper shows a lack of improvement over the baseline; the 'improvement' is the identification of the artifact)"
+          "primary_metric": "Substantial improvements over code-as-policies and evolutionary baselines in manipulation and tool-use tasks",
+          "metric_value": "Not specified in the provided summary",
+          "baseline": "Code-as-policies and evolutionary baselines",
+          "improvement_percentage": "Not quantified in the provided summary"
         },
         "technical_breakdown": {
-          "method": "The authors evaluate LLMs (Pythia, Gemma-3) against word-level EEG data (ZuCo 2.0) and use sparse autoencoders (SAEs) to decompose model features. They apply rigorous confound controls, permutation tests, and held-out validation to isolate the contribution of structural vs. semantic features to the predictive alignment.",
-          "architecture": "Comparison of Pythia and Gemma-3 architectures against a language-free Position-and-Word-Rate (PWR) baseline. Sparse Autoencoders (SAEs) are used for feature decomposition.",
-          "implementation_details": "Word-level EEG analysis, SAE-based feature decomposition, confound control for word position, permutation testing, and ablation studies on structural features (sentence boundaries, function words) vs. random features.",
-          "code_complexity": "High computational cost due to the use of Sparse Autoencoders for feature decomposition and extensive permutation testing and ablation studies across multiple model scales."
+          "method": "LOGIC maps task instructions to a search space structured around geometric hypotheses and task-relevant control parameters. An LLM constructs execution plans, identifies necessary parameters, and generates parameterized control programs for each hypothesis. Environment rollouts guide parameter optimization and program selection, while execution feedback refines the search space itself.",
+          "architecture": "Geometry-conditioned policy synthesis framework with components for search-space construction, LLM-based plan and program generation, environment rollout for optimization, and feedback-driven refinement of geometric hypotheses and parameterizations.",
+          "implementation_details": "Uses LLMs to generate parameterized control programs based on geometric hypotheses. Employs environment rollouts for parameter optimization and selection. Iteratively refines the search space using execution feedback to guide revisions to geometric hypotheses and task-relevant parameterizations.",
+          "code_complexity": "Not specified in the provided summary"
         },
         "relevance_tags": [
-          "Neurosymbolic AI",
-          "Interpretability",
-          "EEG",
-          "Language Models",
-          "Cognitive Modeling"
+          "robotics",
+          "policy-synthesis",
+          "llm",
+          "geometric-grounding",
+          "manipulation"
         ],
-        "confidence": "high"
+        "confidence": "medium"
       },
-      "analyzed_at": "2026-12-17T23:11:04.431559",
+      "analyzed_at": "2026-12-20T23:12:15.851300",
       "conference_info": {
-        "conference": "NEURIPS",
-        "year": "2026",
-        "comment": "Accepted at the NewInML Workshop at NeurIPS 2026",
-        "raw_comment": "Accepted at the NewInML Workshop at NeurIPS 2026",
-        "category": "General ML/AI",
-        "rank": "A+"
-      }
-    },
-    {
-      "paper": {
-        "title": "Beyond Pixels: Hierarchical Prototype Reasoning for Efficient Few-Shot Whole-Slide Segmentation",
-        "arxiv_id": "2612.28313v1",
-        "authors": [
-          "Jiusong Ge",
-          "Qidong Liu",
-          "Mingzhao He",
-          "Ke Wang",
-          "Di Zhang",
-          "Chunze Yang",
-          "Lei Wu",
-          "Junbo Lu",
-          "Ye Li",
-          "Huazhu Fu",
-          "Chen Li",
-          "Zeyu Gao"
-        ],
-        "published": "2026-12-17T10:08:11Z",
-        "updated": "2026-12-17T10:08:11Z",
-        "summary": "Accurate tissue segmentation in whole-slide images (WSIs) is essential for quantitative pathological analysis, but obtaining dense annotations for gigapixel slides is prohibitively expensive. Few-shot segmentation can alleviate this burden, yet applying existing pixel-level methods to WSIs requires expensive sliding-window inference and provides limited modeling of slide-wide tissue organization. To address these challenges, we propose Patho-HPR^2, an efficient few-shot segmentation framework for complete WSIs. It replaces dense pixel-level inference with Hierarchical Prototype Reasoning and lightweight boundary Refinement. Unlike conventional pixel-level segmentation approaches, Patho-HPR^2 reformulates WSI segmentation as a patch-level reasoning problem and achieves fine-grained prediction through subsequent boundary refinement. The framework introduces two complementary reasoning levels: patch-level prototype reasoning and adaptive region-level prototype reasoning, which capture fine-grained morphological information and spatially coherent tissue structures, respectively. The two levels are integrated through hierarchical fusion to generate complete WSI-level predictions, while an image-guided boundary refinement strategy is employed to reduce boundary errors caused by patch reconstruction. Extensive experiments across 11 tissue segmentation tasks on five datasets demonstrate that Patho-HPR^2 achieves state-of-the-art segmentation performance while substantially reducing inference time, establishing a new paradigm for efficient few-shot WSI segmentation.",
-        "categories": "cs.CV",
-        "comment": "The paper has been accepted by AAAI 2027"
-      },
-      "analysis": {
-        "problem_statement": "The paper addresses the high computational cost and limited global context modeling of existing pixel-level few-shot segmentation methods when applied to gigapixel whole-slide images (WSIs).",
-        "bottleneck_addressed": "Computational inefficiency of dense pixel-level inference on high-resolution medical images and the lack of slide-wide tissue organization modeling.",
-        "executive_summary": "This work introduces a paradigm shift from pixel-level to patch-level reasoning for whole-slide image segmentation, significantly reducing inference time while maintaining state-of-the-art accuracy. By leveraging hierarchical prototype reasoning, it enables efficient quantitative pathological analysis without the prohibitive cost of dense annotations or sliding-window inference.",
-        "key_metrics": {
-          "primary_metric": "State-of-the-art segmentation performance with substantially reduced inference time",
-          "metric_value": "Not specified in abstract",
-          "baseline": "Existing pixel-level few-shot segmentation methods",
-          "improvement_percentage": "Not specified in abstract"
-        },
-        "technical_breakdown": {
-          "method": "Reformulates WSI segmentation as a patch-level reasoning problem using Hierarchical Prototype Reasoning (HPR) and lightweight boundary Refinement, replacing dense pixel-level inference.",
-          "architecture": "Two complementary reasoning levels: patch-level prototype reasoning for fine-grained morphology and adaptive region-level prototype reasoning for spatially coherent structures, integrated via hierarchical fusion.",
-          "implementation_details": "Uses image-guided boundary refinement to mitigate errors from patch reconstruction and hierarchical fusion to generate complete WSI-level predictions.",
-          "code_complexity": "Substantially reduced inference time compared to sliding-window approaches, though specific computational complexity metrics are not provided in the summary."
-        },
-        "relevance_tags": [
-          "Medical Imaging",
-          "Few-Shot Learning",
-          "Whole-Slide Image Segmentation",
-          "Efficient Inference",
-          "Pathology"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:16:13.088868",
-      "conference_info": {
-        "conference": "AAAI",
+        "conference": "ICLR",
         "year": "2027",
-        "comment": "The paper has been accepted by AAAI 2027",
-        "raw_comment": "The paper has been accepted by AAAI 2027",
+        "comment": "Accepted in ICLR 2027",
+        "raw_comment": "Accepted in ICLR 2027",
         "category": "General ML/AI",
         "rank": ""
       }
     },
     {
       "paper": {
-        "title": "Coherent but Misleading: Benchmarking Harmful Intent Reasoning in Reframed Multimodal News",
-        "arxiv_id": "2612.28186v1",
+        "title": "D2AVN: Efficient Direction-Decoupled Audio-Visual Navigation in Multi-Source and Reverberant Soundscapes",
+        "arxiv_id": "2612.30171v1",
         "authors": [
-          "Junfei Zhang",
-          "Jinzhi Liao",
-          "Hao Guo",
-          "Jiuyang Tang",
-          "Xiang Zhao"
+          "Kaimin Mao",
+          "Haitian Zhang",
+          "Mohan Liu",
+          "Addison Lin Wang"
         ],
-        "published": "2026-12-17T08:38:51Z",
-        "updated": "2026-12-17T08:38:51Z",
-        "summary": "Multimodal misinformation increasingly takes the form of reframing rather than fabrication or mismatch: an authentic news image-text pair is minimally and jointly edited so both modalities support the same misleading narrative. The central harm lies not in cross-modal inconsistency but in the deliberately embedded intent. To study this threat, we introduce IMDisBench, a benchmark of 10,000 human-centric news pairs for misleadingness detection and harmful intent attribution, half transformed by a coordinated pipeline that injects one of four harmful intents from the news-intent framework. Benchmarking nine open-weight MLLMs under standard prompting reveals that models largely default to non-misleading predictions, and image-text input underperforms text-only input on both tasks for six models, exposing coherence itself as camouflage. Counterfactual intent neutralization prompting primarily benefits sufficiently capable models, while text- and image-side artifact controls indicate that predictions reflect injected intent rather than generator traces. Models fine-tuned on IMDisBench transfer effectively to real-world misinformation benchmarks, showing that sensitivity to harmful framing generalizes across manipulation types.",
-        "categories": "cs.CL",
-        "comment": "AAAI 2027"
+        "published": "2026-12-18T06:58:56Z",
+        "updated": "2026-12-18T06:58:56Z",
+        "summary": "Audio-Visual Navigation (AVN) empowers embodied agents to use target-specific acoustic cues to complement visual perception, enabling them to locate sound sources that are visually occluded or outside their immediate field of view. Previous AVN methods predominantly derive directional guidance by estimating the geometric source direction, the direct spatial vector from the agent to the target. However, this paradigm struggles in authentic indoor environments, where multi-source interference obscures target cues and reverberation causes the perceived acoustic Direction of Arrival (DOA) to diverge significantly from the direct source path. We propose D2AVN, a novel direction-decoupled framework that explicitly isolates target acoustic arrival evidence before translating it into actionable navigation guidance. D2AVN employs a target-conditioned DOA (TargetDOA) module that extracts target-specific arrival distributions directly from complex acoustic mixtures, utilizing paired target-only acoustic references that exclude competing sources while preserving environmental propagation. Our Depth-conditioned Reward-Aligned Egocentric Affordance Modeling (DREAM) module reshapes these arrival distributions into reward-aligned navigation direction preferences by incorporating local geometry and egomotion-aligned history. To facilitate robust policy learning in these complex spaces, we implement a training pipeline with effective online acoustic rendering and reinforcement learning. Extensive validation demonstrates that D2AVN achieves a 42.6% success rate with First-Order Ambisonics (FOA) and 26.4% with binaural audio. Notably, under matched binaural input, D2AVN outperforms the strongest evaluated baseline, MAGNet, by 54.4% in Success weighted by Path Length (SPL) and 98.3% in Success weighted by Number of Actions (SNA), demonstrating substantial gains in navigation efficiency.",
+        "categories": "cs.SD",
+        "comment": "Accepted at ICLR 2027"
       },
       "analysis": {
-        "problem_statement": "The paper addresses the inability of current Multimodal Large Language Models (MLLMs) to detect subtle, coherent multimodal misinformation where authentic image-text pairs are jointly edited to embed specific harmful intents, rather than exhibiting obvious cross-modal inconsistencies.",
-        "bottleneck_addressed": "Robustness against coherent, intent-driven multimodal manipulation and the lack of benchmarks for harmful intent attribution in reframed news.",
-        "executive_summary": "This work highlights a critical blind spot in AI safety: models often fail to identify misleading content when the image and text are coherent but jointly manipulated to support a harmful narrative. By introducing IMDisBench, the study demonstrates that standard MLLMs default to non-misleading predictions and that multimodal input can actually hinder detection compared to text-only analysis, revealing 'coherence as camouflage.'",
+        "problem_statement": "Existing Audio-Visual Navigation methods fail in realistic indoor environments because they rely on direct geometric source direction estimation, which is distorted by multi-source interference and reverberation.",
+        "bottleneck_addressed": "Robustness of embodied agents in complex, non-ideal acoustic environments where signal-to-noise ratio is low and spatial cues are ambiguous.",
+        "executive_summary": "This paper addresses a critical gap in embodied AI by decoupling target-specific acoustic evidence from environmental noise and reverberation, enabling reliable navigation in cluttered indoor spaces. By shifting from direct geometric estimation to a direction-decoupled framework, it significantly improves navigation efficiency and success rates in scenarios where visual cues are occluded.",
         "key_metrics": {
-          "primary_metric": "Detection accuracy and intent attribution performance on IMDisBench",
+          "primary_metric": "Success weighted by Path Length (SPL) and Success weighted by Number of Actions (SNA) under binaural input",
+          "metric_value": "42.6% success rate (FOA), 26.4% success rate (Binaural)",
+          "baseline": "MAGNet",
+          "improvement_percentage": "54.4% (SPL), 98.3% (SNA)"
+        },
+        "technical_breakdown": {
+          "method": "A direction-decoupled framework that isolates target acoustic arrival evidence before converting it into navigation guidance, rather than estimating the direct geometric vector to the source.",
+          "architecture": "Two main modules: TargetDOA (extracts target-specific arrival distributions from complex mixtures using paired target-only references) and DREAM (Depth-conditioned Reward-Aligned Egocentric Affordance Modeling, which reshapes arrival distributions into reward-aligned navigation preferences using local geometry and egomotion history).",
+          "implementation_details": "Uses paired target-only acoustic references that exclude competing sources but preserve environmental propagation; employs online acoustic rendering and reinforcement learning for policy training.",
+          "code_complexity": "Requires complex acoustic rendering pipelines and reinforcement learning training; computational cost is implied to be higher than simple geometric estimators due to the need for processing complex acoustic mixtures and maintaining egomotion-aligned history."
+        },
+        "relevance_tags": [
+          "Embodied AI",
+          "Audio-Visual Navigation",
+          "Reinforcement Learning",
+          "Acoustic Scene Analysis",
+          "Robotics"
+        ],
+        "confidence": "high"
+      },
+      "analyzed_at": "2026-12-20T23:12:42.976261",
+      "conference_info": {
+        "conference": "ICLR",
+        "year": "2027",
+        "comment": "Accepted at ICLR 2027",
+        "raw_comment": "Accepted at ICLR 2027",
+        "category": "General ML/AI",
+        "rank": ""
+      }
+    },
+    {
+      "paper": {
+        "title": "RelVerify: Detecting VLA Execution Failures via Task-Critical Relational State Specifications",
+        "arxiv_id": "2612.30140v1",
+        "authors": [
+          "Hui Li",
+          "Xiaoming Wu",
+          "Yao Fu",
+          "Baixin Lu",
+          "Hui Zhang",
+          "Chaofeng Sha",
+          "Xin Peng",
+          "Zhen Dong"
+        ],
+        "published": "2026-12-18T06:33:01Z",
+        "updated": "2026-12-18T06:33:01Z",
+        "summary": "VLA models typically output low-level actions without explicitly representing task progress or subtask completion. This makes it difficult for an external monitor to identify how far the task has progressed and whether the execution has deviated from the instruction. Existing failure detectors primarily produce failure signals or verdicts based on holistic video assessments or learned policy-execution signals, without maintaining an explicit task-progress state throughout execution. Our key observation is that, despite variations in their execution trajectories, successful executions of the same task often share a common task-level progress structure reflected in object-relation changes. This structure can serve as an external reference for determining whether observed state transitions are consistent with the expected task progress. Based on this observation, we propose RelVerify. Given the instruction and initial object relations, RelVerify uses an LLM to construct a specification that describes the expected evolution of object relations throughout the task. A deterministic verifier then checks observed object-relation changes against this specification, maintains the feasible task-progress interpretations, and detects semantic deviations. On LIBERO-10, RelVerify achieves a 91.0% exact-match rate for completed-step-set tracking and 93.7% episode-level failure recall with no observed false positives. Real-robot experiments further support its applicability to physical manipulation tasks.",
+        "categories": "cs.RO",
+        "comment": "Accepted at AAAI 2027. 9 pages, 5 figures, 2 tables"
+      },
+      "analysis": {
+        "problem_statement": "Existing failure detectors for Vision-Language-Action (VLA) models lack an explicit representation of task progress, making it difficult to distinguish between valid execution variations and semantic deviations from the instruction.",
+        "bottleneck_addressed": "Lack of interpretability and explicit state tracking in VLA execution monitoring",
+        "executive_summary": "This paper addresses the critical gap in VLA safety by introducing an external monitor that tracks task progress via object-relation changes rather than relying on holistic video assessments. By using LLMs to generate relational specifications and deterministic verifiers to check compliance, it enables precise detection of execution failures without requiring retraining of the VLA policy.",
+        "key_metrics": {
+          "primary_metric": "Episode-level failure recall and exact-match rate for completed-step-set tracking",
+          "metric_value": "93.7% failure recall, 91.0% exact-match rate",
+          "baseline": "Existing holistic video assessment or learned policy-execution signal detectors",
+          "improvement_percentage": "Not explicitly quantified in summary, but claims no observed false positives"
+        },
+        "technical_breakdown": {
+          "method": "RelVerify constructs a task-critical relational state specification using an LLM based on the instruction and initial object relations, then uses a deterministic verifier to check observed object-relation changes against this specification to maintain feasible task-progress interpretations.",
+          "architecture": "Two-stage pipeline: 1) LLM-based specification generator that maps instructions to expected object-relation evolution; 2) Deterministic verifier that tracks state transitions and detects semantic deviations.",
+          "implementation_details": "Uses object-relation changes as the primary signal for task progress; maintains a set of feasible task-progress interpretations; evaluates on LIBERO-10 benchmark and real-robot manipulation tasks.",
+          "code_complexity": "Low computational overhead for the verifier (deterministic checks); LLM call is likely one-time per task initialization rather than per-step, making it efficient for real-time monitoring."
+        },
+        "relevance_tags": [
+          "VLA",
+          "Robotics",
+          "Failure Detection",
+          "LLM",
+          "Task Monitoring"
+        ],
+        "confidence": "high"
+      },
+      "analyzed_at": "2026-12-20T23:13:15.954126",
+      "conference_info": {
+        "conference": "AAAI",
+        "year": "2027",
+        "comment": "Accepted at AAAI 2027. 9 pages, 5 figures, 2 tables",
+        "raw_comment": "Accepted at AAAI 2027. 9 pages, 5 figures, 2 tables",
+        "category": "General ML/AI",
+        "rank": ""
+      }
+    },
+    {
+      "paper": {
+        "title": "Quotients Beyond Explicit Group Actions: Learning Variable Equivalence with Local Geometry",
+        "arxiv_id": "2612.30001v1",
+        "authors": [
+          "Tai Hyoung Rhee",
+          "Chaehyeon Song",
+          "Maani Ghaffari",
+          "Ayoung Kim"
+        ],
+        "published": "2026-12-18T04:05:59Z",
+        "updated": "2026-12-18T04:05:59Z",
+        "summary": "Learning equivalence classes removes redundancy by identifying different realizations that represent the same input. Existing group-based equivalence methods accommodate redundant variation through a shared transformation structure, using explicit group actions to define both the equivalence classes and their quotient geometry. This restricts the resulting equivalence to classes generated by that action, limiting task-, context-, and realization-dependent or non-geometric equivalence. We propose a novel approach to representation learning that learns a quotient map directly from observed outcomes, without requiring an explicit group action to characterize equivalence, by assigning shared coordinates to equivalent realizations. In continuous domains, the learned quotient map realizes equivalence classes as smooth level sets, with its differential and the Riemannian metric defining the tangent spaces and orthogonal decomposition, yielding a local quotient geometry. We use this geometry with flow matching to generate preferred realizations within fixed equivalence classes and to define consistent motion across changing classes. Experiments show that the learned quotient captures equivalence across both image and language domains, while articulated system experiments demonstrate generation and dynamics on the learned quotient geometry.",
+        "categories": "cs.LG",
+        "comment": "Accepted to ICLR 2027"
+      },
+      "analysis": {
+        "problem_statement": "The paper addresses the limitation of existing group-based equivalence methods that restrict learned equivalence classes to those generated by explicit, predefined group actions, thereby failing to capture task-dependent, context-dependent, or non-geometric redundancies.",
+        "bottleneck_addressed": "Rigidity in representation learning due to reliance on explicit symmetry groups, which prevents the model from learning arbitrary, data-driven equivalence relations that do not conform to standard geometric transformations.",
+        "executive_summary": "This work is significant because it decouples the learning of equivalence classes from the need for explicit group structures, allowing for more flexible and generalizable representation learning. By utilizing local Riemannian geometry derived from a learned quotient map, it enables the generation of preferred realizations and consistent dynamics within these learned equivalence classes, applicable to both image and language domains.",
+        "key_metrics": {
+          "primary_metric": "Qualitative and experimental demonstration of equivalence capture across image, language, and articulated systems.",
           "metric_value": "Not specified in summary",
-          "baseline": "Standard prompting of nine open-weight MLLMs",
+          "baseline": "Existing group-based equivalence methods using explicit group actions",
           "improvement_percentage": "Not specified in summary"
         },
         "technical_breakdown": {
-          "method": "Introduction of IMDisBench, a benchmark of 10,000 human-centric news pairs, half of which are transformed by a coordinated pipeline to inject one of four harmful intents. The paper benchmarks MLLMs using standard prompting, counterfactual intent neutralization prompting, and fine-tuning on the benchmark.",
-          "architecture": "Coordinated transformation pipeline for injecting harmful intents into authentic news pairs; evaluation framework for nine open-weight MLLMs.",
-          "implementation_details": "Uses a news-intent framework to define four harmful intents; employs counterfactual intent neutralization prompting; includes text- and image-side artifact controls to distinguish injected intent from generator traces; fine-tunes models on IMDisBench to test transferability to real-world misinformation benchmarks.",
+          "method": "The approach learns a quotient map directly from observed outcomes to assign shared coordinates to equivalent realizations, forming smooth level sets in continuous domains. It utilizes the differential of this map and a Riemannian metric to define tangent spaces and orthogonal decompositions, creating a local quotient geometry.",
+          "architecture": "A learned quotient map that defines equivalence classes as smooth level sets, integrated with a Riemannian metric structure for geometric analysis.",
+          "implementation_details": "Uses flow matching to generate preferred realizations within fixed equivalence classes and to define consistent motion across changing classes. The geometry is defined by the differential of the quotient map and the Riemannian metric.",
           "code_complexity": "Not specified in summary"
         },
         "relevance_tags": [
-          "Multimodal Misinformation",
-          "AI Safety",
-          "Benchmarking",
-          "Harmful Intent Detection",
-          "MLLMs"
+          "Representation Learning",
+          "Quotient Geometry",
+          "Flow Matching",
+          "Symmetry Breaking",
+          "Riemannian Geometry"
         ],
         "confidence": "high"
       },
-      "analyzed_at": "2026-12-17T23:12:39.855861",
+      "analyzed_at": "2026-12-20T23:13:45.115422",
       "conference_info": {
-        "conference": "AAAI",
+        "conference": "ICLR",
         "year": "2027",
-        "comment": "AAAI 2027",
-        "raw_comment": "AAAI 2027",
+        "comment": "Accepted to ICLR 2027",
+        "raw_comment": "Accepted to ICLR 2027",
         "category": "General ML/AI",
         "rank": ""
       }
     },
     {
       "paper": {
-        "title": "Aero3R: Geo-Visibility-Aware Context Construction for Reliable Large-Scale UAV Reconstruction",
-        "arxiv_id": "2612.28162v1",
+        "title": "PolicyProbe: Using Robot Policies to Prioritize and Evaluate Explanations of Embodied Skill",
+        "arxiv_id": "2612.30529v1",
         "authors": [
-          "Wenjie Wang",
-          "Wenbo Zhang",
-          "Yunzhi Zhuge",
-          "Ping Hu",
-          "Dong Wang",
-          "Lu Zhang"
+          "Hyunyoung Han",
+          "Jieyeon Woo",
+          "Mingyu Han",
+          "Ammar Al-Taie",
+          "John H Williamson",
+          "Roderick Murray-Smith",
+          "Ian Oakley"
         ],
-        "published": "2026-12-17T08:24:40Z",
-        "updated": "2026-12-17T08:24:40Z",
-        "summary": "Recent feed-forward visual geometry models provide a promising alternative for efficient reconstruction from large-scale collections of uncalibrated UAV images. However, existing scaling strategies mainly focus on reducing the computational cost of global multi-view reasoning or decomposing image collections into smaller subsets, while ensuring the geometric coherence of the resulting inference contexts remains challenging, especially for complex UAV scenarios. To address this issue, we propose Aero3R, a geo-visibility-aware context construction framework for scalable UAV reconstruction. Aero3R estimates geo-visibility relationships among unordered UAV observations by jointly exploiting geographic priors and visual evidence, and organizes them into coherent, capacity-bounded inference contexts. These contexts are independently reconstructed using frozen feed-forward geometry models and subsequently integrated through shared observations for global assembly. Without modifying the underlying reconstruction backbone or requiring additional training, Aero3R enables scalable inference while improving the geometric consistency of local reconstructions. Extensive experiments on three UAV reconstruction benchmarks demonstrate that Aero3R consistently improves reconstruction quality across different feed-forward geometry backbones and enables scalable reconstruction of large image collections.",
-        "categories": "cs.CV",
-        "comment": "Accepted to AAAI 2027. 9 pages, 5 figures, 4 tables. Code: https://github.com/awwwja/Aero3R"
+        "published": "2026-12-18T11:17:46Z",
+        "updated": "2026-12-18T11:17:46Z",
+        "summary": "Embodied skills often rely on control relations that performers enact but cannot readily articulate, making them hard to teach. Video demonstrations show skilled performance but not which of many cues are critical. We investigate how learned robot policies can support the identification of candidate control relations. In paddle-ball bouncing, six competent humanoid policies serve as instrumented probes: a common outcome-loading score ranks eight candidates alongside complementary control diagnostics. We examine 256 human-observer explanations and 192 VLM explanations crossing three information sources with structured and unstructured elicitation. Structured elicitation yields more complete explanations, whereas policy-derived information yields more observationally aligned VLM explanations in our fixed model panel, without increasing completeness. Some complete and aligned explanations also receive model-conditioned support under counterfactual intervention. Calibration and sensitivity analyses characterize the physical model's uncertainty. Our work treats embodied-skill explanation as a two-stage process: identifying and validating candidate relations, then determining how to communicate them.",
+        "categories": "cs.HC",
+        "comment": "Accepted at the 2027 CHI Conference on Human Factors in Computing Systems (CHI 2027)"
       },
       "analysis": {
-        "problem_statement": "Existing scaling strategies for feed-forward visual geometry models fail to ensure geometric coherence when decomposing large-scale, uncalibrated UAV image collections into smaller inference contexts.",
-        "bottleneck_addressed": "Scalability and geometric consistency in large-scale 3D reconstruction from unordered multi-view data.",
-        "executive_summary": "This paper addresses the critical challenge of maintaining global geometric consistency when scaling feed-forward reconstruction models to large datasets by introducing a geo-visibility-aware context construction framework. By leveraging geographic priors and visual evidence to organize coherent inference contexts without modifying the underlying backbone, it enables efficient, scalable reconstruction for complex UAV scenarios.",
+        "problem_statement": "Embodied skills rely on implicit control relations that are difficult to articulate and teach, and existing video demonstrations fail to identify which specific cues are critical for successful performance.",
+        "bottleneck_addressed": "Lack of interpretability and causal attribution in embodied AI policies, specifically the difficulty in extracting actionable, human-understandable control relations from learned robot behaviors.",
+        "executive_summary": "This work bridges the gap between learned robot policies and human understanding by using policies as instrumented probes to identify and validate critical control relations in embodied skills. It addresses the challenge of translating opaque policy decisions into communicable explanations, which is essential for effective human-robot collaboration and skill transfer.",
         "key_metrics": {
-          "primary_metric": "Reconstruction quality improvement across different feed-forward geometry backbones",
-          "metric_value": "Not specified in summary",
-          "baseline": "Existing scaling strategies and baseline feed-forward geometry models",
-          "improvement_percentage": "Not specified in summary"
+          "primary_metric": "Completeness and observational alignment of human and VLM explanations",
+          "metric_value": "256 human-observer and 192 VLM explanations analyzed",
+          "baseline": "Unstructured elicitation and non-policy-derived information sources",
+          "improvement_percentage": "Not quantified as a percentage; qualitative improvements in completeness (structured elicitation) and alignment (policy-derived info) are reported."
         },
         "technical_breakdown": {
-          "method": "Aero3R estimates geo-visibility relationships among unordered UAV observations by jointly exploiting geographic priors and visual evidence to organize them into coherent, capacity-bounded inference contexts.",
-          "architecture": "A context construction framework that operates on top of frozen feed-forward geometry models, integrating local reconstructions through shared observations for global assembly.",
-          "implementation_details": "Uses geographic priors and visual evidence for geo-visibility estimation; organizes observations into capacity-bounded contexts; performs independent local reconstruction followed by global assembly via shared observations.",
-          "code_complexity": "Enables scalable inference without additional training or modification of the underlying reconstruction backbone."
+          "method": "Uses six competent humanoid robot policies as probes in a paddle-ball bouncing task. An outcome-loading score ranks eight candidate control relations, complemented by control diagnostics. Human and VLM explanations are elicited from three information sources using structured and unstructured methods, then evaluated for completeness, alignment, and counterfactual support.",
+          "architecture": "Two-stage process: (1) Identification and validation of candidate control relations using robot policies and diagnostic scores; (2) Communication of these relations via human and VLM explanations. Includes calibration and sensitivity analyses for physical model uncertainty.",
+          "implementation_details": "Outcome-loading score for ranking candidates; structured vs. unstructured elicitation protocols; counterfactual intervention for model-conditioned support; fixed model panel for VLM evaluation.",
+          "code_complexity": "Not specified; involves training/using six humanoid policies and running extensive human/VLM evaluation studies (448 total explanations)."
         },
         "relevance_tags": [
-          "3D Reconstruction",
-          "UAV Imaging",
-          "Feed-Forward Geometry",
-          "Scalable Inference",
-          "Multi-View Stereo"
+          "Embodied AI",
+          "Explainable AI",
+          "Human-Robot Interaction",
+          "Robot Learning",
+          "Causal Inference"
         ],
         "confidence": "high"
       },
-      "analyzed_at": "2026-12-17T23:16:37.185618",
+      "analyzed_at": "2026-12-20T23:10:52.559168",
       "conference_info": {
-        "conference": "AAAI",
+        "conference": "CHI",
         "year": "2027",
-        "comment": "Accepted to AAAI 2027. 9 pages, 5 figures, 4 tables. Code: https://github.com/awwwja/Aero3R",
-        "raw_comment": "Accepted to AAAI 2027. 9 pages, 5 figures, 4 tables. Code: https://github.com/awwwja/Aero3R",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "IMPACT: Importance-Aware Prefix Alignment for Cross-Tokenizer Knowledge Distillation",
-        "arxiv_id": "2612.28156v1",
-        "authors": [
-          "Vuong Hoang Tran",
-          "Chi Khanh Pham",
-          "Linh Van Ngo",
-          "Ngoc-Thanh Dinh",
-          "Thien Huu Nguyen"
-        ],
-        "published": "2026-12-17T08:21:13Z",
-        "updated": "2026-12-17T08:21:13Z",
-        "summary": "Knowledge distillation is an effective approach for compressing large language models, but most existing methods assume that teacher and student share the same tokenizer. When tokenizers differ, the same text is segmented differently, making token-level transfer unstable; differences in model depth further complicate intermediate-layer supervision. Existing cross-tokenizer distillation methods have made important progress by aligning output distributions or token sequences, but they still overlook how intermediate representations should be transferred across models. In this work, we propose IMPACT, an importance-aware objective for cross-tokenizer distillation. IMPACT first learns a vocabulary projection, initialized from overlapping vocabulary items, to map teacher representations into the student space. It then identifies informative teacher layers using Block Influence and reweights their supervision accordingly. Finally, it aligns each student token with the teacher's contextual update over the same raw-text interval through boundary-interpolated prefix increment alignment. The resulting objective is architecture-agnostic and can be integrated with existing cross-tokenizer distillation methods. Extensive experiments on instruction-following benchmarks show that IMPACT yields consistent improvements across datasets, teacher-student pairs, enabling more effective distillation for diverse LLM families.",
-        "categories": "cs.CL",
-        "comment": "Accepted at AAAI 2027. 9 pages, 6 figures, 6 tables"
-      },
-      "analysis": {
-        "problem_statement": "Existing knowledge distillation methods for Large Language Models (LLMs) fail to effectively transfer intermediate representations when the teacher and student models utilize different tokenizers and architectures.",
-        "bottleneck_addressed": "Model compression and efficient inference for LLMs with heterogeneous tokenization schemes.",
-        "executive_summary": "This paper addresses the critical limitation in LLM compression where standard distillation techniques break down due to tokenizer mismatches between teacher and student models. By introducing an importance-aware alignment mechanism for intermediate layers, it enables more stable and effective knowledge transfer across diverse LLM families, facilitating the deployment of smaller, efficient models without sacrificing performance on instruction-following tasks.",
-        "key_metrics": {
-          "primary_metric": "Consistent improvements in instruction-following benchmark performance",
-          "metric_value": "Not specified in abstract",
-          "baseline": "Existing cross-tokenizer distillation methods",
-          "improvement_percentage": "Not specified in abstract"
-        },
-        "technical_breakdown": {
-          "method": "IMPACT employs a three-stage process: learning a vocabulary projection to map teacher representations to student space, identifying informative teacher layers via Block Influence to reweight supervision, and aligning student tokens with teacher contextual updates using boundary-interpolated prefix increment alignment.",
-          "architecture": "Architecture-agnostic objective function integrated with existing distillation frameworks; includes a vocabulary projection module and a layer reweighting mechanism.",
-          "implementation_details": "Uses overlapping vocabulary items for initialization, Block Influence for layer selection, and boundary-interpolated prefix increment alignment for token-level matching across different segmentation schemes.",
-          "code_complexity": "Not specified in abstract; implies additional overhead for vocabulary projection and layer influence calculation during training."
-        },
-        "relevance_tags": [
-          "Knowledge Distillation",
-          "LLM Compression",
-          "Cross-Tokenizer Learning",
-          "Model Efficiency"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:13:10.180124",
-      "conference_info": {
-        "conference": "AAAI",
-        "year": "2027",
-        "comment": "Accepted at AAAI 2027. 9 pages, 6 figures, 6 tables",
-        "raw_comment": "Accepted at AAAI 2027. 9 pages, 6 figures, 6 tables",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "Seek Before Fusion: Adaptive Thermal Retrieval for Unaligned RGB-T Salient Object Detection",
-        "arxiv_id": "2612.28143v1",
-        "authors": [
-          "Kunpeng Wang",
-          "Shuo Zhang",
-          "Qiao Lin Ye"
-        ],
-        "published": "2026-12-17T08:09:57Z",
-        "updated": "2026-12-17T08:09:57Z",
-        "summary": "Unaligned RGB-Thermal (RGB-T) salient object detection aims to integrate original visible and thermal infrared image pairs for accurate detection without manual registration. Existing methods mainly follow a correspondence-centric paradigm, establishing modality correspondence through explicit geometric transformation or implicit feature correlation. Although alleviating spatial inconsistency, they rarely investigate the discriminative contribution of thermal cues beyond RGB representations, thus restricting the practical gains of multi-modal fusion. To address this issue, we introduce a seek-before-fusion paradigm that retrieves task-relevant thermal evidence and then injects it into the RGB modality. Nevertheless, identifying the thermal information that resolves saliency ambiguity for RGB features remains non-trivial. To this end, we propose an Adaptive Thermal Retrieval (ATR) framework consisting of two components: 1) a thermal support retrieval module, which retrieves saliency-relevant supports from the entire thermal token space under foreground-background semantic guidance distilled from RGB, thereby decoupling support acquisition from spatial correspondence; 2) a support-guided enhancement module, which formulates support injection as a mixture of foreground, background, and null experts, factorized into an expert router inferred from RGB features and an injection router driven by the support discriminative contrast, allowing unreliable thermal cues to degrade smoothly to zero injection. In this way, ATR exploits task-relevant complementarity while suppressing interference from redundant or misleading thermal information. Extensive experiments on six representative benchmarks demonstrate the effectiveness of the proposed framework.",
-        "categories": "cs.CV",
-        "comment": "Accepted at AAAI 2027. 12 pages, 10 figures, including the appendix"
-      },
-      "analysis": {
-        "problem_statement": "Existing unaligned RGB-Thermal salient object detection methods fail to effectively leverage the discriminative contribution of thermal cues because they rely on correspondence-centric paradigms that do not distinguish between task-relevant and misleading thermal information.",
-        "bottleneck_addressed": "Ineffective multi-modal fusion in unaligned scenarios due to the lack of mechanisms to filter out redundant or misleading thermal signals that interfere with RGB-based saliency detection.",
-        "executive_summary": "This paper addresses the limitation of current RGB-T fusion methods that treat all thermal data equally, often introducing noise rather than complementary information. By introducing an adaptive retrieval mechanism that selectively injects only task-relevant thermal evidence, it improves detection accuracy in unaligned conditions where manual registration is not possible.",
-        "key_metrics": {
-          "primary_metric": "Effectiveness on six representative benchmarks",
-          "metric_value": "Not specified in abstract",
-          "baseline": "Existing correspondence-centric RGB-T salient object detection methods",
-          "improvement_percentage": "Not specified in abstract"
-        },
-        "technical_breakdown": {
-          "method": "The Adaptive Thermal Retrieval (ATR) framework retrieves saliency-relevant thermal supports from the entire thermal token space using semantic guidance distilled from RGB, then injects these supports into the RGB modality via a mixture of experts formulation.",
-          "architecture": "Two main components: 1) Thermal Support Retrieval Module, which decouples support acquisition from spatial correspondence; 2) Support-Guided Enhancement Module, which uses an expert router (inferred from RGB) and an injection router (driven by support discriminative contrast) to manage the mixture of foreground, background, and null experts.",
-          "implementation_details": "Uses foreground-background semantic guidance from RGB to retrieve thermal tokens. Formulates support injection as a mixture of experts where unreliable thermal cues are smoothly degraded to zero injection via the null expert.",
-          "code_complexity": "Not specified in abstract, but involves token-level retrieval and router-based mixture of experts, implying moderate computational overhead compared to simple feature concatenation."
-        },
-        "relevance_tags": [
-          "RGB-T Salient Object Detection",
-          "Multi-modal Fusion",
-          "Adaptive Retrieval",
-          "Unaligned Images"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:17:02.687241",
-      "conference_info": {
-        "conference": "AAAI",
-        "year": "2027",
-        "comment": "Accepted at AAAI 2027. 12 pages, 10 figures, including the appendix",
-        "raw_comment": "Accepted at AAAI 2027. 12 pages, 10 figures, including the appendix",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "TeDiff: Test-Time Diffusion for Open-Set 2D-3D Cross-Modal Retrieval",
-        "arxiv_id": "2612.28135v1",
-        "authors": [
-          "Xianhe Li",
-          "Jie Yu",
-          "Wenjie Wang",
-          "Xinwei He",
-          "Yulong Wang"
-        ],
-        "published": "2026-12-17T08:02:59Z",
-        "updated": "2026-12-17T08:02:59Z",
-        "summary": "Conventional 2D-3D cross-modal retrieval is under the closed-set setting, aiming to learn discriminative cross-modal representations for known, predefined categories. The learned correspondences, however, often generalize poorly to unseen categories in open-world scenarios. In this paper, we first introduce a novel open-set 2D-3D cross-modal retrieval task. Then, we propose a simple but effective framework termed Test-Time Diffusion (TeDiff) for this task. We demonstrate that by utilizing local neighborhood structures within the unseen gallery at test time, TeDiff effectively mitigates the semantic shift from seen to unseen categories. It works by constructing a similarity-aware neighborhood graph over unseen gallery features and performing feature diffusion, thereby strengthening informative local relations while reducing the influence of unreliable connections. With the diffused gallery, we further refine each query representation by aggregating the diffused features of its most relevant cross-modal neighbors, thereby improving the consistency between query and gallery. To bridge the modality gap, we further fuse point cloud geometric representations with visual features extracted from projected depth views for better alignment with 2D representations. Finally, we curate three benchmarks (i.e., OS-MN10-CMR, OS-MN40-CMR, and OS-ABO21-CMR) and conduct extensive evaluations. By re-implementing 12 competitive cross-modal methods as baselines, we show that TeDiff greatly surpasses all counterparts. Remarkably, we achieve substantial mAP gains of 24.36% and 25.54% over the best-performing counterpart on OS-MN10-CMR and OS-MN40-CMR, respectively.",
-        "categories": "cs.CV",
-        "comment": "Accepted to AAAI 2027"
-      },
-      "analysis": {
-        "problem_statement": "The paper addresses the poor generalization of conventional 2D-3D cross-modal retrieval models to unseen categories in open-world scenarios by introducing and solving the open-set 2D-3D cross-modal retrieval task.",
-        "bottleneck_addressed": "Limited generalization of cross-modal representation learning to out-of-distribution or unseen semantic categories (open-set recognition).",
-        "executive_summary": "This work is significant because it shifts 2D-3D retrieval from closed-set to open-set settings, addressing a critical limitation in real-world deployment where new object categories constantly emerge. By leveraging test-time diffusion on local neighborhood structures, it mitigates semantic shifts without requiring retraining, offering a robust solution for dynamic environments.",
-        "key_metrics": {
-          "primary_metric": "Mean Average Precision (mAP) improvement over the best-performing baseline",
-          "metric_value": "24.36% on OS-MN10-CMR and 25.54% on OS-MN40-CMR",
-          "baseline": "Best-performing among 12 re-implemented competitive cross-modal methods",
-          "improvement_percentage": "24.36% - 25.54%"
-        },
-        "technical_breakdown": {
-          "method": "Test-Time Diffusion (TeDiff) constructs a similarity-aware neighborhood graph over unseen gallery features and performs feature diffusion to strengthen informative local relations while reducing unreliable connections. Query representations are then refined by aggregating diffused features from relevant cross-modal neighbors.",
-          "architecture": "Framework includes a similarity-aware neighborhood graph construction module, a feature diffusion mechanism, a query refinement aggregation module, and a modality gap bridging component that fuses point cloud geometric representations with visual features from projected depth views.",
-          "implementation_details": "Utilizes local neighborhood structures within the unseen gallery at test time; fuses point cloud geometry with 2D visual features from projected depth views for better alignment; curates three new benchmarks (OS-MN10-CMR, OS-MN40-CMR, OS-ABO21-CMR).",
-          "code_complexity": "Test-time computation involves graph construction and diffusion steps, which adds inference overhead compared to standard retrieval but avoids the high cost of retraining for new categories."
-        },
-        "relevance_tags": [
-          "Cross-Modal Retrieval",
-          "Open-Set Recognition",
-          "2D-3D Correspondence",
-          "Test-Time Adaptation",
-          "Point Cloud Processing"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:17:32.312558",
-      "conference_info": {
-        "conference": "AAAI",
-        "year": "2027",
-        "comment": "Accepted to AAAI 2027",
-        "raw_comment": "Accepted to AAAI 2027",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "Spectral Energy Allocation Enables Source-Free Domain Adaptation in Time Series Forecasting",
-        "arxiv_id": "2612.27960v1",
-        "authors": [
-          "Zhimin Mei",
-          "Gezheng Xu",
-          "Mohammad Hossein Moslemi",
-          "Ruiyi Fang",
-          "Nima Hosseini Dashtbayaz",
-          "Ziyan Wang",
-          "Jincheng Zhou",
-          "Haolin Jiang",
-          "Song Tang",
-          "Charles Ling",
-          "Boyu Wang"
-        ],
-        "published": "2026-12-17T05:43:51Z",
-        "updated": "2026-12-17T05:43:51Z",
-        "summary": "Source-free domain adaptation (SFDA) adapts a pre-trained source model to an unlabeled target domain without access to source data. However, existing SFDA studies have predominantly focused on classification tasks, leaving time series forecasting (TSF), a fundamentally different problem with continuous outputs and complex temporal dependencies, largely unexplored. In this work, we identify unique characteristics and key challenges of SFDA in TSF: 1) forecasting labels correspond to future temporal segments of the same underlying signal, enabling us to split target input and construct a self-supervised learning task, thereby training an accurate short-term forecasting model to provide high-quality pseudo-labels; 2) however, such supervision remains inherently local rather than global for long-horizon source model adaptation. To fill this gap, we propose the notion of Spectral Energy Allocation (SEA) pattern, defined over a short-long signal pair. The SEA pattern provides a structured correspondence that bridges signals across different temporal horizons, enabling reliable short-horizon pseudo-labels to guide long-horizon adaptation. Extensive experiments demonstrate that our method substantially outperforms baselines across different forecasting backbones.",
-        "categories": "cs.LG",
-        "comment": "NeurIPS 2026 (Oral)"
-      },
-      "analysis": {
-        "problem_statement": "How to adapt a pre-trained time series forecasting model to an unlabeled target domain without access to source data, specifically addressing the challenge of bridging local short-term supervision to global long-horizon adaptation.",
-        "bottleneck_addressed": "Data privacy and accessibility constraints in domain adaptation, specifically the inability to access source data for fine-tuning in time series forecasting tasks.",
-        "executive_summary": "This paper addresses the significant gap in Source-Free Domain Adaptation (SFDA) for time series forecasting, a field previously dominated by classification tasks. By introducing Spectral Energy Allocation (SEA), it enables the transfer of knowledge from short-horizon pseudo-labels to long-horizon predictions without requiring source data, enhancing model robustness in privacy-sensitive or data-scarce environments.",
-        "key_metrics": {
-          "primary_metric": "Substantial outperformance over baselines across different forecasting backbones",
-          "metric_value": "Not specified in summary",
-          "baseline": "Existing SFDA baselines for time series forecasting",
-          "improvement_percentage": "Not quantified in summary"
-        },
-        "technical_breakdown": {
-          "method": "The method utilizes the temporal structure of time series to split target inputs into short and long segments. It trains a short-term forecasting model using self-supervised learning on the target domain to generate high-quality pseudo-labels. These pseudo-labels are then used to guide the adaptation of the long-horizon source model via the proposed Spectral Energy Allocation (SEA) pattern, which establishes a structured correspondence between different temporal horizons.",
-          "architecture": "Pre-trained source model for long-horizon forecasting, self-supervised short-term forecasting model for pseudo-label generation, and a Spectral Energy Allocation (SEA) module for bridging short and long signals.",
-          "implementation_details": "Self-supervised learning task construction via input splitting, pseudo-label generation for short-term forecasts, and SEA pattern definition over short-long signal pairs to facilitate cross-horizon adaptation.",
-          "code_complexity": "Requires training an additional short-term forecasting model and implementing the SEA pattern calculation; computational overhead is likely moderate compared to full fine-tuning but higher than simple inference due to the self-supervised training step."
-        },
-        "relevance_tags": [
-          "Source-Free Domain Adaptation",
-          "Time Series Forecasting",
-          "Self-Supervised Learning",
-          "NeurIPS 2026"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:13:35.310051",
-      "conference_info": {
-        "conference": "NEURIPS",
-        "year": "2026",
-        "comment": "NeurIPS 2026 (Oral)",
-        "raw_comment": "NeurIPS 2026 (Oral)",
-        "category": "General ML/AI",
+        "comment": "Accepted at the 2027 CHI Conference on Human Factors in Computing Systems (CHI 2027)",
+        "raw_comment": "Accepted at the 2027 CHI Conference on Human Factors in Computing Systems (CHI 2027)",
+        "category": "Human-Computer Interaction",
         "rank": "A+"
-      }
-    },
-    {
-      "paper": {
-        "title": "STAC-R: Subspace-Tracked Activation Compression with Residuals",
-        "arxiv_id": "2612.27942v1",
-        "authors": [
-          "Manar Hamed",
-          "Yassine Yaakoubi"
-        ],
-        "published": "2026-12-17T05:22:55Z",
-        "updated": "2026-12-17T05:22:55Z",
-        "summary": "We formalize saved-activation compression as a target-surface prediction problem. Before training, we estimate the volume of saved tensors a compressor can replace and the resulting parameter-gradient error. We introduce STAC-R (Subspace-Tracked Activation Compression with Residuals), a saved-tensor wrapper that stores activations as persistent low-rank coefficients plus a sparse quantized residual and computes weight gradients directly from these factors without full decompression. The Saved-Surface Predictor ($\\mathrm{SSP}=A_C^+/P$) estimates peak-memory savings. A gradient bridge links reconstruction error to parameter-gradient cosine similarity. Full STAC-R reduces peak memory by 7.2-11.8% on GPT-2 Medium/Large and Pythia-1.4B. Mean gradient cosine is at least 0.98 in the GPT-2 Medium replay and the Pythia-1.4B 10k-step cohort (5 seeds, +1.14% validation perplexity). In BERT fine-tuning (SST-2), peak memory falls by 12.45% and accuracy by 0.15 percentage points. Same-surface replays give 0.9813 mean gradient cosine versus 0.9236 for iso-byte SVD and 0.6949 for an untracked subspace. On GPT-2 Medium, the Turbo-fast variant reduces peak memory by 9.50% at $0.99\\times$ baseline wall time (+1.82% perplexity at 400 steps). At sequence length 4096, it saves 6.65-7.46% on Qwen-2.5-7B, Llama-3.1-8B and Mistral-7B at $0.90$-$0.92\\times$ baseline wall time (memory and runtime only). Applying Turbo-fast to uncheckpointed blocks raises GPT-2 Medium savings from 33.84% to 38.58% at similar wall time. The perplexity penalty rises from 0.02% to 0.61%. Per-GPU savings stay near 8.9% under DDP on up to eight GPUs and rise with FSDP2 world size on Qwen-2.5-1.5B. Full recomputation leaves nothing to compress ($\\mathrm{SSP}\\to 0$). On Qwen-2.5-1.5B and Llama-3.2-1B, peak memory increases against checkpointed baselines but falls by 7-8% against uncheckpointed baselines in a controlled sweep.",
-        "categories": "cs.LG",
-        "comment": "Accepted at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026), Main Track"
-      },
-      "analysis": {
-        "problem_statement": "The paper addresses the high memory overhead of storing full activations during backpropagation in deep learning training by formalizing saved-activation compression as a target-surface prediction problem.",
-        "bottleneck_addressed": "GPU memory capacity constraints during training, specifically the peak memory usage associated with storing intermediate activations for gradient computation.",
-        "executive_summary": "STAC-R reduces peak training memory by 7.2-11.8% on large language models like GPT-2 and Pythia while maintaining high gradient fidelity (cosine similarity >= 0.98). This is significant for enabling the training of larger models on existing hardware or reducing the need for aggressive activation checkpointing, which typically increases computational overhead.",
-        "key_metrics": {
-          "primary_metric": "Peak memory reduction with maintained gradient quality",
-          "metric_value": "7.2-11.8% peak memory reduction; >=0.98 mean gradient cosine similarity",
-          "baseline": "Standard full-precision activation storage (uncompressed)",
-          "improvement_percentage": "7.2-11.8%"
-        },
-        "technical_breakdown": {
-          "method": "The method stores activations as persistent low-rank coefficients plus a sparse quantized residual. It computes weight gradients directly from these factors without full decompression, using a 'gradient bridge' to link reconstruction error to parameter-gradient cosine similarity.",
-          "architecture": "STAC-R wrapper, Saved-Surface Predictor (SSP), and a Turbo-fast variant for runtime optimization.",
-          "implementation_details": "Uses low-rank decomposition and sparse quantization for residuals. The SSP (A_C^+/P) estimates peak-memory savings. The Turbo-fast variant achieves 9.50% memory reduction at 0.99x baseline wall time on GPT-2 Medium.",
-          "code_complexity": "The Turbo-fast variant operates at 0.90-0.92x baseline wall time for long sequences (4096) on 7B-8B models, indicating minimal computational overhead compared to standard training."
-        },
-        "relevance_tags": [
-          "memory-optimization",
-          "activation-compression",
-          "large-language-models",
-          "training-efficiency",
-          "low-rank-approximation"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:14:07.680099",
-      "conference_info": {
-        "conference": "NEURIPS",
-        "year": "2026",
-        "comment": "Accepted at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026), Main Track",
-        "raw_comment": "Accepted at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026), Main Track",
-        "category": "General ML/AI",
-        "rank": "A+"
-      }
-    },
-    {
-      "paper": {
-        "title": "What Limits Few-Step Diffusion Bridge Sampling?",
-        "arxiv_id": "2612.27924v1",
-        "authors": [
-          "Sankarshana Venugopal",
-          "Mohammad Mostafavi",
-          "Jonghyun Choi"
-        ],
-        "published": "2026-12-17T05:11:39Z",
-        "updated": "2026-12-17T05:11:39Z",
-        "summary": "Training-free samplers for diffusion bridge models differ in the coordinate in which the denoiser is integrated and where along each step it is evaluated. Why one choice succeeds where another fails has not been fully understood. We analyze these samplers as approximations to one weighted integral of the denoiser per step, whose weighted measure is determined by the bridge dynamics and prediction parametrization. The coordinate, the interpolation basis, and the evaluation nodes remain free. This lets us examine each choice separately. In DBMSolver's log-SNR coordinate, the quadratic integration moment has no elementary closed form but can be computed numerically. In DBIM's coordinate $\\log u$, every polynomial moment is elementary and follows from a one-step recurrence. For the constant-mixing parametrizations considered, the weight density is monotone in $u$, and $x_0$-prediction places 78% of its mass where the denoiser shows under 9% of its variation. Node placement has a particularly large effect. With the basis and moments held fixed, moving the evaluation nodes increases FID by 40% to 311%. These results give High-Order Bridge Samplers (HOBS), which use a single configuration across benchmarks. At 8 NFE, HOBS-3 reduces FID by 6.7% to 47.4% relative to the stronger of DBIM-3 and DBMSolver on each of four benchmarks. HOBS-3 also achieves lower FID than our extension of DBMSolver with numerically computed moments on all four benchmarks.",
-        "categories": "cs.CV",
-        "comment": "Accepted at AAAI 2027 (Main Technical Track). 17 pages, 3 figures, including technical appendices"
-      },
-      "analysis": {
-        "problem_statement": "The paper addresses the lack of theoretical understanding regarding why specific coordinate systems and evaluation nodes in training-free samplers for diffusion bridge models succeed or fail, leading to suboptimal sampling efficiency.",
-        "bottleneck_addressed": "Inefficient and inconsistent few-step sampling in diffusion bridge models due to arbitrary choices in integration coordinates and node placement.",
-        "executive_summary": "This work provides a unified analytical framework for training-free diffusion bridge samplers, revealing that node placement and coordinate choice significantly impact sample quality. By identifying that standard parametrizations waste computational effort in low-variation regions, the authors introduce High-Order Bridge Samplers (HOBS), which achieve superior FID scores with a single, consistent configuration across diverse benchmarks.",
-        "key_metrics": {
-          "primary_metric": "FID (Fr\u00e9chet Inception Distance) reduction at 8 NFE (Number of Function Evaluations)",
-          "metric_value": "6.7% to 47.4% reduction in FID",
-          "baseline": "The stronger of DBIM-3 and DBMSolver on each of four benchmarks",
-          "improvement_percentage": "6.7% - 47.4%"
-        },
-        "technical_breakdown": {
-          "method": "Analyzes samplers as approximations to a weighted integral of the denoiser, where the weight density is determined by bridge dynamics and prediction parametrization. It decouples the coordinate system, interpolation basis, and evaluation nodes to isolate their effects on sampling accuracy.",
-          "architecture": "High-Order Bridge Samplers (HOBS), a training-free sampling algorithm that utilizes a single optimized configuration for coordinate and node placement across different diffusion bridge models.",
-          "implementation_details": "Uses log-SNR and log-u coordinates; computes integration moments (quadratic in log-SNR, polynomial in log-u); optimizes node placement to maximize coverage of denoiser variation; compares against DBIM and DBMSolver with numerically computed moments.",
-          "code_complexity": "Training-free; computational cost is dominated by the number of function evaluations (NFE), with HOBS-3 operating at 8 NFE. Numerical computation of moments in log-SNR is required for baseline comparison but HOBS uses a fixed configuration."
-        },
-        "relevance_tags": [
-          "Diffusion Models",
-          "Sampling Algorithms",
-          "Generative AI",
-          "Numerical Integration",
-          "Training-free Methods"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:18:32.739541",
-      "conference_info": {
-        "conference": "AAAI",
-        "year": "2027",
-        "comment": "Accepted at AAAI 2027 (Main Technical Track). 17 pages, 3 figures, including technical appendices",
-        "raw_comment": "Accepted at AAAI 2027 (Main Technical Track). 17 pages, 3 figures, including technical appendices",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "Query-Aware Truncation and Evidence Recall for Long Inputs",
-        "arxiv_id": "2612.27807v1",
-        "authors": [
-          "Engin Deniz Dogu",
-          "Adarsh Vatsa",
-          "William Eiers"
-        ],
-        "published": "2026-12-17T03:08:21Z",
-        "updated": "2026-12-17T03:08:21Z",
-        "summary": "When a long input exceeds a model's context window, an overflow policy must decide which text to remove. Long-context evaluations commonly cut out the middle of the prompt, keeping text by position alone. They do not report the cut's evidence recall: how often the kept text still holds the evidence. Their scores thus measure the cut as well as the model. Comparisons of truncation with retrieval usually use inputs the model cannot read whole, so they cannot show what truncation loses. We measure that loss and how much of it query-aware truncation recovers at the same budget by keeping the chunks that best match the question, in their original order. We test policies on AA-LCR, MRCR v2 and LongBench-v2 at windows of 32K to 262K tokens and on inputs of up to 1.06M tokens with Qwen3.6-35B-A3B and DeepSeek-V4-Flash. A query-aware configuration fixed before any reported run, the fusion recipe, recovers most of what middle truncation loses: its gain is significant at every window on AA-LCR and MRCR, but not on LongBench-v2, where truncation loses little. Ranking the same chunks without the question recovers less, although on AA-LCR the recipe's chunking and packing also help on their own. On MRCR, the recipe matches a prompt built around the passage to be reproduced whenever it keeps that passage, so its shortfall is one of evidence recall, not of reading. With thinking and the second model, the gain stays significant on MRCR at every window (32K-128K) and on AA-LCR at 32K. Middle truncation also distorts comparisons: in an exploratory comparison, thinking adds less under middle truncation than under the recipe at 12 of 18 model-window pairs, and on MRCR at 64K, it changes middle truncation's score by at most 2 points for either model but raises the recipe's by 9 and 15. Evaluations that truncate should therefore report their overflow policy and, where possible, its evidence recall.",
-        "categories": "cs.IR",
-        "comment": "Accepted at the AAAI-27 Workshop on New Frontiers in Information Retrieval (FrontierIR). 16 pages, 5 figures, 13 tables. Code and results: https://github.com/engindenizdogu/query-aware-truncation"
-      },
-      "analysis": {
-        "problem_statement": "Standard long-context evaluation protocols often use position-based middle truncation, which conflates model capability with information loss by failing to report or optimize for the evidence recall of the retained text.",
-        "bottleneck_addressed": "Context window management and information retrieval efficiency in long-context LLMs.",
-        "executive_summary": "This paper demonstrates that traditional middle truncation significantly distorts model evaluation by discarding query-relevant evidence, leading to scores that reflect the truncation policy rather than the model's reasoning ability. By introducing query-aware truncation that retains chunks best matching the question, the method recovers most of the performance lost to middle truncation, highlighting the critical need for reporting overflow policies and evidence recall in long-context benchmarks.",
-        "key_metrics": {
-          "primary_metric": "Recovery of performance lost to middle truncation (evidence recall gain)",
-          "metric_value": "Significant gain at every window on AA-LCR and MRCR; up to 15 points higher than middle truncation on MRCR at 64K with thinking enabled.",
-          "baseline": "Middle truncation (position-based cutting)",
-          "improvement_percentage": "Not explicitly quantified as a single percentage, but described as recovering 'most' of the loss and showing significant statistical gains across multiple benchmarks."
-        },
-        "technical_breakdown": {
-          "method": "The method employs a query-aware truncation policy that ranks input chunks based on their semantic match to the user's question, retaining the highest-scoring chunks in their original order to fit within the context window budget.",
-          "architecture": "A pre-processing pipeline that chunks long inputs, scores them against the query using a fusion recipe, and packs the selected chunks into the model's context window.",
-          "implementation_details": "Uses a fixed fusion recipe for chunk scoring and packing. Tested on Qwen3.6-35B-A3B and DeepSeek-V4-Flash across windows of 32K-262K tokens and inputs up to 1.06M tokens. Benchmarks include AA-LCR, MRCR v2, and LongBench-v2.",
-          "code_complexity": "Low computational overhead relative to inference, as it involves pre-inference chunk scoring and selection. Code is available on GitHub."
-        },
-        "relevance_tags": [
-          "Long-Context LLMs",
-          "Information Retrieval",
-          "Evaluation Methodology",
-          "Query-Aware Processing"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:14:37.371858",
-      "conference_info": {
-        "conference": "AAAI",
-        "year": "Unknown",
-        "comment": "Accepted at the AAAI-27 Workshop on New Frontiers in Information Retrieval (FrontierIR). 16 pages, 5 figures, 13 tables. Code and results: https://github.com/engindenizdogu/query-aware-truncation",
-        "raw_comment": "Accepted at the AAAI-27 Workshop on New Frontiers in Information Retrieval (FrontierIR). 16 pages, 5 figures, 13 tables. Code and results: https://github.com/engindenizdogu/query-aware-truncation",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "Did My Agent Email the Right Person? Auditing Recipients in Redacted Agent Logs",
-        "arxiv_id": "2612.27678v1",
-        "authors": [
-          "Jeffrey Zhou",
-          "K. Mani Chandy"
-        ],
-        "published": "2026-12-17T00:20:08Z",
-        "updated": "2026-12-17T00:20:08Z",
-        "summary": "An assistant reports that it forwarded an email to our colleague Kofi, but it used the wrong surname in his address. In this run, the wrong and corrected recipients produce identical logs once addresses are replaced with numbered aliases. We study whether privacy-filtered logs preserve enough evidence to check whom an agent contacted. Replaying 1,409 archived sends and forwards from WorkBench, we find that 94 of the 163 wrong sends have identical logs after every permitted correction. A lookup-based checker flags just 2.5% of matched mistakes in the histories where they occurred. Inserting those same wrong addresses into successful histories for the same requests raises this to 99.3%. Successful agents usually looked up the intended people, supplying evidence that mistaken agents omitted. The contrast persists with unredacted addresses. Directory membership catches every WorkBench mistake. In AppWorld, checking the requested relationship catches 23 additional wrong sends to saved contacts that membership alone misses. We test a receipt that uses aliases to compare the tool's recorded destinations with recipients resolved independently from the user's request. Local mail-server tests show why that record must distinguish requested addresses from accepted destinations and preserve uncertainty after a lost acknowledgment.",
-        "categories": "cs.CR",
-        "comment": "7 pages, 4 figures, 4 tables. AAAI 2027 Workshop on Loyal Agents"
-      },
-      "analysis": {
-        "problem_statement": "The paper addresses the challenge of auditing whether an AI agent contacted the correct recipient when privacy filters redact specific email addresses into indistinguishable aliases in system logs.",
-        "bottleneck_addressed": "Verifiability and auditability of agent actions in privacy-preserving environments.",
-        "executive_summary": "As AI agents handle sensitive communications, standard privacy filtering often obscures critical evidence needed to verify if the correct person was contacted. This work demonstrates that while redacted logs alone are insufficient for detection, combining them with independent resolution of user intent (via directory lookups or relationship checks) allows for near-perfect detection of recipient errors.",
-        "key_metrics": {
-          "primary_metric": "Detection rate of wrong recipient sends",
-          "metric_value": "99.3%",
-          "baseline": "Lookup-based checker on matched histories (2.5%)",
-          "improvement_percentage": "96.8%"
-        },
-        "technical_breakdown": {
-          "method": "The study replays archived agent interactions to compare tool-recorded destinations against independently resolved recipients derived from user requests and directory data.",
-          "architecture": "A verification pipeline that cross-references redacted agent logs with external ground truth (directory membership and relationship graphs) to identify discrepancies in recipient selection.",
-          "implementation_details": "Utilizes a receipt mechanism that distinguishes between requested addresses and accepted destinations, preserving uncertainty in cases of lost acknowledgments. It employs directory membership checks and relationship-based validation to catch errors missed by simple alias matching.",
-          "code_complexity": "Not specified; the method relies on log replay and database lookups rather than heavy computational training."
-        },
-        "relevance_tags": [
-          "AI Agent Auditing",
-          "Privacy-Preserving Logs",
-          "Agent Reliability",
-          "Email Automation"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:10:06.344483",
-      "conference_info": {
-        "conference": "AAAI",
-        "year": "2027",
-        "comment": "7 pages, 4 figures, 4 tables. AAAI 2027 Workshop on Loyal Agents",
-        "raw_comment": "7 pages, 4 figures, 4 tables. AAAI 2027 Workshop on Loyal Agents",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "A Transaction-Identity Framework for Deterministic Timeout Root-Cause Isolation in Subsystem and SoC Verification",
-        "arxiv_id": "2612.27919v1",
-        "authors": [
-          "Vikash Kumar"
-        ],
-        "published": "2026-12-17T05:10:22Z",
-        "updated": "2026-12-17T05:10:22Z",
-        "summary": "Simulation timeouts are a recurring class of regression failure in modern SoC verification, yet existing tools offer no mechanism to classify their root cause: every timeout manifests as a silent termination with identical symptom, masking fundamentally different underlying failure classes. We present a progress-based timeout debug framework that reframes simulation timeouts as forward-progress violations: observable, classifiable, and diagnosable at first occurrence without simulation restart. The framework introduces a lightweight unique-identifier (UID) mechanism assigned exclusively at the scenario layer, three protocol-agnostic progress monitors, and a subsystem telemetry agent that correlates per-channel RTL state with transaction identity to produce three-layer diagnostic reports spanning sequence, RTL, and bus layers. We validate the framework across three AMBA protocol DUTs (AHB-Lite DMA, AXI-Lite DMA, AHB2APB bridge) covering nine injected fault scenarios in three distinct failure classes. The framework detects all nine faults at first occurrence with zero re-runs, identifies failures invisible to conventional scoreboards, and ports across protocols with a shared monitor core requiring zero modification. The approach generalises to any transaction-oriented block (DMA engines, bridges, interconnects, and coherency agents) where a request-to-completion lifecycle can be instrumented.",
-        "categories": "cs.AR",
-        "comment": "A shorter version was accepted in the Engineering Track at DAC 2026"
-      },
-      "analysis": {
-        "problem_statement": "Existing SoC verification tools lack a mechanism to classify the root cause of simulation timeouts, which manifest as silent terminations that mask fundamentally different underlying failure classes.",
-        "bottleneck_addressed": "This addresses a hardware verification and debugging bottleneck, specifically the inefficiency of regression testing and root-cause analysis in System-on-Chip (SoC) design, rather than a direct AI model training or inference bottleneck.",
-        "executive_summary": "This work is relevant to the AI landscape primarily through the lens of AI-assisted hardware design and verification, where automated debugging of complex SoC regressions is a critical challenge. By providing a deterministic, classifiable framework for timeout isolation, it enables more efficient feedback loops for AI-driven verification agents or automated debug pipelines. It reduces the computational cost of debugging by eliminating the need for simulation restarts and re-runs to identify fault origins.",
-        "key_metrics": {
-          "primary_metric": "Detection of injected faults at first occurrence without simulation restart",
-          "metric_value": "9/9 faults detected, 0 re-runs",
-          "baseline": "Conventional scoreboards and existing timeout debug tools",
-          "improvement_percentage": "Not explicitly quantified as a percentage, but represents a qualitative shift from post-mortem analysis to real-time, zero-restart isolation."
-        },
-        "technical_breakdown": {
-          "method": "The framework reframes simulation timeouts as forward-progress violations using a lightweight unique-identifier (UID) mechanism assigned at the scenario layer. It employs protocol-agnostic progress monitors and a subsystem telemetry agent to correlate per-channel RTL state with transaction identity.",
-          "architecture": "Key components include the scenario-layer UID assignment, three protocol-agnostic progress monitors, and a subsystem telemetry agent that generates three-layer diagnostic reports spanning sequence, RTL, and bus layers.",
-          "implementation_details": "The system was validated on three AMBA protocol DUTs (AHB-Lite DMA, AXI-Lite DMA, AHB2APB bridge) using nine injected fault scenarios across three failure classes. It utilizes a shared monitor core that requires zero modification when porting across protocols.",
-          "code_complexity": "The framework is described as lightweight and deterministic, operating at first occurrence without simulation restart. Specific computational complexity metrics (e.g., O(n) complexity or cycle overhead) are not provided in the summary."
-        },
-        "relevance_tags": [
-          "SoC Verification",
-          "Hardware Debugging",
-          "AMBA Protocols",
-          "Regression Testing",
-          "Formal Verification"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:19:05.212060",
-      "conference_info": {
-        "conference": "DAC",
-        "year": "2026",
-        "comment": "A shorter version was accepted in the Engineering Track at DAC 2026",
-        "raw_comment": "A shorter version was accepted in the Engineering Track at DAC 2026",
-        "category": "Hardware & EDA",
-        "rank": "B"
-      }
-    },
-    {
-      "paper": {
-        "title": "Optimizing Classical Multiresolution B-Spline Registration for Large Respiratory Motion in Lung CT (Learn2Breath)",
-        "arxiv_id": "2612.28421v1",
-        "authors": [
-          "Hengjie Liu",
-          "Chushu Shen",
-          "Xinyi Fu",
-          "Ke Sheng"
-        ],
-        "published": "2026-12-17T11:19:08Z",
-        "updated": "2026-12-17T11:19:08Z",
-        "summary": "We present our solution to Learn2Breath, the lung CT registration challenge at Learn2Reg 2026. Our team placed second among 16 teams in the final test phase. Our solution is a straightforward reimplementation of classical multiresolution B-spline registration in PyTorch with GPU acceleration. We used CT intensities alone, without segmentation masks or trained segmentation models. To accommodate large respiratory motion, we optimized the B-spline control points over a five-level image pyramid. To reduce folding, we introduced a non-diffeomorphic volume (NDV) penalty during the final 100 optimization steps. We accelerated registration through convergence-based early stopping, caching of image statistics, and an efficient implementation of the NDV loss using tensor slicing. Our code is available at https://github.com/HengjieLiu/RightPriorDIR. We further share two lessons we learned about evaluating deformable image registration. First, like weakly supervised deep learning methods, optimization-based methods can leverage segmentation labels to achieve high Dice scores. When segmentation labels are unavailable at test time, one can simply train a segmentation network and use its predictions to guide registration. We recommend matching the level of supervision when comparing learning-based and optimization-based methods. We also highlight the risk of circular validation when the same labels are used to guide and evaluate registration, and recommend keeping reference validation labels private. Second, we found that the folding rate and NDV are relatively easy to suppress through targeted loss functions or postprocessing. In our experiments, as few as 20 refinement steps brought both metrics close to zero. However, a fold-free deformation can still exhibit substantial anatomical distortion. How best to evaluate the anatomical plausibility of such deformations remains an open question.",
-        "categories": "cs.CV",
-        "comment": "Accepted at Learn2Reg 2026, MICCAI 2026. To appear in Proceedings of Machine Learning Research (PMLR). 17 pages, 2 figures. Code available at https://github.com/HengjieLiu/RightPriorDIR"
-      },
-      "analysis": {
-        "problem_statement": "The paper addresses the challenge of accurately registering lung CT images with large respiratory motion using classical optimization-based methods without relying on segmentation masks or deep learning architectures.",
-        "bottleneck_addressed": "It addresses the bottleneck of computational efficiency and anatomical plausibility in deformable image registration, specifically highlighting that standard metrics like folding rate do not guarantee anatomical correctness and that supervision levels must be matched for fair comparison between optimization and learning-based methods.",
-        "executive_summary": "This work demonstrates that a straightforward, GPU-accelerated reimplementation of classical B-spline registration can achieve competitive results (2nd place) in a major medical imaging challenge, challenging the assumption that deep learning is strictly necessary for state-of-the-art performance. It provides critical insights into evaluation pitfalls, such as circular validation and the insufficiency of fold-free metrics for assessing anatomical distortion.",
-        "key_metrics": {
-          "primary_metric": "Challenge ranking and registration accuracy (Dice score) under large respiratory motion",
-          "metric_value": "2nd place out of 16 teams",
-          "baseline": "Other 15 teams in the Learn2Breath challenge (Learn2Reg 2026)",
-          "improvement_percentage": "Not quantified in summary"
-        },
-        "technical_breakdown": {
-          "method": "Classical multiresolution B-spline registration implemented in PyTorch with GPU acceleration, using CT intensities only.",
-          "architecture": "Five-level image pyramid for optimization; B-spline control points as deformation parameters.",
-          "implementation_details": "Non-diffeomorphic volume (NDV) penalty applied in the final 100 steps to reduce folding; convergence-based early stopping; caching of image statistics; efficient NDV loss via tensor slicing.",
-          "code_complexity": "Low computational overhead compared to deep learning models due to lack of training; accelerated via GPU and early stopping."
-        },
-        "relevance_tags": [
-          "Medical Imaging",
-          "Deformable Image Registration",
-          "Optimization-Based Methods",
-          "Lung CT",
-          "Evaluation Metrics"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:15:11.701674",
-      "conference_info": {
-        "conference": "MICCAI",
-        "year": "2026",
-        "comment": "Accepted at Learn2Reg 2026, MICCAI 2026. To appear in Proceedings of Machine Learning Research (PMLR). 17 pages, 2 figures. Code available at https://github.com/HengjieLiu/RightPriorDIR",
-        "raw_comment": "Accepted at Learn2Reg 2026, MICCAI 2026. To appear in Proceedings of Machine Learning Research (PMLR). 17 pages, 2 figures. Code available at https://github.com/HengjieLiu/RightPriorDIR",
-        "category": "Medical & Biomedical AI",
-        "rank": "A"
-      }
-    },
-    {
-      "paper": {
-        "title": "DIALOG DeID: Role and Privacy Aware Transcription for Clinical Interviews Beyond WER",
-        "arxiv_id": "2612.28286v1",
-        "authors": [
-          "Guilherme C. Oliveira",
-          "Dominic Dwyer",
-          "Stephanie Fong",
-          "Leandro A. Passos",
-          "Dan Mo",
-          "Benjamin Dixon",
-          "Phillip Wolff",
-          "Scott W. Woods",
-          "Martha Shenton",
-          "Barnaby Nelson",
-          "Zongyuan Ge"
-        ],
-        "published": "2026-12-17T09:51:31Z",
-        "updated": "2026-12-17T09:51:31Z",
-        "summary": "Clinical risk interviews depend on who said what and on meaning-critical cues such as negation, modality/uncertainty, and time. We present DIALOG-DeID, a configurable pipeline for long-form clinical dialogue that integrates ASR, diarization, automatic role mapping (clinician vs. interviewee), and transcript de-identification within a unified segment representation. We propose an evaluation recipe beyond WER by combining (i) speaker-attributed WER (sWER) to capture misattribution, and (ii) Qualifier/Temporal Preservation (QTP-F1), an auditable lexical cue metric targeting negation, modality/uncertainty, and temporal anchors. On PSYCHS-Bench, the best aggregate WER was 13.3$\\pm$1.4 while role-attributed sWER remained 33.1$\\pm$6.7; semantic audit found cue drops in 20-24% of snippets and hard negation flips in 2-4%, motivating meaning-aware evaluation for privacy-constrained clinical ASR. Code: https://github.com/GuiCamargoX/dialog-deid.",
-        "categories": "cs.CL",
-        "comment": "5 pages. Published in Interspeech 2026"
-      },
-      "analysis": {
-        "problem_statement": "Standard speech recognition metrics like WER fail to capture critical semantic errors in clinical interviews, such as speaker misattribution and the loss of meaning-critical cues like negation and temporal anchors.",
-        "bottleneck_addressed": "Evaluation fidelity and semantic preservation in privacy-constrained, role-specific clinical transcription pipelines.",
-        "executive_summary": "This paper addresses the gap between acoustic accuracy and clinical utility in automated transcription by introducing a unified pipeline that integrates ASR, diarization, and de-identification. It proposes a new evaluation framework that prioritizes speaker attribution and the preservation of semantic qualifiers over raw word error rates, which is crucial for maintaining the integrity of clinical risk assessments.",
-        "key_metrics": {
-          "primary_metric": "Speaker-attributed WER (sWER) and Qualifier/Temporal Preservation (QTP-F1)",
-          "metric_value": "sWER 33.1\u00b16.7; QTP-F1 indicates 20-24% cue drops and 2-4% hard negation flips",
-          "baseline": "Standard WER (13.3\u00b11.4) on PSYCHS-Bench",
-          "improvement_percentage": "N/A (Paper introduces new metrics rather than claiming a percentage improvement over a single baseline)"
-        },
-        "technical_breakdown": {
-          "method": "A configurable pipeline that processes long-form clinical dialogue through a unified segment representation, integrating ASR, diarization, automatic role mapping, and de-identification.",
-          "architecture": "Unified segment representation linking ASR output, speaker diarization labels, role assignments (clinician vs. interviewee), and de-identification masks.",
-          "implementation_details": "Automatic role mapping distinguishes between clinician and interviewee; evaluation uses speaker-attributed WER (sWER) to detect misattribution and QTP-F1 to audit the preservation of negation, modality, and temporal cues.",
-          "code_complexity": "Not specified in metadata; pipeline is configurable and open-source."
-        },
-        "relevance_tags": [
-          "Clinical NLP",
-          "Speech Recognition",
-          "Data Privacy",
-          "Evaluation Metrics"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:12:35.590492",
-      "conference_info": {
-        "conference": "Interspeech",
-        "year": "2026",
-        "comment": "5 pages. Published in Interspeech 2026",
-        "raw_comment": "5 pages. Published in Interspeech 2026",
-        "category": "Natural Language Processing",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "PRISM-DS: Closing the Task-Profile-to-Skill Loop for Data-Science Agents",
-        "arxiv_id": "2612.27692v1",
-        "authors": [
-          "Fan Shu",
-          "Yite Wang",
-          "Ruofan Wu",
-          "Boyi Liu",
-          "Zhewei Yao",
-          "Yuxiong He",
-          "Feng Yan"
-        ],
-        "published": "2026-12-17T00:40:11Z",
-        "updated": "2026-12-17T00:40:11Z",
-        "summary": "Large language models (LLMs) have enabled automating end-to-end data-science pipelines, yet robust solutions still require aligning modeling choices with the data, the evaluation metrics, and task-specific challenges. Existing agents often lack explicit diagnostic mechanisms; instead, they rely on parametric memory or external resources that are weakly tied to the problem. This often results in generic or misaligned designs. To bridge this gap, we propose PRISM-DS, a framework that closes the loop between profiling and skill retrieval. PRISM-DS employs a profiler to extract structured task characteristics, which serve as queries for an LLM retrieval agent. PRISM-DS then searches a taxonomy-aligned knowledge base of 4,421 curated skills distilled from 1,504 medal-winning notebooks, with optional web tools. These retrieved skills guide initial solution generation. During block refinement, the retrieval is performed again by combining the task characteristics with the stage specific pipeline to obtain stage-targeted skills. To ensure reliable candidate selection, we further integrate fixed-split validation and submission verifier. On DSBench with GPT-5, the core loop alone achieves 62.48% RPG, while the full system reaches 64.01%, compared with 54.99% for the strongest baseline under matched CPU-only solution budgets. The full system also reaches 48.38 on DareBench modeling tasks and secures medals on 52.94% of MLE-Bench-Lite tasks, versus 35.29% for the strongest baseline in our matched-budget comparison.",
-        "categories": "cs.AI",
-        "comment": "Accepted to Findings of EACL 2027"
-      },
-      "analysis": {
-        "problem_statement": "Existing data-science agents lack explicit diagnostic mechanisms to align modeling choices with specific task characteristics, resulting in generic or misaligned pipeline designs.",
-        "bottleneck_addressed": "Lack of explicit task profiling and skill retrieval alignment in autonomous data science agents.",
-        "executive_summary": "PRISM-DS addresses the gap between task understanding and solution generation by closing the loop between structured task profiling and retrieval from a curated knowledge base. This approach significantly improves the robustness and alignment of automated data science pipelines compared to agents relying solely on parametric memory or weakly tied external resources.",
-        "key_metrics": {
-          "primary_metric": "Relative Performance Gain (RPG) on DSBench",
-          "metric_value": "64.01%",
-          "baseline": "Strongest baseline under matched CPU-only solution budgets (54.99%)",
-          "improvement_percentage": "16.4%"
-        },
-        "technical_breakdown": {
-          "method": "The framework uses a profiler to extract structured task characteristics, which query an LLM retrieval agent to fetch skills from a taxonomy-aligned knowledge base. These skills guide initial solution generation and are re-retrieved during block refinement using stage-specific pipeline context.",
-          "architecture": "Components include a Task Profiler, an LLM Retrieval Agent, a Knowledge Base of 4,421 curated skills (distilled from 1,504 medal-winning notebooks), optional web tools, a Fixed-Split Validation module, and a Submission Verifier.",
-          "implementation_details": "Skills are distilled from medal-winning notebooks. The system employs a two-stage retrieval process: initial retrieval based on task characteristics and refinement-stage retrieval combining task characteristics with the specific pipeline stage. Validation is enforced via fixed-split validation and a submission verifier to ensure reliable candidate selection.",
-          "code_complexity": "The paper does not specify computational complexity or training time, but notes the system operates under matched CPU-only solution budgets, implying efficiency constraints are considered in the evaluation setup."
-        },
-        "relevance_tags": [
-          "Data Science Agents",
-          "Retrieval-Augmented Generation",
-          "Automated Machine Learning",
-          "Task Profiling",
-          "LLM Agents"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-17T23:10:04.150600",
-      "conference_info": {
-        "conference": "EACL",
-        "year": "2027",
-        "comment": "Accepted to Findings of EACL 2027",
-        "raw_comment": "Accepted to Findings of EACL 2027",
-        "category": "Natural Language Processing",
-        "rank": "A"
       }
     }
   ],
@@ -1106,14 +436,14 @@
     "Blockchain & Cryptography",
     "Other"
   ],
-  "filter_date": "2026-12-17",
+  "filter_date": "2026-12-18",
   "metrics": {
     "dashboard": {
-      "previous_date": "2026-12-16",
-      "previous_count": 40,
-      "current_date": "2026-12-17",
-      "current_count": 21,
-      "day_change": -19,
+      "previous_date": "2026-12-17",
+      "previous_count": 21,
+      "current_date": "2026-12-18",
+      "current_count": 8,
+      "day_change": -13,
       "trend": "\ud83d\udcc9 DOWN"
     }
   },
