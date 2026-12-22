@@ -1,60 +1,6 @@
 {
-  "last_updated": "2026-12-20T23:13:46.122243",
+  "last_updated": "2026-12-21T22:53:36.019756",
   "dates": {
-    "2026-12-13": {
-      "count": 1,
-      "papers": [
-        {
-          "paper": {
-            "title": "Generation in the Limit as a Criterion of Scientific Success",
-            "arxiv_id": "2612.20321v1",
-            "authors": [
-              "Brett Mullins"
-            ],
-            "published": "2026-12-13T00:13:22Z",
-            "updated": "2026-12-13T00:13:22Z",
-            "summary": "Generative models are judged to be learning, rather than reproducing their training data, when their outputs are valid and novel; Kleinberg and Mullainathan's generation in the limit idealizes this standard for the task of learning a formal language. We ask what it amounts to as a criterion of success for generative AI in science. In the topological framework of formal learning theory, generation is dual to the well-studied criterion of identification in the limit: identification seeks conjectures at least as strong as the true answer, generation seeks verifiable predictions at least as weak. Novelty in generation admits two readings: a prediction may be merely unobserved, or not entailed by the evidence. Only the second, logical novelty, commits a generator to predictions the evidence does not guarantee, and unlike the first it is insensitive to how evidence is labeled. Logical generation and identification are independent in general; however, on binary (yes/no) questions the former implies the latter.",
-            "categories": "cs.LG",
-            "comment": "Appeared at NeurIPS 2026 AI & Scientific Knowledge Workshop"
-          },
-          "analysis": {
-            "problem_statement": "The paper defines and analyzes 'generation in the limit' as a formal criterion for scientific success in generative AI, distinguishing it from identification in the limit and clarifying the role of logical novelty.",
-            "bottleneck_addressed": "Theoretical ambiguity in evaluating whether generative models are learning novel scientific insights versus merely reproducing training data.",
-            "executive_summary": "This work provides a topological framework to rigorously define when a generative model is successfully learning science, rather than just memorizing. It establishes that logical novelty, where predictions are not entailed by evidence, is the critical metric for scientific generation, and proves that for binary questions, logical generation implies identification in the limit.",
-            "key_metrics": {
-              "primary_metric": "Theoretical independence and implication relationships between logical generation and identification in the limit.",
-              "metric_value": "N/A (Theoretical paper)",
-              "baseline": "Kleinberg and Mullainathan's generation in the limit idealization.",
-              "improvement_percentage": "N/A"
-            },
-            "technical_breakdown": {
-              "method": "Utilizes the topological framework of formal learning theory to dualize identification in the limit (seeking strong conjectures) with generation in the limit (seeking weak, verifiable predictions).",
-              "architecture": "Conceptual framework based on formal language learning theory, distinguishing between 'unobserved' novelty and 'logical' novelty (not entailed by evidence).",
-              "implementation_details": "Analyzes the logical properties of generators, specifically proving that logical generation and identification are independent in general but that logical generation implies identification on binary (yes/no) questions.",
-              "code_complexity": "N/A (Theoretical analysis)"
-            },
-            "relevance_tags": [
-              "Formal Learning Theory",
-              "Generative AI",
-              "Scientific Discovery",
-              "Logical Novelty",
-              "Topological Framework"
-            ],
-            "confidence": "high"
-          },
-          "analyzed_at": "2026-12-14T22:53:33.864220",
-          "conference_info": {
-            "conference": "NeurIPS",
-            "year": "2026",
-            "comment": "Appeared at NeurIPS 2026 AI & Scientific Knowledge Workshop",
-            "raw_comment": "Appeared at NeurIPS 2026 AI & Scientific Knowledge Workshop",
-            "category": "General ML/AI",
-            "rank": "A+"
-          }
-        }
-      ],
-      "updated_at": "2026-12-14T22:53:34.873707"
-    },
     "2026-12-15": {
       "count": 45,
       "papers": [
@@ -6004,6 +5950,63 @@
         }
       ],
       "updated_at": "2026-12-20T23:13:46.122239"
+    },
+    "2026-12-20": {
+      "count": 1,
+      "papers": [
+        {
+          "paper": {
+            "title": "A Graded Delegation Architecture for Agentic Commerce",
+            "arxiv_id": "2612.31368v1",
+            "authors": [
+              "Chi-Jen Wu",
+              "Yun-Chien Lin",
+              "Ying-Hsin Lu",
+              "Yi-Hsuan Wang"
+            ],
+            "published": "2026-12-20T11:42:11Z",
+            "updated": "2026-12-20T11:42:11Z",
+            "summary": "Consumer agentic commerce places an autonomous agent between a person and an irreversible payment. Deployments that differ widely in financial exposure are described with one word, although the difference that matters lies in what the surrounding system will let the model commit. We derive an architecture for graded delegation. A deployment is located by three observable axes: decision authority, execution autonomy, and exception authority. The axes order deployments only partially, so two configurations that delegate more control on different axes remain incomparable; six canonical profiles mark recognizable points in that space. We develop three results over this model. First, a policy layer can be built that binds the human principal as well as the agent: widening is allowed only on a governance channel with a deliberate delay and an out-of-band authenticator, which bounds what an adversary obtains by deceiving the principal for less than that delay. Second, a delegation level can be stated as a conjunction of predicates over an issued token and a decision record, so that an auditor decides a level claim by issuing requests, reading logs, and injecting a deviation, against an operator that runs the code it publishes. Third, exception authority bounds the remedies admissible after an irreversible commitment independently of the bound on ordinary action; no single autonomy parameter orders the two. The design is derived one constraint at a time, each stated with the requirement it satisfies and the quality attribute it degrades. A testbed implementing the design certifies level claims, injects outages and deviations, measures the cost of enforcement, and compares four agent arms under live models.",
+            "categories": "cs.MA",
+            "comment": "22 pages, 2 figures, 7 Tables for IEEE Transactions on Dependable and Secure Computing"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the lack of a formal framework to distinguish and secure consumer agentic commerce deployments that vary significantly in financial exposure and the specific permissions granted to autonomous agents.",
+            "bottleneck_addressed": "Trust, safety, and governance in autonomous agent decision-making involving irreversible financial commitments.",
+            "executive_summary": "This work provides a rigorous architectural model for 'graded delegation' in agentic commerce, moving beyond binary trust models to a multi-axis system of decision, execution, and exception authority. It is critical for the current AI landscape as it offers a verifiable method to bound adversary gains in scenarios where agents interact with irreversible payment systems, enabling safer deployment of high-stakes autonomous agents.",
+            "key_metrics": {
+              "primary_metric": "Certification of delegation level claims and measurement of enforcement costs under injected outages and deviations.",
+              "metric_value": "Not specified in abstract",
+              "baseline": "Four agent arms under live models compared within the testbed",
+              "improvement_percentage": "Not specified in abstract"
+            },
+            "technical_breakdown": {
+              "method": "The solution derives a policy layer that binds both the human principal and the agent, using a governance channel with deliberate delay and out-of-band authentication to limit adversary gains from deception. Delegation levels are formalized as conjunctions of predicates over issued tokens and decision records, allowing auditors to verify claims through log inspection and deviation injection.",
+              "architecture": "A graded delegation architecture defined by three observable axes: decision authority, execution autonomy, and exception authority. It includes six canonical profiles, a policy layer with governance channels, and a testbed for certification and live model comparison.",
+              "implementation_details": "The design is derived constraint-by-constraint, specifying requirements and degraded quality attributes. The testbed implements the design to certify level claims, inject outages/deviations, and measure enforcement costs. Exception authority is treated independently from ordinary action bounds.",
+              "code_complexity": "Not explicitly stated, but implies overhead from governance delays, out-of-band authentication, and continuous auditing/injection mechanisms."
+            },
+            "relevance_tags": [
+              "Agentic Commerce",
+              "AI Safety",
+              "Delegation Architecture",
+              "Financial Security",
+              "Autonomous Agents"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-21T22:53:35.009565",
+          "conference_info": {
+            "conference": "IEEE Transactions on Dependable and Secure Computing",
+            "year": "Unknown",
+            "comment": "22 pages, 2 figures, 7 Tables for IEEE Transactions on Dependable and Secure Computing",
+            "raw_comment": "22 pages, 2 figures, 7 Tables for IEEE Transactions on Dependable and Secure Computing",
+            "category": "Security",
+            "rank": ""
+          }
+        }
+      ],
+      "updated_at": "2026-12-21T22:53:36.019753"
     }
   }
 }
