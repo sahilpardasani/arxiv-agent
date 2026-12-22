@@ -1,421 +1,56 @@
 {
-  "last_updated": "2026-12-20T23:13:46.117582",
-  "total_papers": 8,
+  "last_updated": "2026-12-21T22:53:36.015315",
+  "total_papers": 1,
   "papers": [
     {
       "paper": {
-        "title": "Factored Q-Chunking",
-        "arxiv_id": "2612.30343v1",
+        "title": "A Graded Delegation Architecture for Agentic Commerce",
+        "arxiv_id": "2612.31368v1",
         "authors": [
-          "Zecheng Zhu",
-          "Hongze Yu",
-          "Stephen James"
+          "Chi-Jen Wu",
+          "Yun-Chien Lin",
+          "Ying-Hsin Lu",
+          "Yi-Hsuan Wang"
         ],
-        "published": "2026-12-18T09:10:31Z",
-        "updated": "2026-12-18T09:10:31Z",
-        "summary": "Reinforcement learning (RL) from demonstrations can teach robots long-horizon manipulation skills despite sparse rewards. Q-chunking, a simple and effective recipe for this setting, has the policy output a short sequence (a chunk) of future actions and scores the whole chunk with one critic. However, it commits every joint of the robot to the same chunk, even though many robots combine parts that act on different time scales, such as a mobile base carrying two arms, or an arm carrying a dexterous hand. Letting some joints re-plan mid-chunk breaks value learning, because a critic over the full chunk then scores actions that are never executed. We propose Factored Q-Chunking (FQC), which commits a slow part of the action for the full chunk, re-plans a fast part halfway through, and gives each part its own critic that scores exactly the actions that part executes. FQC selects actions by ranking candidates with these critics; since ranking is itself the largest single step over released Q-chunking, we compare with a single critic that ranks the same candidates. Against it, FQC improves online fine-tuning on DexJoCo (arm and hand; pooled success 0.231 to 0.327), is on par on BiGym (base and two arms; 0.440 and 0.480), and succeeds in 40 of 60 episodes against 28 on a real humanoid arm with a dexterous hand. Ablations show that matching each critic to what is actually executed is essential.",
-        "categories": "cs.RO",
-        "comment": "Accepted to ICLR 2027"
+        "published": "2026-12-20T11:42:11Z",
+        "updated": "2026-12-20T11:42:11Z",
+        "summary": "Consumer agentic commerce places an autonomous agent between a person and an irreversible payment. Deployments that differ widely in financial exposure are described with one word, although the difference that matters lies in what the surrounding system will let the model commit. We derive an architecture for graded delegation. A deployment is located by three observable axes: decision authority, execution autonomy, and exception authority. The axes order deployments only partially, so two configurations that delegate more control on different axes remain incomparable; six canonical profiles mark recognizable points in that space. We develop three results over this model. First, a policy layer can be built that binds the human principal as well as the agent: widening is allowed only on a governance channel with a deliberate delay and an out-of-band authenticator, which bounds what an adversary obtains by deceiving the principal for less than that delay. Second, a delegation level can be stated as a conjunction of predicates over an issued token and a decision record, so that an auditor decides a level claim by issuing requests, reading logs, and injecting a deviation, against an operator that runs the code it publishes. Third, exception authority bounds the remedies admissible after an irreversible commitment independently of the bound on ordinary action; no single autonomy parameter orders the two. The design is derived one constraint at a time, each stated with the requirement it satisfies and the quality attribute it degrades. A testbed implementing the design certifies level claims, injects outages and deviations, measures the cost of enforcement, and compares four agent arms under live models.",
+        "categories": "cs.MA",
+        "comment": "22 pages, 2 figures, 7 Tables for IEEE Transactions on Dependable and Secure Computing"
       },
       "analysis": {
-        "problem_statement": "Standard Q-chunking fails in multi-scale robotic systems because it forces all joints to commit to a single action chunk, preventing faster-acting components from re-planning mid-chunk without breaking value learning.",
-        "bottleneck_addressed": "Temporal mismatch in action commitment for heterogeneous robotic systems with components operating on different time scales.",
-        "executive_summary": "This paper addresses a critical limitation in imitation learning for complex, multi-limb robots by decoupling the planning horizon for slow and fast joints. By introducing separate critics for each action factor, it enables mid-chunk re-planning for dexterous or mobile components without corrupting the value function, thereby improving sample efficiency and success rates in long-horizon manipulation tasks.",
+        "problem_statement": "The paper addresses the lack of a formal framework to distinguish and secure consumer agentic commerce deployments that vary significantly in financial exposure and the specific permissions granted to autonomous agents.",
+        "bottleneck_addressed": "Trust, safety, and governance in autonomous agent decision-making involving irreversible financial commitments.",
+        "executive_summary": "This work provides a rigorous architectural model for 'graded delegation' in agentic commerce, moving beyond binary trust models to a multi-axis system of decision, execution, and exception authority. It is critical for the current AI landscape as it offers a verifiable method to bound adversary gains in scenarios where agents interact with irreversible payment systems, enabling safer deployment of high-stakes autonomous agents.",
         "key_metrics": {
-          "primary_metric": "Pooled success rate on DexJoCo benchmark",
-          "metric_value": "0.327",
-          "baseline": "Single critic ranking the same candidates (0.231)",
-          "improvement_percentage": "41.6%"
+          "primary_metric": "Certification of delegation level claims and measurement of enforcement costs under injected outages and deviations.",
+          "metric_value": "Not specified in abstract",
+          "baseline": "Four agent arms under live models compared within the testbed",
+          "improvement_percentage": "Not specified in abstract"
         },
         "technical_breakdown": {
-          "method": "Factored Q-Chunking (FQC) splits the action space into slow and fast components. The slow component is committed for the full chunk duration, while the fast component is re-planned halfway through. Distinct critics score the specific actions executed by each component, ensuring value consistency.",
-          "architecture": "Dual-critic architecture where one critic evaluates the slow action sequence and another evaluates the fast action sequence. Action selection is performed by ranking candidate actions using these respective critics.",
-          "implementation_details": "The method relies on ranking candidates with the factored critics rather than a single monolithic critic. It specifically targets the mismatch between committed actions and executed actions in standard Q-chunking.",
-          "code_complexity": "Increases computational overhead due to the ranking step and maintenance of multiple critics, but the paper notes that ranking is the largest single step in released Q-chunking, implying the additional cost is manageable relative to the baseline."
+          "method": "The solution derives a policy layer that binds both the human principal and the agent, using a governance channel with deliberate delay and out-of-band authentication to limit adversary gains from deception. Delegation levels are formalized as conjunctions of predicates over issued tokens and decision records, allowing auditors to verify claims through log inspection and deviation injection.",
+          "architecture": "A graded delegation architecture defined by three observable axes: decision authority, execution autonomy, and exception authority. It includes six canonical profiles, a policy layer with governance channels, and a testbed for certification and live model comparison.",
+          "implementation_details": "The design is derived constraint-by-constraint, specifying requirements and degraded quality attributes. The testbed implements the design to certify level claims, inject outages/deviations, and measure enforcement costs. Exception authority is treated independently from ordinary action bounds.",
+          "code_complexity": "Not explicitly stated, but implies overhead from governance delays, out-of-band authentication, and continuous auditing/injection mechanisms."
         },
         "relevance_tags": [
-          "Reinforcement Learning",
-          "Robotics",
-          "Imitation Learning",
-          "Multi-scale Control"
+          "Agentic Commerce",
+          "AI Safety",
+          "Delegation Architecture",
+          "Financial Security",
+          "Autonomous Agents"
         ],
         "confidence": "high"
       },
-      "analyzed_at": "2026-12-20T23:10:54.437543",
+      "analyzed_at": "2026-12-21T22:53:35.009565",
       "conference_info": {
-        "conference": "ICLR",
-        "year": "2027",
-        "comment": "Accepted to ICLR 2027",
-        "raw_comment": "Accepted to ICLR 2027",
-        "category": "General ML/AI",
+        "conference": "IEEE Transactions on Dependable and Secure Computing",
+        "year": "Unknown",
+        "comment": "22 pages, 2 figures, 7 Tables for IEEE Transactions on Dependable and Secure Computing",
+        "raw_comment": "22 pages, 2 figures, 7 Tables for IEEE Transactions on Dependable and Secure Computing",
+        "category": "Security",
         "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "ForceWorld: A Force World Simulator with Visual and Force Feedback",
-        "arxiv_id": "2612.30334v1",
-        "authors": [
-          "Yefei Chen",
-          "Yaxuan Li",
-          "Zhongyi Zhou",
-          "Junjie Wen",
-          "Jinming Li",
-          "Minjie Zhu",
-          "Yaxin Peng",
-          "Chaomin Shen",
-          "Yichen Zhu"
-        ],
-        "published": "2026-12-18T09:05:15Z",
-        "updated": "2026-12-18T09:05:15Z",
-        "summary": "Many existing world models focus on predicting future visual observations conditioned on robot actions. In contact-rich manipulation, however, distinct physical outcomes can appear visually similar. In such cases, force signals can provide key information about how the robot interacts with its environment. Therefore, we present ForceWorld, an action-conditioned world simulator that provides visual and force feedback to support closed-loop rollouts and evaluation of force-aware policies. Built on a pretrained video diffusion transformer, ForceWorld jointly denoises video and force representations to generate multi-view RGB observations and external joint-torque. To capture evolving contact conditions and their dependence on robot actions, we therefore augment framewise torque embeddings with a temporal encoder and directly modulate torque denoising with action inputs. Across four real-world contact-rich manipulation tasks, ForceWorld reduces high-load torque prediction RMSE by 26.6% compared with TACO, while also outperforming both evaluated video-prediction baselines. The predicted feedback enables closed-loop policy rollouts over minute-scale task horizons. This supports downstream policy evaluation, with success rates strongly correlated with those in real-world execution (Pearson r = 0.956).",
-        "categories": "cs.RO",
-        "comment": "Accepted by ICLR 2027"
-      },
-      "analysis": {
-        "problem_statement": "Existing visual world models fail to distinguish between physically distinct but visually similar contact-rich manipulation outcomes, lacking the force feedback necessary for accurate closed-loop policy evaluation.",
-        "bottleneck_addressed": "The lack of multimodal (visual and tactile/force) state prediction in world models, which limits the ability to simulate and evaluate force-aware robotic policies in contact-rich environments.",
-        "executive_summary": "ForceWorld addresses the critical gap in robotic simulation where visual similarity masks physical differences in contact-rich tasks. By jointly predicting video and joint torques, it enables high-fidelity closed-loop rollouts that correlate strongly with real-world success rates, thereby improving the reliability of offline policy evaluation.",
-        "key_metrics": {
-          "primary_metric": "Reduction in high-load torque prediction RMSE",
-          "metric_value": "26.6% reduction",
-          "baseline": "TACO",
-          "improvement_percentage": "26.6"
-        },
-        "technical_breakdown": {
-          "method": "Action-conditioned world simulator that jointly denoises video and force representations using a pretrained video diffusion transformer.",
-          "architecture": "Pretrained video diffusion transformer augmented with a temporal encoder for torque embeddings and direct action modulation for torque denoising.",
-          "implementation_details": "Uses framewise torque embeddings, multi-view RGB generation, and external joint-torque prediction; supports minute-scale closed-loop rollouts.",
-          "code_complexity": "High computational cost due to diffusion-based joint denoising of video and force signals, though specific training times are not provided."
-        },
-        "relevance_tags": [
-          "World Models",
-          "Robotics",
-          "Diffusion Models",
-          "Force Feedback",
-          "Policy Evaluation"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-20T23:11:22.560019",
-      "conference_info": {
-        "conference": "ICLR",
-        "year": "2027",
-        "comment": "Accepted by ICLR 2027",
-        "raw_comment": "Accepted by ICLR 2027",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation",
-        "arxiv_id": "2612.30279v1",
-        "authors": [
-          "Kevin Yang",
-          "Kanpat Vesessook",
-          "Aaron Zhang"
-        ],
-        "published": "2026-12-18T08:17:18Z",
-        "updated": "2026-12-18T08:17:18Z",
-        "summary": "Vision-language models (VLMs) are increasingly used as reward models for robot manipulation, where they filter and rerank a policy's rollouts. They are typically evaluated on how well they separate successful rollouts from failed ones. Most failures in these evaluations are obvious, such as a dropped object, yet reward models are now often applied to policies that are already competent, where nearly every rollout ends close to success. To measure this setting, we find for each task in simulation how far the object can be moved before the task no longer counts as complete, and we create failures just past that limit (near-misses) and far beyond it (gross failures). We test thirteen judges on four LIBERO suites. Every functional judge is worse at telling successes from near-misses than from gross failures. This also holds for failures that a robot policy (OpenVLA) makes on its own, not only for the failures we create. In a blinded study, people shown the judges' own frames see the near-misses that judges miss on two of the three suites. On the third, near-misses are close to the limit of what the images show. When a judge picks the best of three rollouts, near-misses erase on average 30-61% of its advantage over picking at random, depending on the suite. We also create rollouts in which the object is moved but the task still succeeds. Judges score these lower than untouched successes, so their scores fall with displacement. Across the judges we test, near-miss accuracy varies more from task to task than from judge to judge, so a benchmark's score depends heavily on which tasks it includes. Fine-tuning on our near-misses helps on new tasks from the suites it was trained on but does not transfer reliably to an unseen suite. We recommend that reward-model benchmarks report near-miss accuracy separately and show how it varies with task difficulty.",
-        "categories": "cs.RO",
-        "comment": "Accepted to ICLR 2027. 45 pages, 9 figures. Code: https://github.com/Keviny2007/nearmiss"
-      },
-      "analysis": {
-        "problem_statement": "Vision-language models (VLMs) used as reward models for robot manipulation fail to distinguish between successful rollouts and near-miss failures, leading to unreliable policy optimization in competent agents.",
-        "bottleneck_addressed": "Evaluation and reliability of reward models in high-competence robotic manipulation scenarios where failure modes are subtle rather than catastrophic.",
-        "executive_summary": "This paper exposes a critical blind spot in current VLM-based reward models: they are poor at distinguishing near-misses from successes, a distinction vital for refining already-competent robot policies. By demonstrating that near-miss accuracy varies more by task than by model, the work highlights the need for more granular, task-specific benchmarking in robotic reinforcement learning.",
-        "key_metrics": {
-          "primary_metric": "Reduction in judge advantage over random selection when near-misses are present",
-          "metric_value": "30-61%",
-          "baseline": "Judge's advantage over random selection when only gross failures are present",
-          "improvement_percentage": null
-        },
-        "technical_breakdown": {
-          "method": "The authors construct a benchmark by identifying the displacement threshold for task completion in simulation, then generating 'near-miss' failures just past this limit and 'gross' failures far beyond it. They evaluate 13 VLM judges on 4 LIBERO suites, comparing their ability to rank successes against near-misses versus gross failures.",
-          "architecture": "Evaluation framework utilizing existing VLMs as judges (e.g., OpenVLA for policy rollouts) within the LIBERO simulation environment.",
-          "implementation_details": "Creation of controlled failure datasets based on object displacement limits; blinded human study to validate judge errors; fine-tuning experiments to test transferability of near-miss discrimination.",
-          "code_complexity": "Not specified; primarily an empirical evaluation and benchmarking study with fine-tuning experiments."
-        },
-        "relevance_tags": [
-          "Robotics",
-          "Reward Modeling",
-          "Vision-Language Models",
-          "Benchmarking",
-          "Reinforcement Learning"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-20T23:11:48.905392",
-      "conference_info": {
-        "conference": "ICLR",
-        "year": "2027",
-        "comment": "Accepted to ICLR 2027. 45 pages, 9 figures. Code: https://github.com/Keviny2007/nearmiss",
-        "raw_comment": "Accepted to ICLR 2027. 45 pages, 9 figures. Code: https://github.com/Keviny2007/nearmiss",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "Code as Policies via Geometry-Conditioned Branching and Evolution",
-        "arxiv_id": "2612.30258v1",
-        "authors": [
-          "Yuanlin Duan",
-          "Wensen Mao",
-          "He Zhu"
-        ],
-        "published": "2026-12-18T08:00:56Z",
-        "updated": "2026-12-18T08:00:56Z",
-        "summary": "Synthesizing robot-control programs from language requires geometric information that object poses alone do not provide, including functional directions and interaction locations. We introduce LOGIC, a geometry-conditioned policy synthesis framework that maps task instructions to a search space structured around geometric hypotheses and task-relevant control parameters. For each hypothesis, an LLM constructs an execution plan, identifies the parameters needed to carry it out, and generates parameterized control programs. Environment rollouts guide both parameter optimization and selection among hypothesis-conditioned programs. Execution feedback also refines the search space itself: failures guide revisions to the geometric hypotheses and task-relevant parameterizations that define subsequent policy candidates. New programs are then generated and optimized within this revised space. This combination of search-space construction, execution-based optimization, and feedback-driven refinement enables the synthesis of policies that compute end-effector poses and gripper commands without predefined task-level skill APIs. Experiments across manipulation and tool-use tasks, using both simulator-provided geometry and geometry estimated from RGB-D observations, show substantial improvements over code-as-policies and evolutionary baselines.",
-        "categories": "cs.RO",
-        "comment": "Accepted in ICLR 2027"
-      },
-      "analysis": {
-        "problem_statement": "The paper addresses the challenge of synthesizing robot control programs from natural language instructions when object poses alone are insufficient to provide necessary geometric context like functional directions and interaction locations.",
-        "bottleneck_addressed": "Lack of geometric grounding in language-to-code policy synthesis for robotic manipulation",
-        "executive_summary": "This work bridges the gap between high-level language instructions and low-level robot control by introducing a geometry-conditioned search space that incorporates functional directions and interaction locations. By using execution feedback to refine both the search space and generated policies, it enables more robust and adaptable robot control without relying on predefined skill APIs.",
-        "key_metrics": {
-          "primary_metric": "Substantial improvements over code-as-policies and evolutionary baselines in manipulation and tool-use tasks",
-          "metric_value": "Not specified in the provided summary",
-          "baseline": "Code-as-policies and evolutionary baselines",
-          "improvement_percentage": "Not quantified in the provided summary"
-        },
-        "technical_breakdown": {
-          "method": "LOGIC maps task instructions to a search space structured around geometric hypotheses and task-relevant control parameters. An LLM constructs execution plans, identifies necessary parameters, and generates parameterized control programs for each hypothesis. Environment rollouts guide parameter optimization and program selection, while execution feedback refines the search space itself.",
-          "architecture": "Geometry-conditioned policy synthesis framework with components for search-space construction, LLM-based plan and program generation, environment rollout for optimization, and feedback-driven refinement of geometric hypotheses and parameterizations.",
-          "implementation_details": "Uses LLMs to generate parameterized control programs based on geometric hypotheses. Employs environment rollouts for parameter optimization and selection. Iteratively refines the search space using execution feedback to guide revisions to geometric hypotheses and task-relevant parameterizations.",
-          "code_complexity": "Not specified in the provided summary"
-        },
-        "relevance_tags": [
-          "robotics",
-          "policy-synthesis",
-          "llm",
-          "geometric-grounding",
-          "manipulation"
-        ],
-        "confidence": "medium"
-      },
-      "analyzed_at": "2026-12-20T23:12:15.851300",
-      "conference_info": {
-        "conference": "ICLR",
-        "year": "2027",
-        "comment": "Accepted in ICLR 2027",
-        "raw_comment": "Accepted in ICLR 2027",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "D2AVN: Efficient Direction-Decoupled Audio-Visual Navigation in Multi-Source and Reverberant Soundscapes",
-        "arxiv_id": "2612.30171v1",
-        "authors": [
-          "Kaimin Mao",
-          "Haitian Zhang",
-          "Mohan Liu",
-          "Addison Lin Wang"
-        ],
-        "published": "2026-12-18T06:58:56Z",
-        "updated": "2026-12-18T06:58:56Z",
-        "summary": "Audio-Visual Navigation (AVN) empowers embodied agents to use target-specific acoustic cues to complement visual perception, enabling them to locate sound sources that are visually occluded or outside their immediate field of view. Previous AVN methods predominantly derive directional guidance by estimating the geometric source direction, the direct spatial vector from the agent to the target. However, this paradigm struggles in authentic indoor environments, where multi-source interference obscures target cues and reverberation causes the perceived acoustic Direction of Arrival (DOA) to diverge significantly from the direct source path. We propose D2AVN, a novel direction-decoupled framework that explicitly isolates target acoustic arrival evidence before translating it into actionable navigation guidance. D2AVN employs a target-conditioned DOA (TargetDOA) module that extracts target-specific arrival distributions directly from complex acoustic mixtures, utilizing paired target-only acoustic references that exclude competing sources while preserving environmental propagation. Our Depth-conditioned Reward-Aligned Egocentric Affordance Modeling (DREAM) module reshapes these arrival distributions into reward-aligned navigation direction preferences by incorporating local geometry and egomotion-aligned history. To facilitate robust policy learning in these complex spaces, we implement a training pipeline with effective online acoustic rendering and reinforcement learning. Extensive validation demonstrates that D2AVN achieves a 42.6% success rate with First-Order Ambisonics (FOA) and 26.4% with binaural audio. Notably, under matched binaural input, D2AVN outperforms the strongest evaluated baseline, MAGNet, by 54.4% in Success weighted by Path Length (SPL) and 98.3% in Success weighted by Number of Actions (SNA), demonstrating substantial gains in navigation efficiency.",
-        "categories": "cs.SD",
-        "comment": "Accepted at ICLR 2027"
-      },
-      "analysis": {
-        "problem_statement": "Existing Audio-Visual Navigation methods fail in realistic indoor environments because they rely on direct geometric source direction estimation, which is distorted by multi-source interference and reverberation.",
-        "bottleneck_addressed": "Robustness of embodied agents in complex, non-ideal acoustic environments where signal-to-noise ratio is low and spatial cues are ambiguous.",
-        "executive_summary": "This paper addresses a critical gap in embodied AI by decoupling target-specific acoustic evidence from environmental noise and reverberation, enabling reliable navigation in cluttered indoor spaces. By shifting from direct geometric estimation to a direction-decoupled framework, it significantly improves navigation efficiency and success rates in scenarios where visual cues are occluded.",
-        "key_metrics": {
-          "primary_metric": "Success weighted by Path Length (SPL) and Success weighted by Number of Actions (SNA) under binaural input",
-          "metric_value": "42.6% success rate (FOA), 26.4% success rate (Binaural)",
-          "baseline": "MAGNet",
-          "improvement_percentage": "54.4% (SPL), 98.3% (SNA)"
-        },
-        "technical_breakdown": {
-          "method": "A direction-decoupled framework that isolates target acoustic arrival evidence before converting it into navigation guidance, rather than estimating the direct geometric vector to the source.",
-          "architecture": "Two main modules: TargetDOA (extracts target-specific arrival distributions from complex mixtures using paired target-only references) and DREAM (Depth-conditioned Reward-Aligned Egocentric Affordance Modeling, which reshapes arrival distributions into reward-aligned navigation preferences using local geometry and egomotion history).",
-          "implementation_details": "Uses paired target-only acoustic references that exclude competing sources but preserve environmental propagation; employs online acoustic rendering and reinforcement learning for policy training.",
-          "code_complexity": "Requires complex acoustic rendering pipelines and reinforcement learning training; computational cost is implied to be higher than simple geometric estimators due to the need for processing complex acoustic mixtures and maintaining egomotion-aligned history."
-        },
-        "relevance_tags": [
-          "Embodied AI",
-          "Audio-Visual Navigation",
-          "Reinforcement Learning",
-          "Acoustic Scene Analysis",
-          "Robotics"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-20T23:12:42.976261",
-      "conference_info": {
-        "conference": "ICLR",
-        "year": "2027",
-        "comment": "Accepted at ICLR 2027",
-        "raw_comment": "Accepted at ICLR 2027",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "RelVerify: Detecting VLA Execution Failures via Task-Critical Relational State Specifications",
-        "arxiv_id": "2612.30140v1",
-        "authors": [
-          "Hui Li",
-          "Xiaoming Wu",
-          "Yao Fu",
-          "Baixin Lu",
-          "Hui Zhang",
-          "Chaofeng Sha",
-          "Xin Peng",
-          "Zhen Dong"
-        ],
-        "published": "2026-12-18T06:33:01Z",
-        "updated": "2026-12-18T06:33:01Z",
-        "summary": "VLA models typically output low-level actions without explicitly representing task progress or subtask completion. This makes it difficult for an external monitor to identify how far the task has progressed and whether the execution has deviated from the instruction. Existing failure detectors primarily produce failure signals or verdicts based on holistic video assessments or learned policy-execution signals, without maintaining an explicit task-progress state throughout execution. Our key observation is that, despite variations in their execution trajectories, successful executions of the same task often share a common task-level progress structure reflected in object-relation changes. This structure can serve as an external reference for determining whether observed state transitions are consistent with the expected task progress. Based on this observation, we propose RelVerify. Given the instruction and initial object relations, RelVerify uses an LLM to construct a specification that describes the expected evolution of object relations throughout the task. A deterministic verifier then checks observed object-relation changes against this specification, maintains the feasible task-progress interpretations, and detects semantic deviations. On LIBERO-10, RelVerify achieves a 91.0% exact-match rate for completed-step-set tracking and 93.7% episode-level failure recall with no observed false positives. Real-robot experiments further support its applicability to physical manipulation tasks.",
-        "categories": "cs.RO",
-        "comment": "Accepted at AAAI 2027. 9 pages, 5 figures, 2 tables"
-      },
-      "analysis": {
-        "problem_statement": "Existing failure detectors for Vision-Language-Action (VLA) models lack an explicit representation of task progress, making it difficult to distinguish between valid execution variations and semantic deviations from the instruction.",
-        "bottleneck_addressed": "Lack of interpretability and explicit state tracking in VLA execution monitoring",
-        "executive_summary": "This paper addresses the critical gap in VLA safety by introducing an external monitor that tracks task progress via object-relation changes rather than relying on holistic video assessments. By using LLMs to generate relational specifications and deterministic verifiers to check compliance, it enables precise detection of execution failures without requiring retraining of the VLA policy.",
-        "key_metrics": {
-          "primary_metric": "Episode-level failure recall and exact-match rate for completed-step-set tracking",
-          "metric_value": "93.7% failure recall, 91.0% exact-match rate",
-          "baseline": "Existing holistic video assessment or learned policy-execution signal detectors",
-          "improvement_percentage": "Not explicitly quantified in summary, but claims no observed false positives"
-        },
-        "technical_breakdown": {
-          "method": "RelVerify constructs a task-critical relational state specification using an LLM based on the instruction and initial object relations, then uses a deterministic verifier to check observed object-relation changes against this specification to maintain feasible task-progress interpretations.",
-          "architecture": "Two-stage pipeline: 1) LLM-based specification generator that maps instructions to expected object-relation evolution; 2) Deterministic verifier that tracks state transitions and detects semantic deviations.",
-          "implementation_details": "Uses object-relation changes as the primary signal for task progress; maintains a set of feasible task-progress interpretations; evaluates on LIBERO-10 benchmark and real-robot manipulation tasks.",
-          "code_complexity": "Low computational overhead for the verifier (deterministic checks); LLM call is likely one-time per task initialization rather than per-step, making it efficient for real-time monitoring."
-        },
-        "relevance_tags": [
-          "VLA",
-          "Robotics",
-          "Failure Detection",
-          "LLM",
-          "Task Monitoring"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-20T23:13:15.954126",
-      "conference_info": {
-        "conference": "AAAI",
-        "year": "2027",
-        "comment": "Accepted at AAAI 2027. 9 pages, 5 figures, 2 tables",
-        "raw_comment": "Accepted at AAAI 2027. 9 pages, 5 figures, 2 tables",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "Quotients Beyond Explicit Group Actions: Learning Variable Equivalence with Local Geometry",
-        "arxiv_id": "2612.30001v1",
-        "authors": [
-          "Tai Hyoung Rhee",
-          "Chaehyeon Song",
-          "Maani Ghaffari",
-          "Ayoung Kim"
-        ],
-        "published": "2026-12-18T04:05:59Z",
-        "updated": "2026-12-18T04:05:59Z",
-        "summary": "Learning equivalence classes removes redundancy by identifying different realizations that represent the same input. Existing group-based equivalence methods accommodate redundant variation through a shared transformation structure, using explicit group actions to define both the equivalence classes and their quotient geometry. This restricts the resulting equivalence to classes generated by that action, limiting task-, context-, and realization-dependent or non-geometric equivalence. We propose a novel approach to representation learning that learns a quotient map directly from observed outcomes, without requiring an explicit group action to characterize equivalence, by assigning shared coordinates to equivalent realizations. In continuous domains, the learned quotient map realizes equivalence classes as smooth level sets, with its differential and the Riemannian metric defining the tangent spaces and orthogonal decomposition, yielding a local quotient geometry. We use this geometry with flow matching to generate preferred realizations within fixed equivalence classes and to define consistent motion across changing classes. Experiments show that the learned quotient captures equivalence across both image and language domains, while articulated system experiments demonstrate generation and dynamics on the learned quotient geometry.",
-        "categories": "cs.LG",
-        "comment": "Accepted to ICLR 2027"
-      },
-      "analysis": {
-        "problem_statement": "The paper addresses the limitation of existing group-based equivalence methods that restrict learned equivalence classes to those generated by explicit, predefined group actions, thereby failing to capture task-dependent, context-dependent, or non-geometric redundancies.",
-        "bottleneck_addressed": "Rigidity in representation learning due to reliance on explicit symmetry groups, which prevents the model from learning arbitrary, data-driven equivalence relations that do not conform to standard geometric transformations.",
-        "executive_summary": "This work is significant because it decouples the learning of equivalence classes from the need for explicit group structures, allowing for more flexible and generalizable representation learning. By utilizing local Riemannian geometry derived from a learned quotient map, it enables the generation of preferred realizations and consistent dynamics within these learned equivalence classes, applicable to both image and language domains.",
-        "key_metrics": {
-          "primary_metric": "Qualitative and experimental demonstration of equivalence capture across image, language, and articulated systems.",
-          "metric_value": "Not specified in summary",
-          "baseline": "Existing group-based equivalence methods using explicit group actions",
-          "improvement_percentage": "Not specified in summary"
-        },
-        "technical_breakdown": {
-          "method": "The approach learns a quotient map directly from observed outcomes to assign shared coordinates to equivalent realizations, forming smooth level sets in continuous domains. It utilizes the differential of this map and a Riemannian metric to define tangent spaces and orthogonal decompositions, creating a local quotient geometry.",
-          "architecture": "A learned quotient map that defines equivalence classes as smooth level sets, integrated with a Riemannian metric structure for geometric analysis.",
-          "implementation_details": "Uses flow matching to generate preferred realizations within fixed equivalence classes and to define consistent motion across changing classes. The geometry is defined by the differential of the quotient map and the Riemannian metric.",
-          "code_complexity": "Not specified in summary"
-        },
-        "relevance_tags": [
-          "Representation Learning",
-          "Quotient Geometry",
-          "Flow Matching",
-          "Symmetry Breaking",
-          "Riemannian Geometry"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-20T23:13:45.115422",
-      "conference_info": {
-        "conference": "ICLR",
-        "year": "2027",
-        "comment": "Accepted to ICLR 2027",
-        "raw_comment": "Accepted to ICLR 2027",
-        "category": "General ML/AI",
-        "rank": ""
-      }
-    },
-    {
-      "paper": {
-        "title": "PolicyProbe: Using Robot Policies to Prioritize and Evaluate Explanations of Embodied Skill",
-        "arxiv_id": "2612.30529v1",
-        "authors": [
-          "Hyunyoung Han",
-          "Jieyeon Woo",
-          "Mingyu Han",
-          "Ammar Al-Taie",
-          "John H Williamson",
-          "Roderick Murray-Smith",
-          "Ian Oakley"
-        ],
-        "published": "2026-12-18T11:17:46Z",
-        "updated": "2026-12-18T11:17:46Z",
-        "summary": "Embodied skills often rely on control relations that performers enact but cannot readily articulate, making them hard to teach. Video demonstrations show skilled performance but not which of many cues are critical. We investigate how learned robot policies can support the identification of candidate control relations. In paddle-ball bouncing, six competent humanoid policies serve as instrumented probes: a common outcome-loading score ranks eight candidates alongside complementary control diagnostics. We examine 256 human-observer explanations and 192 VLM explanations crossing three information sources with structured and unstructured elicitation. Structured elicitation yields more complete explanations, whereas policy-derived information yields more observationally aligned VLM explanations in our fixed model panel, without increasing completeness. Some complete and aligned explanations also receive model-conditioned support under counterfactual intervention. Calibration and sensitivity analyses characterize the physical model's uncertainty. Our work treats embodied-skill explanation as a two-stage process: identifying and validating candidate relations, then determining how to communicate them.",
-        "categories": "cs.HC",
-        "comment": "Accepted at the 2027 CHI Conference on Human Factors in Computing Systems (CHI 2027)"
-      },
-      "analysis": {
-        "problem_statement": "Embodied skills rely on implicit control relations that are difficult to articulate and teach, and existing video demonstrations fail to identify which specific cues are critical for successful performance.",
-        "bottleneck_addressed": "Lack of interpretability and causal attribution in embodied AI policies, specifically the difficulty in extracting actionable, human-understandable control relations from learned robot behaviors.",
-        "executive_summary": "This work bridges the gap between learned robot policies and human understanding by using policies as instrumented probes to identify and validate critical control relations in embodied skills. It addresses the challenge of translating opaque policy decisions into communicable explanations, which is essential for effective human-robot collaboration and skill transfer.",
-        "key_metrics": {
-          "primary_metric": "Completeness and observational alignment of human and VLM explanations",
-          "metric_value": "256 human-observer and 192 VLM explanations analyzed",
-          "baseline": "Unstructured elicitation and non-policy-derived information sources",
-          "improvement_percentage": "Not quantified as a percentage; qualitative improvements in completeness (structured elicitation) and alignment (policy-derived info) are reported."
-        },
-        "technical_breakdown": {
-          "method": "Uses six competent humanoid robot policies as probes in a paddle-ball bouncing task. An outcome-loading score ranks eight candidate control relations, complemented by control diagnostics. Human and VLM explanations are elicited from three information sources using structured and unstructured methods, then evaluated for completeness, alignment, and counterfactual support.",
-          "architecture": "Two-stage process: (1) Identification and validation of candidate control relations using robot policies and diagnostic scores; (2) Communication of these relations via human and VLM explanations. Includes calibration and sensitivity analyses for physical model uncertainty.",
-          "implementation_details": "Outcome-loading score for ranking candidates; structured vs. unstructured elicitation protocols; counterfactual intervention for model-conditioned support; fixed model panel for VLM evaluation.",
-          "code_complexity": "Not specified; involves training/using six humanoid policies and running extensive human/VLM evaluation studies (448 total explanations)."
-        },
-        "relevance_tags": [
-          "Embodied AI",
-          "Explainable AI",
-          "Human-Robot Interaction",
-          "Robot Learning",
-          "Causal Inference"
-        ],
-        "confidence": "high"
-      },
-      "analyzed_at": "2026-12-20T23:10:52.559168",
-      "conference_info": {
-        "conference": "CHI",
-        "year": "2027",
-        "comment": "Accepted at the 2027 CHI Conference on Human Factors in Computing Systems (CHI 2027)",
-        "raw_comment": "Accepted at the 2027 CHI Conference on Human Factors in Computing Systems (CHI 2027)",
-        "category": "Human-Computer Interaction",
-        "rank": "A+"
       }
     }
   ],
@@ -436,15 +71,15 @@
     "Blockchain & Cryptography",
     "Other"
   ],
-  "filter_date": "2026-12-18",
+  "filter_date": "2026-12-20",
   "metrics": {
     "dashboard": {
-      "previous_date": "2026-12-17",
-      "previous_count": 21,
-      "current_date": "2026-12-18",
-      "current_count": 8,
-      "day_change": -13,
-      "trend": "\ud83d\udcc9 DOWN"
+      "previous_date": "unknown",
+      "previous_count": 0,
+      "current_date": "2026-12-20",
+      "current_count": 1,
+      "day_change": 1,
+      "trend": "\ud83d\udcc8 UP"
     }
   },
   "ranks": [
