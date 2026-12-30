@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-28T22:57:55.087092",
+  "last_updated": "2026-12-29T23:21:54.084430",
   "dates": {
     "2026-12-22": {
       "count": 50,
@@ -8848,6 +8848,1841 @@
         }
       ],
       "updated_at": "2026-12-28T22:57:55.087087"
+    },
+    "2026-12-29": {
+      "count": 35,
+      "papers": [
+        {
+          "paper": {
+            "title": "Advection-Consistent Spatiotemporal Modeling for Event-Based Small Object Detection",
+            "arxiv_id": "2612.46183v1",
+            "authors": [
+              "Wen Guo",
+              "Fulong Cai",
+              "Wuzhou Quan",
+              "Junyu Gao",
+              "Tianzhu Zhang",
+              "Changsheng Xu"
+            ],
+            "published": "2026-12-29T08:23:02Z",
+            "updated": "2026-12-29T08:23:02Z",
+            "summary": "Event cameras enable high-frequency visual perception with microsecond-level temporal resolution, offering advantages for dynamic scenes. For small objects, however, limited spatial support produces sparse and weak event responses that are easily corrupted by noise and background activity. The resulting target evidence is often fragmented in space and intermittent in time, although the underlying target motion remains continuous. To address this problem, we propose a Physics-inspired Advection-Consistent Transport framework, termed PACT, which formulates event evolution as motion-driven feature transport under a local velocity field. PACT propagates features along estimated motion trajectories and enforces advection consistency across time. This design preserves weak yet motion-consistent target evidence while progressively suppressing background responses that lack persistent transport support. Fine-grained event-level annotations directly support such continuous event modeling, whereas frame-synchronous bounding-box annotations provide target locations only at discrete timestamps. To extend PACT to this annotation setting, we further introduce Motion-Consistent Supervision Construction. It regards neighboring boxes as discrete observations of continuous target trajectories, extends their temporal support along the estimated trajectories, and uses preliminary PACT predictions to select trajectory-supported candidates. Extensive experiments on EV-UAV and ESOD demonstrate that PACT achieves superior detection performance and favorable computational efficiency under both direct event-level and frame-synchronous bounding-box annotations. Further analyses verify its temporal continuity and robustness to observation noise, severe event sparsity, and controlled label corruption.",
+            "categories": "cs.CV",
+            "comment": "This is an extended version of our ECCV 2026 paper"
+          },
+          "analysis": {
+            "problem_statement": "Small object detection in event camera data is hindered by sparse, fragmented, and noise-corrupted event responses that lack spatial and temporal continuity.",
+            "bottleneck_addressed": "The lack of robust spatiotemporal feature aggregation for weak, high-frequency signals in dynamic scenes, specifically addressing the fragmentation of target evidence in event-based vision.",
+            "executive_summary": "This paper addresses the critical challenge of detecting small, fast-moving objects in event camera streams where traditional frame-based methods fail due to motion blur and low spatial resolution. By introducing a physics-inspired advection-consistent transport framework, it enables the system to distinguish continuous target motion from background noise, significantly improving detection reliability in dynamic, high-speed environments.",
+            "key_metrics": {
+              "primary_metric": "Superior detection performance and computational efficiency on EV-UAV and ESOD benchmarks",
+              "metric_value": "Not specified in abstract",
+              "baseline": "State-of-the-art event-based small object detection methods",
+              "improvement_percentage": "Not specified in abstract"
+            },
+            "technical_breakdown": {
+              "method": "The PACT framework formulates event evolution as motion-driven feature transport under a local velocity field, propagating features along estimated trajectories to enforce advection consistency across time.",
+              "architecture": "Physics-inspired Advection-Consistent Transport (PACT) module combined with Motion-Consistent Supervision Construction for handling frame-synchronous annotations.",
+              "implementation_details": "Features are propagated along motion trajectories to preserve weak target evidence while suppressing background responses lacking persistent transport support. For bounding-box annotations, neighboring boxes are treated as discrete observations of continuous trajectories, with temporal support extended using preliminary PACT predictions to select trajectory-supported candidates.",
+              "code_complexity": "Favorable computational efficiency is claimed, though specific FLOPs or training times are not provided in the abstract."
+            },
+            "relevance_tags": [
+              "Event-Based Vision",
+              "Small Object Detection",
+              "Spatiotemporal Modeling",
+              "Physics-Inspired AI",
+              "Computer Vision"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:10:20.458636",
+          "conference_info": {
+            "conference": "ECCV",
+            "year": "2026",
+            "comment": "This is an extended version of our ECCV 2026 paper",
+            "raw_comment": "This is an extended version of our ECCV 2026 paper",
+            "category": "Computer Vision",
+            "rank": "A"
+          }
+        },
+        {
+          "paper": {
+            "title": "PREVENT: Preventing Premature Handoff in Service Agents",
+            "arxiv_id": "2612.45922v1",
+            "authors": [
+              "Minseong Hwang",
+              "Soyoung Yoon",
+              "Donghyun Kim",
+              "Seung-won Hwang"
+            ],
+            "published": "2026-12-29T04:37:30Z",
+            "updated": "2026-12-29T04:37:30Z",
+            "summary": "Large language model (LLM) agents increasingly handle customer service requests, but they often hand off to a human without checking whether the user's request (plan A) can be revised to plan B, a possible alternative that the agent may discover by asking the user or checking records, to be resolved without human intervention. Existing benchmarks by requiring users to volunteer information that reveals Plan B, whether agents can avoid handoffs by discovering plan B is not evaluated. In about one third of the airline and retail tasks in $\u03c4^2$-bench, premature handoffs cannot be evaluated. PREVENT-Bench repurposes $\u03c4^2$-bench to require agents to obtain necessary information for plan B. Under this evaluation, the resolved requests of Qwen3.5-9B fall from 84% on $\u03c4^2$-bench to 22%. In addition, our proposed evaluation can also be a training objective, successful trajectories are scarce, and dialogue-level rewards do not identify the turn responsible for premature handoffs. We therefore propose PREVENT-Hint, which branches failed dialogues at the premature decision turn with a hint to gather information first, and learns from the reward difference and hint-guided self-distillation. PREVENT-Hint improves avg pass^k from 0.8 to 41.8, compared with 27.2 for GRPO, while reducing premature handoffs and preserving performance on the original $\u03c4^2$-bench. It also achieves higher scores than the baselines on two out-of-domain benchmarks.",
+            "categories": "cs.CL",
+            "comment": "Accepted to WSDM 2027 (short paper). 5 pages, 1 figure, 3 tables"
+          },
+          "analysis": {
+            "problem_statement": "LLM service agents frequently perform premature handoffs to humans by failing to proactively discover alternative resolution paths (Plan B) that could resolve user requests without human intervention.",
+            "bottleneck_addressed": "Lack of proactive information gathering and decision-making robustness in LLM agents, specifically the inability to identify and pursue alternative solutions before escalating to human support.",
+            "executive_summary": "This paper addresses a critical gap in LLM agent evaluation and training where existing benchmarks fail to test an agent's ability to discover alternative solutions, leading to inflated performance metrics. By introducing PREVENT-Bench, which requires agents to actively seek necessary information for alternative plans, the study reveals a significant drop in agent performance (from 84% to 22% resolution rate for Qwen3.5-9B). The proposed PREVENT-Hint training method effectively mitigates premature handoffs by leveraging hint-guided self-distillation on branched failed dialogues, significantly improving pass rates while maintaining general performance.",
+            "key_metrics": {
+              "primary_metric": "Average pass^k score on PREVENT-Bench",
+              "metric_value": "41.8",
+              "baseline": "GRPO (27.2) and baseline agents (0.8)",
+              "improvement_percentage": "53.3% improvement over GRPO"
+            },
+            "technical_breakdown": {
+              "method": "PREVENT-Hint branches failed dialogues at the specific turn where a premature handoff decision was made, provides a hint to gather information first, and learns from the reward difference between the original and hinted trajectories using hint-guided self-distillation.",
+              "architecture": "A training framework built upon existing LLM agent architectures (e.g., Qwen3.5-9B) that incorporates a branching mechanism for dialogue trajectories and a self-distillation loss function based on reward differences.",
+              "implementation_details": "Uses PREVENT-Bench (repurposed from \u03c4\u00b2-bench) to enforce information gathering for Plan B. The training objective utilizes dialogue-level rewards to identify the responsible turn for premature handoffs and applies self-distillation to correct the decision path.",
+              "code_complexity": "Training involves branching trajectories and computing reward differences, which adds computational overhead compared to standard reinforcement learning but is feasible for standard LLM training pipelines."
+            },
+            "relevance_tags": [
+              "LLM Agents",
+              "Reinforcement Learning",
+              "Customer Service Automation",
+              "Benchmarking",
+              "Self-Distillation"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:05:54.700377",
+          "conference_info": {
+            "conference": "WSDM",
+            "year": "2027",
+            "comment": "Accepted to WSDM 2027 (short paper). 5 pages, 1 figure, 3 tables",
+            "raw_comment": "Accepted to WSDM 2027 (short paper). 5 pages, 1 figure, 3 tables",
+            "category": "Data Mining & IR",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "ClaimPilot: An Agentic System for Auditable Healthcare Claims Anomaly Investigation",
+            "arxiv_id": "2612.45895v1",
+            "authors": [
+              "Xiangyu Wen",
+              "Xuchen Li",
+              "Ronald Hagan",
+              "Ning Wang",
+              "Kaixiong Zhou"
+            ],
+            "published": "2026-12-29T04:12:24Z",
+            "updated": "2026-12-29T04:12:24Z",
+            "summary": "Healthcare claims fraud detection seeks to identify suspicious billing and prevent fraudulent payments. Graph-based methods capture relationships among healthcare entities, but anomaly scores alone do not provide interactive explanations, integrate billing statistics, time series, and policy text, or reveal recurring fraud patterns. We present ClaimPilot, an agentic system for auditable investigation of anomalous Medicare claims. The system builds a heterogeneous claims graph from public synthetic Medicare records and applies AHEAD and GAD-NR to identify anomalous entities. A large language model (LLM) agent coordinates four local explanation tools: detector attribution, statistical analysis, temporal analysis, and policy pattern mapping. Global concept rules summarize recurring detector behavior, while cross-view analysis checks whether complementary evidence supports a finding or suggests a legitimate explanation. Through natural-language conversations, domain experts can inspect supporting records and visualizations, test alternative explanations, and refine the investigation across multiple rounds. ClaimPilot assembles the findings into evidence-linked reports that help experts interpret anomalies and select claims for further review.",
+            "categories": "cs.AI",
+            "comment": "Accepted at the 20th ACM International Conference on Web Search and Data Mining (WSDM 2027), Demonstrations Track. 4 pages, 4 figures"
+          },
+          "analysis": {
+            "problem_statement": "Existing graph-based fraud detection methods in healthcare provide anomaly scores but lack interactive, auditable explanations that integrate billing statistics, time series, and policy text to reveal recurring fraud patterns.",
+            "bottleneck_addressed": "Lack of interpretability and auditability in automated anomaly detection systems, specifically the inability to provide interactive, evidence-linked explanations for domain experts.",
+            "executive_summary": "This paper addresses the critical gap in healthcare fraud detection where high-accuracy models often act as black boxes, hindering regulatory compliance and expert trust. By integrating an LLM agent with specialized local tools for statistical, temporal, and policy analysis, it enables a multi-round, auditable investigation process. This approach shifts the paradigm from passive score generation to active, collaborative human-AI investigation, enhancing the reliability of automated claims review.",
+            "key_metrics": {
+              "primary_metric": "Qualitative demonstration of auditable investigation workflow and expert usability",
+              "metric_value": null,
+              "baseline": "Standard graph-based anomaly detection methods (AHEAD, GAD-NR) without agentic explanation layers",
+              "improvement_percentage": null
+            },
+            "technical_breakdown": {
+              "method": "An agentic system that coordinates an LLM with four local explanation tools (detector attribution, statistical, temporal, and policy pattern mapping) to investigate anomalies identified by graph-based detectors.",
+              "architecture": "Heterogeneous claims graph constructed from synthetic Medicare records; LLM agent acting as a coordinator; four specialized local tools for evidence generation; global concept rules for summarizing detector behavior; cross-view analysis module for evidence consistency checking.",
+              "implementation_details": "Uses AHEAD and GAD-NR algorithms for initial anomaly detection on the graph; LLM agent manages natural-language conversations to inspect records, test alternative explanations, and refine investigations; generates evidence-linked reports.",
+              "code_complexity": "Not specified in metadata; relies on pre-trained LLM and standard graph anomaly detection algorithms, implying inference-time complexity dominated by LLM calls and graph traversal."
+            },
+            "relevance_tags": [
+              "Healthcare AI",
+              "Fraud Detection",
+              "Agentic Systems",
+              "Explainable AI",
+              "Graph Neural Networks"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T22:58:02.358403",
+          "conference_info": {
+            "conference": "WSDM",
+            "year": "2027",
+            "comment": "Accepted at the 20th ACM International Conference on Web Search and Data Mining (WSDM 2027), Demonstrations Track. 4 pages, 4 figures",
+            "raw_comment": "Accepted at the 20th ACM International Conference on Web Search and Data Mining (WSDM 2027), Demonstrations Track. 4 pages, 4 figures",
+            "category": "Data Mining & IR",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Scaling General Architectures and Optimizers with Automatic Parameterization",
+            "arxiv_id": "2612.46437v1",
+            "authors": [
+              "Shikai Qiu",
+              "Martin Marek",
+              "Zixi Chen",
+              "Andres Potapczynski",
+              "Andrew Gordon Wilson"
+            ],
+            "published": "2026-12-29T11:40:27Z",
+            "updated": "2026-12-29T11:40:27Z",
+            "summary": "How should the initialization, learning rate, and other hyperparameters of a neural network scale with its width, depth, context length, or batch size? Existing answers have each been derived for a specific architecture, optimizer, and scaling axis, as in $\u03bc$P for width, Depth-$\u03bc$P and CompleteP for depth, and SDE models of stochastic gradient training for batch size. We show that these rules follow from a single principle: as the scaled sizes grow, the training program should approach a limit that is still the same program. Concretely, we require maximal balance, i.e., that no contribution to the input of a nonlinear instruction, whether from the initial weights, their updates, or constants such as Adam's $\u03b5$, becomes negligible in the limit, a single condition that also ensures stability. We develop automatic parameterization (AutoP), a general formulation that turns the principle into inequalities on the exponents of all hyperparameters and solves them. AutoP recovers $\u03bc$P, the depth scalings, and the SDE batch-size rules across architectures and optimizers. It also finds rules that transfer hyperparameters in settings without an accepted scaling rule, such as a learning rate that is linear in the batch size for Lion and decays as the inverse square root of the width for Hyperball. Applied without modification to all 35 Flax model families in the HuggingFace Transformers library, AutoP finds a unique scaling rule for each, under which the optimal learning rate transfers across widths for all twelve families we train. Its rules also transfer the optimal learning rate for seventeen optimizers. Much as automatic differentiation replaced the error-prone derivation of gradients, AutoP replaces the error-prone derivation and implementation of scaling rules, letting practitioners scale up new architectures and optimizers directly from their training code.",
+            "categories": "cs.LG",
+            "comment": "NeurIPS 2026. Code: https://github.com/shikaiqiu/automatic-parameterization"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the lack of a unified, generalizable framework for determining how neural network hyperparameters (initialization, learning rate, etc.) should scale with architectural dimensions like width, depth, and batch size across different architectures and optimizers.",
+            "bottleneck_addressed": "Scalability and hyperparameter transferability in large-scale model training.",
+            "executive_summary": "This work unifies disparate scaling rules (such as \u03bcP and SDE batch-size rules) under a single principle of 'maximal balance,' enabling the automatic derivation of scaling laws for any architecture and optimizer. By applying this to 35 Flax model families, it demonstrates that optimal learning rates can be transferred across widths and optimizers without manual derivation, significantly reducing the engineering overhead associated with scaling new models.",
+            "key_metrics": {
+              "primary_metric": "Transferability of optimal learning rate across widths and optimizers",
+              "metric_value": "12 model families and 17 optimizers",
+              "baseline": "Manual derivation of scaling rules or existing specific rules (\u03bcP, Depth-\u03bcP, SDE models)",
+              "improvement_percentage": "N/A (Qualitative unification and successful transfer across 12/35 tested families)"
+            },
+            "technical_breakdown": {
+              "method": "The method, AutoP, formulates the scaling principle as a set of inequalities on the exponents of hyperparameters to ensure that no contribution to the input of a nonlinear instruction becomes negligible in the limit (maximal balance). It then solves these inequalities to derive the scaling rules.",
+              "architecture": "A general formulation applicable to arbitrary neural network architectures and optimizers, specifically tested on the 35 Flax model families in the HuggingFace Transformers library.",
+              "implementation_details": "Derives scaling rules by analyzing the limit behavior of the training program, ensuring stability and balance of contributions from initial weights, updates, and constants (e.g., Adam's epsilon). It recovers known rules like \u03bcP and finds new ones, such as linear batch size scaling for Lion and inverse square root width decay for Hyperball.",
+              "code_complexity": "The method is designed to be applied directly from training code, analogous to automatic differentiation for gradients, implying low overhead for practitioners once the framework is integrated."
+            },
+            "relevance_tags": [
+              "Scaling Laws",
+              "Hyperparameter Optimization",
+              "Neural Network Architecture",
+              "Optimizers",
+              "Automatic Differentiation"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:02:17.444293",
+          "conference_info": {
+            "conference": "NEURIPS",
+            "year": "2026",
+            "comment": "NeurIPS 2026. Code: https://github.com/shikaiqiu/automatic-parameterization",
+            "raw_comment": "NeurIPS 2026. Code: https://github.com/shikaiqiu/automatic-parameterization",
+            "category": "General ML/AI",
+            "rank": "A+"
+          }
+        },
+        {
+          "paper": {
+            "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+            "arxiv_id": "2612.44359v2",
+            "authors": [
+              "Xuanwang Zhang",
+              "Yuteng Han",
+              "Xinyu Liu",
+              "Junze Zhu",
+              "Kaiyuan Peng",
+              "Yumeng Zhang",
+              "Kunze Meng",
+              "Yanquan Chen",
+              "Mingyu Pei",
+              "Zheng Ma",
+              "Lewei Lu",
+              "Zhen Wu",
+              "Xinyu Dai"
+            ],
+            "published": "2026-12-28T06:59:09Z",
+            "updated": "2026-12-29T11:24:37Z",
+            "summary": "Coding agents have recently achieved substantial progress in fixing bugs and implementing features within existing repositories, yet building complete real-world applications from scratch remains an open challenge. Existing software-development benchmarks assess only partial aspects of this capability through requirement-driven generation and screenshot-based interface cloning. Their evaluations emphasize visual similarity, selected functional checks, or model-based judgments, leaving room for shortcut solutions that pass evaluation. To address these limitations, we introduce webProgramBench, the first execution-based benchmark for evaluating whether LLMs can reconstruct real-world live applications from scratch through black-box interaction. webProgramBench requires agents to actively explore a live reference application and reconstruct its behavior in a deployable implementation, without access to its source code. To evaluate task performance, we introduce a novel cross-layer protocol that jointly verifies interface, service, and persistence behavior, preventing frontend-only mocks from passing. The benchmark comprises 40 real-world applications spanning six domains, with reference implementations totaling 18,510,582 lines of code. To scale this evaluation, our fully automated pipeline generates 14,302 verified executable tests with 526,229 assertions. Our experiments across five leading LLMs show that frontier LLMs remain far from complete real-world application reconstruction. None of the five models reaches the 95% test pass rate required for near-complete reconstruction on any application. Together, these results establish webProgramBench as a rigorous benchmark for measuring LLM capabilities in autonomous, closed-loop software engineering.",
+            "categories": "cs.SE",
+            "comment": "Accepted at ICLR 2027. Extended technical report, 35 pages. Project website: https://webprogrambench.com/ Code: https://github.com/NJUNLP/webProgramBench"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the lack of rigorous, execution-based benchmarks capable of evaluating whether LLMs can reconstruct complete, real-world live applications from scratch via black-box interaction, without relying on source code access or visual similarity shortcuts.",
+            "bottleneck_addressed": "Evaluation integrity and capability ceiling in autonomous software engineering, specifically the inability of existing benchmarks to prevent shortcut solutions (like frontend-only mocks) and the lack of a standard for measuring full-stack application reconstruction.",
+            "executive_summary": "This work introduces webProgramBench, the first execution-based benchmark that forces agents to actively explore and reconstruct live applications, thereby closing the gap between partial feature generation and full application synthesis. By implementing a cross-layer verification protocol that checks interface, service, and persistence behavior, it provides a rigorous metric for autonomous closed-loop software engineering. The results demonstrate that current frontier LLMs are significantly far from achieving near-complete reconstruction of complex real-world systems.",
+            "key_metrics": {
+              "primary_metric": "Test pass rate for near-complete application reconstruction",
+              "metric_value": "0% of models reached the 95% threshold",
+              "baseline": "Five leading frontier LLMs",
+              "improvement_percentage": "N/A (Diagnostic benchmark establishing a capability floor rather than optimizing a specific metric)"
+            },
+            "technical_breakdown": {
+              "method": "Agents interact with a live reference application via black-box exploration to generate a deployable implementation. Performance is evaluated using a fully automated pipeline that generates verified executable tests to check functional equivalence across multiple system layers.",
+              "architecture": "The system comprises 40 real-world applications across six domains, a black-box interaction interface for agents, and a cross-layer evaluation protocol that jointly verifies interface (UI), service (API/logic), and persistence (database) behavior.",
+              "implementation_details": "The benchmark utilizes a novel cross-layer protocol to prevent frontend-only mocks from passing. An automated pipeline generates 14,302 verified executable tests containing 526,229 assertions to scale the evaluation of the 18,510,582 lines of code in the reference implementations.",
+              "code_complexity": "Evaluation is computationally intensive due to the scale of the reference implementations (18.5M LOC) and the volume of automated test generation (14k tests, 526k assertions), requiring robust infrastructure for live application deployment and interaction."
+            },
+            "relevance_tags": [
+              "LLM Evaluation",
+              "Software Engineering",
+              "Benchmarking",
+              "Autonomous Agents",
+              "Code Generation"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:13:48.142709",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted at ICLR 2027. Extended technical report, 35 pages. Project website: https://webprogrambench.com/ Code: https://github.com/NJUNLP/webProgramBench",
+            "raw_comment": "Accepted at ICLR 2027. Extended technical report, 35 pages. Project website: https://webprogrambench.com/ Code: https://github.com/NJUNLP/webProgramBench",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Reference-State Decoupling Regeneration for Restoring Image Editability",
+            "arxiv_id": "2612.46415v1",
+            "authors": [
+              "Xiaojing Chen",
+              "Lei Yu",
+              "Hui Zhang",
+              "Xu Zhao",
+              "Wan Jiang"
+            ],
+            "published": "2026-12-29T11:22:07Z",
+            "updated": "2026-12-29T11:22:07Z",
+            "summary": "Protective perturbations can severely disrupt downstream image editing while remaining visually similar to clean images. Existing diffusion-based purification methods typically initialize generation from a noised protected image, causing image content and protective perturbations to enter the initial generative state together. Stronger noising may suppress the perturbations but also discard the content required for faithful editing. To better understand this trade-off, we distinguish two roles of the protected image: state initialization, which directly introduces protected pixels into the generative state, and reference conditioning, which provides image information to guide generation. We investigate how these distinct input roles affect editability restoration under protective perturbations. A diagnostic experiment shows that progressively reducing the protected image's contribution to the initial state improves editability restoration while maintaining comparable reconstruction fidelity, with independent initialization achieving the highest Recovery. Motivated by this finding, we propose Reference-State Decoupled Regeneration (RSDR), which retains the protected image as a fixed reference while initializing the evolving pixel state from independent Gaussian noise. Time-dependent reference features guide the state trajectory through a lightweight interface, enabling content-preserving regeneration without directly injecting protected pixels into the initial state. Experiments across four protection methods demonstrate consistent improvements in editability restoration over existing baselines. These results demonstrate the effectiveness of decoupling reference conditioning from state initialization for restoring image editability under protective perturbations. Code is available at https://github.com/Limes-Lab/RSDR.",
+            "categories": "cs.CV",
+            "comment": "Accepted to ICLR 2027. 38 pages, including appendix"
+          },
+          "analysis": {
+            "problem_statement": "Protective perturbations applied to images disrupt downstream diffusion-based editing capabilities, and existing purification methods fail to balance the removal of these perturbations with the preservation of image content due to the entanglement of state initialization and reference conditioning.",
+            "bottleneck_addressed": "The trade-off between suppressing adversarial/protective perturbations and maintaining semantic fidelity in diffusion-based image purification and editing pipelines.",
+            "executive_summary": "This paper addresses a critical limitation in AI image security and editing by decoupling the role of the protected image as a state initializer versus a reference guide. By initializing generation from independent noise while using the protected image only for conditioning, the method restores editability without sacrificing reconstruction fidelity, offering a robust solution for handling protected data in generative workflows.",
+            "key_metrics": {
+              "primary_metric": "Editability restoration (Recovery) and reconstruction fidelity",
+              "metric_value": "Not specified in abstract",
+              "baseline": "Existing diffusion-based purification methods",
+              "improvement_percentage": "Not specified in abstract"
+            },
+            "technical_breakdown": {
+              "method": "Reference-State Decoupled Regeneration (RSDR) initializes the pixel state from independent Gaussian noise while retaining the protected image as a fixed reference. Time-dependent reference features guide the state trajectory through a lightweight interface, preventing direct injection of protected pixels into the initial state.",
+              "architecture": "Diffusion-based generation framework with a decoupled initialization module and a lightweight interface for time-dependent reference conditioning.",
+              "implementation_details": "Diagnostic experiments comparing state initialization vs. reference conditioning; progressive reduction of protected image contribution to initial state; independent Gaussian noise initialization; time-dependent feature guidance.",
+              "code_complexity": "Lightweight interface for reference features suggests low additional computational overhead compared to full re-initialization or strong noising strategies."
+            },
+            "relevance_tags": [
+              "Diffusion Models",
+              "Image Editing",
+              "Adversarial Robustness",
+              "Data Protection",
+              "Generative AI"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:08:24.498979",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted to ICLR 2027. 38 pages, including appendix",
+            "raw_comment": "Accepted to ICLR 2027. 38 pages, including appendix",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "GuideStar: Architecture-Native Spatial Guidance for Space-Time Autoregression Video Generation",
+            "arxiv_id": "2612.46257v1",
+            "authors": [
+              "Shanhui Mo",
+              "Yuanpeng Chen",
+              "Jingyi Tang",
+              "Yue Ma"
+            ],
+            "published": "2026-12-29T09:10:01Z",
+            "updated": "2026-12-29T09:10:01Z",
+            "summary": "Spatiotemporal-pyramid autoregressive (AR) models have recently emerged as a promising paradigm for video generation, yet fine-grained spatial control remains largely underexplored. We find that directly adapting 2D control mechanisms to this setting leads to two key challenges. First, Scale-Frequency Conflict: injecting fine-grained controls at early coarse stages disrupts global structure, whereas injecting them only at later fine stages is too late to influence the established spatiotemporal layout. Second, Control Granularity Mismatch: a single full-resolution control representation cannot provide stage-matched guidance throughout coarse-to-fine generation. To address these challenges, we propose GuideStar, an architecture-native spatial control framework for spatiotemporal-pyramid AR video generation. From the representation perspective, GuideStar constructs an Index-Aligned Control Pyramid that provides control features matched to the temporal chunk and spatial scale of each visual generation stage. From the injection perspective, Schedule-Consistent Residual Injection integrates these features through zero-initialized token-wise residuals, avoiding an additional time-scale mask while allowing the injected guidance to propagate under the backbone's native AR visibility. We further introduce lightweight Task Bias to distinguish diverse spatial conditions within a shared control pathway, enabling unified control over depth, surface normals, Canny, sketch, and HED in a single model. Extensive experiments demonstrate that GuideStar consistently improves spatial control accuracy over architecture-matched AR baselines while maintaining competitive visual quality and temporal consistency.",
+            "categories": "cs.CV",
+            "comment": "Accepted by AAAI 2027"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the lack of fine-grained spatial control in spatiotemporal-pyramid autoregressive video generation models, specifically resolving the scale-frequency conflict and control granularity mismatch inherent in adapting 2D control mechanisms to this setting.",
+            "bottleneck_addressed": "Lack of precise spatial controllability in autoregressive video generation architectures.",
+            "executive_summary": "This work introduces GuideStar, an architecture-native framework that enables unified spatial control (depth, normals, edges, etc.) in spatiotemporal-pyramid AR video generation. By aligning control features with the generation stage's scale and using residual injection, it overcomes the limitations of direct 2D control adaptation, allowing for consistent spatial accuracy without compromising temporal consistency or visual quality.",
+            "key_metrics": {
+              "primary_metric": "Spatial control accuracy",
+              "metric_value": "Not specified in summary",
+              "baseline": "Architecture-matched AR baselines",
+              "improvement_percentage": "Not specified in summary"
+            },
+            "technical_breakdown": {
+              "method": "GuideStar constructs an Index-Aligned Control Pyramid to provide stage-matched control features and uses Schedule-Consistent Residual Injection to integrate these features via zero-initialized token-wise residuals, allowing guidance to propagate under the backbone's native AR visibility.",
+              "architecture": "Spatiotemporal-pyramid autoregressive backbone with an added Index-Aligned Control Pyramid and lightweight Task Bias modules for distinguishing diverse spatial conditions.",
+              "implementation_details": "Zero-initialized token-wise residuals for injection, avoiding additional time-scale masks; shared control pathway with Task Bias for unified handling of depth, surface normals, Canny, sketch, and HED conditions.",
+              "code_complexity": "Not specified in summary"
+            },
+            "relevance_tags": [
+              "Video Generation",
+              "Autoregressive Models",
+              "Spatial Control",
+              "Computer Vision"
+            ],
+            "confidence": "medium"
+          },
+          "analyzed_at": "2026-12-29T23:08:26.900912",
+          "conference_info": {
+            "conference": "AAAI",
+            "year": "2027",
+            "comment": "Accepted by AAAI 2027",
+            "raw_comment": "Accepted by AAAI 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation",
+            "arxiv_id": "2612.34367v2",
+            "authors": [
+              "Yuqi Lu",
+              "Jiayuan Ma",
+              "Jiajun Sun",
+              "Chenrui Wang",
+              "Jianrui Shi",
+              "Jing Li"
+            ],
+            "published": "2026-12-21T09:24:04Z",
+            "updated": "2026-12-29T08:57:38Z",
+            "summary": "Generative recommendation with explicit reasoning typically relies on sequence-level reinforcement learning, where a single outcome-level advantage is broadcast to all tokens in a rollout. However, for hierarchical Semantic IDs (SIDs), such coarse-grained supervision can induce conflicting credit signals: incorrect suffix decisions may be reinforced by positive advantages, while correct prefix decisions may be suppressed by negative ones. To address this issue, we propose \\textbf{DG-HCA}, a Dual-Granularity Hierarchical Credit Assignment framework for reasoning-based generative recommendation. DG-HCA grounds policy optimization in retrieval feedback from Constrained Beam Search and decomposes credit at two complementary granularities. At the reasoning-trajectory level, Ranking-Driven Reasoning Credit evaluates trajectories according to their retrieval quality. At the SID-action level, Target-Path SID Credit performs relative credit assignment over hierarchical decisions along the ground-truth path, while Target-Path Recovery provides additional supervision when Beam Search deviates from the target SID. Extensive experiments on three public Amazon datasets demonstrate that DG-HCA achieves competitive recommendation performance and obtains the best NDCG@10 on all three datasets. Ablation studies further verify the effectiveness of SID-level credit assignment and Target-Path Recovery. These results highlight the importance of aligning reinforcement-learning credit with the structured generation process in reasoning-based generative recommendation.",
+            "categories": "cs.IR",
+            "comment": "Accepted as a conference paper at ICLR 2027"
+          },
+          "analysis": {
+            "problem_statement": "Sequence-level reinforcement learning in generative recommendation provides coarse-grained credit assignment that induces conflicting signals for hierarchical Semantic ID generation, where correct prefix decisions may be penalized by incorrect suffix outcomes.",
+            "bottleneck_addressed": "Credit assignment granularity in reinforcement learning for structured sequence generation.",
+            "executive_summary": "This paper addresses a critical limitation in reasoning-based generative recommendation where standard RL fails to align credit with the hierarchical structure of Semantic IDs. By introducing dual-granularity credit assignment, it improves the alignment between policy optimization and the structured generation process, leading to better retrieval quality.",
+            "key_metrics": {
+              "primary_metric": "Best NDCG@10 on all three Amazon datasets",
+              "metric_value": "Not specified in summary",
+              "baseline": "Sequence-level reinforcement learning baselines",
+              "improvement_percentage": "Not specified in summary"
+            },
+            "technical_breakdown": {
+              "method": "Proposes DG-HCA, a framework that decomposes credit assignment into two levels: reasoning-trajectory level using Ranking-Driven Reasoning Credit and SID-action level using Target-Path SID Credit.",
+              "architecture": "Dual-granularity hierarchical structure integrating Constrained Beam Search feedback with policy optimization.",
+              "implementation_details": "Uses Ranking-Driven Reasoning Credit for trajectory evaluation based on retrieval quality, Target-Path SID Credit for relative credit assignment over hierarchical decisions, and Target-Path Recovery for additional supervision when Beam Search deviates from the target SID.",
+              "code_complexity": "Not specified in summary"
+            },
+            "relevance_tags": [
+              "Generative Recommendation",
+              "Reinforcement Learning",
+              "Credit Assignment",
+              "Semantic IDs",
+              "Hierarchical Generation"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:20:27.719027",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted as a conference paper at ICLR 2027",
+            "raw_comment": "Accepted as a conference paper at ICLR 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Starve the MLP, Feed the Attention: Resolving Vision-Knowledge Conflicts in VideoLLMs",
+            "arxiv_id": "2612.46193v1",
+            "authors": [
+              "Chanyong Yoon",
+              "Youngmin Kim",
+              "Seong Jae Hwang"
+            ],
+            "published": "2026-12-29T08:29:23Z",
+            "updated": "2026-12-29T08:29:23Z",
+            "summary": "Modern video models have significantly advanced the field of video understanding. However, as these models generate responses, they overly depend on intrinsic textual priors rather than actual visual evidence, fundamentally restricting their performance. This over-reliance, called \\emph{vision-knowledge conflicts}, is especially evident in videos depicting counterfactual physics, where models hallucinate standard physics rules rather than processing the actual counterfactual visual input. Our mechanistic analyses reveal that as Transformer layers deepen, these language priors progressively dominate the residual stream, effectively overshadowing the visual tokens. To resolve this issue, we propose \\textbf{\\textsc{Vertex}} (\\textbf{V}isual \\textbf{E}vidence \\textbf{R}estoration and \\textbf{T}extual \\textbf{EX}clusion), a zero-shot, inference-time intervention framework. \\textsc{Vertex} first isolates physical motion to generate binary kinematic masks, which are directly utilized to construct distinct latent geometric subspaces. During inference, the framework actively rebalances the model by strengthening its focus on actual visual evidence while filtering out parametric textual biases. Evaluations on counterfactual physics benchmarks show that \\textsc{Vertex} reduces vision-knowledge conflicts, outperforming standard baselines and providing a more robust framework for grounded video understanding.",
+            "categories": "cs.CV",
+            "comment": "Accepted to ICLR 2027. Project page: https://cold-dragon.github.io/vertex/"
+          },
+          "analysis": {
+            "problem_statement": "Video Large Language Models (VideoLLMs) suffer from vision-knowledge conflicts where intrinsic textual priors override actual visual evidence, leading to hallucinations in counterfactual physics scenarios.",
+            "bottleneck_addressed": "Hallucination and lack of visual grounding in multimodal reasoning",
+            "executive_summary": "This paper addresses the critical limitation where VideoLLMs rely on parametric knowledge rather than visual input, particularly in non-physical or counterfactual contexts. By identifying that language priors dominate the residual stream in deeper Transformer layers, the authors propose a mechanism to rebalance this attention. This is significant for developing robust AI systems that can accurately interpret visual reality rather than defaulting to learned textual patterns.",
+            "key_metrics": {
+              "primary_metric": "Reduction in vision-knowledge conflicts on counterfactual physics benchmarks",
+              "metric_value": "Not specified in abstract",
+              "baseline": "Standard baselines",
+              "improvement_percentage": "Not specified in abstract"
+            },
+            "technical_breakdown": {
+              "method": "A zero-shot, inference-time intervention framework that isolates physical motion to create binary kinematic masks, which are used to construct latent geometric subspaces to strengthen visual focus and filter textual biases.",
+              "architecture": "Transformer-based VideoLLM with a post-hoc intervention module (Vertex) that operates on the residual stream.",
+              "implementation_details": "Uses binary kinematic masks derived from physical motion isolation to define distinct latent geometric subspaces; actively rebalances the model during inference by strengthening visual evidence and excluding parametric textual biases.",
+              "code_complexity": "Zero-shot and inference-time only, implying no additional training overhead but added computational cost during the forward pass for mask generation and subspace manipulation."
+            },
+            "relevance_tags": [
+              "VideoLLM",
+              "Hallucination Mitigation",
+              "Mechanistic Interpretability",
+              "Inference-Time Intervention",
+              "Multimodal Learning"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:08:50.808812",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted to ICLR 2027. Project page: https://cold-dragon.github.io/vertex/",
+            "raw_comment": "Accepted to ICLR 2027. Project page: https://cold-dragon.github.io/vertex/",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Online Impedance Adaptation for Contact-Rich Manipulation via Diferentiable Reward Gradients",
+            "arxiv_id": "2612.46176v1",
+            "authors": [
+              "Ziqi Wang",
+              "Bruce Qing Tang",
+              "Lingbo Feng",
+              "Chang Liu",
+              "Zhibo Pang"
+            ],
+            "published": "2026-12-29T08:18:56Z",
+            "updated": "2026-12-29T08:18:56Z",
+            "summary": "Contact-rich manipulation with highly compliant tools, such as wiping a surface with a sponge, challenges classical variable impedance control: the tool has nonlinear, hysteretic dynamics that are hard to model precisely. Reinforcement learning requires far more physical trials to tune gains. We adapt impedance online from a budget of 400 physical trials. A compact frozen surrogate reward model maps measured tactile states and candidate stiffness/damping gains to a bounded interaction-quality score. At each stroke boundary, a trust-region step along the model's analytic gradient updates gains for the next stroke, yielding smooth, bounded gain trajectories. A warm start combining a brief physical probe and model search handles expected context shifts, while online updates respond to abrupt changes. On an unseen low-friction surface, the controller recovers near-optimal compliance within roughly six strokes. On a high-friction surface far outside the training range, under identical reward and safety constraints, our bounded update keeps peak normal force about half that of Bayesian optimization and policy learning, which push the manipulator toward the 50 N cutoff. All methods optimize the same physical reward; the difference lies in their update rules. A bounded local gradient step on the fixed reward model keeps gains near the tested region and avoids out-of-distribution extrapolation. By contrast, exploration in acquisition functions and policy extrapolation drive gains toward untested extremes when surface properties change. This mechanism is validated on hardware and calibrated numerical simulations. Compared with trust-region Bayesian optimization, our surrogate achieves comparable performance and safety at much lower computational cost: a constant-time gradient step of about 0.3 ms instead of Gaussian-process refitting whose cost grows cubically with data size.",
+            "categories": "cs.RO",
+            "comment": "Accepted at AAAI 2027. This is the author's version, not the official published version"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the challenge of adapting impedance control parameters for contact-rich manipulation with compliant tools, which suffer from nonlinear dynamics that make precise modeling difficult and standard reinforcement learning computationally expensive due to the high number of physical trials required.",
+            "bottleneck_addressed": "Sample efficiency and computational cost in real-time control adaptation for non-stationary physical environments.",
+            "executive_summary": "This work bridges the gap between model-based control and reinforcement learning by using a frozen surrogate reward model to enable online impedance adaptation with minimal physical interaction. It offers a computationally efficient alternative to Bayesian optimization and policy learning, achieving comparable safety and performance with constant-time updates rather than cubic-complexity refitting.",
+            "key_metrics": {
+              "primary_metric": "Peak normal force reduction and computational update time",
+              "metric_value": "0.3 ms update time; ~50% lower peak normal force compared to baselines",
+              "baseline": "Trust-region Bayesian optimization and policy learning",
+              "improvement_percentage": "50% reduction in peak normal force; significant reduction in computational cost (constant vs cubic)"
+            },
+            "technical_breakdown": {
+              "method": "The system uses a compact, frozen surrogate reward model that maps tactile states and candidate gains to a quality score. At each stroke boundary, a trust-region step along the model's analytic gradient updates the stiffness and damping gains for the next stroke.",
+              "architecture": "Components include a frozen surrogate reward model, a tactile state measurement system, a trust-region optimization module for gain updates, and a warm-start mechanism combining physical probes with model search.",
+              "implementation_details": "The method relies on analytic gradients from the fixed reward model to perform bounded local updates, avoiding out-of-distribution extrapolation. It handles context shifts via warm starts and responds to abrupt changes via online updates.",
+              "code_complexity": "The update step has constant-time complexity (~0.3 ms), contrasting with the cubic growth of Gaussian-process refitting used in Bayesian optimization."
+            },
+            "relevance_tags": [
+              "Robotics",
+              "Impedance Control",
+              "Reinforcement Learning",
+              "Surrogate Modeling",
+              "Contact-Rich Manipulation"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:21:50.999854",
+          "conference_info": {
+            "conference": "AAAI",
+            "year": "2027",
+            "comment": "Accepted at AAAI 2027. This is the author's version, not the official published version",
+            "raw_comment": "Accepted at AAAI 2027. This is the author's version, not the official published version",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "MIGS: Moving-Image-Guided Synthesis for Robust Multi-Sequence MRI Alignment under Acquisition Mismatch and Image Corruptions",
+            "arxiv_id": "2612.46145v1",
+            "authors": [
+              "Daniel Kim",
+              "Yoonseok Choi",
+              "Dong-Hyun Kim",
+              "Kanghyun Ryu"
+            ],
+            "published": "2026-12-29T07:54:51Z",
+            "updated": "2026-12-29T07:54:51Z",
+            "summary": "Multi-sequence MRI offers complementary tissue contrasts, but images acquired with different pulse sequences often remain misaligned because of differences in acquisition protocols, patient motion, and imaging artifacts. Through-plane resolution mismatch between isotropic 3D and anisotropic 2D multi-slice acquisitions, together with moving-image degradation, destabilizes dense correspondence estimation and limits conventional deformable registration. We propose MIGS, a Moving-Image-Guided Synthesis framework that corrects residual misalignment through image synthesis rather than dense deformable registration. After initial rigid registration, MIGS uses the fixed image as an anatomical reference and applies Slice-Window Attention (SWA) to aggregate relevant contrast from a 2.5D moving-image stack. The resulting coarse Contrast Guidance Map (CGM) spatially modulates the multi-scale features of the synthesis network. Self-supervised training combines a structural consistency loss with a contextual appearance-preservation loss and requires no pixel-aligned targets. On controlled and real-world benchmarks, MIGS surpasses state-of-the-art registration methods, including Anatomix and ConvexAdam, across multiple alignment metrics while better preserving moving-image sharpness, generalizes to unseen degradations, and provides aligned training targets that improve downstream supervised synthesis.",
+            "categories": "cs.CV",
+            "comment": "Accepted at AAAI 2027 (Main Track). 12 pages, 8 figures, including 3 pages of supplementary material. Project page: https://danny4159.github.io/migs-aaai2027/"
+          },
+          "analysis": {
+            "problem_statement": "Multi-sequence MRI images often remain misaligned due to acquisition protocol differences, patient motion, and artifacts, which destabilizes dense correspondence estimation and limits conventional deformable registration.",
+            "bottleneck_addressed": "Robustness of medical image registration under domain shift, acquisition mismatch, and image corruptions.",
+            "executive_summary": "This paper addresses the critical challenge of aligning multi-sequence MRI data where traditional deformable registration fails due to through-plane resolution mismatches and moving-image degradation. By shifting the paradigm from dense deformation to moving-image-guided synthesis, MIGS provides a robust solution that preserves anatomical fidelity and sharpness. This approach is significant for the AI landscape as it demonstrates a self-supervised method that generalizes to unseen degradations and improves downstream supervised synthesis tasks.",
+            "key_metrics": {
+              "primary_metric": "Superior performance across multiple alignment metrics compared to state-of-the-art registration methods.",
+              "metric_value": "Not specified in summary",
+              "baseline": "Anatomix and ConvexAdam",
+              "improvement_percentage": "Not specified in summary"
+            },
+            "technical_breakdown": {
+              "method": "MIGS uses a Moving-Image-Guided Synthesis framework that corrects residual misalignment via image synthesis rather than dense deformable registration, utilizing the fixed image as an anatomical reference.",
+              "architecture": "The architecture includes Slice-Window Attention (SWA) for aggregating contrast from a 2.5D moving-image stack and a multi-scale synthesis network modulated by a coarse Contrast Guidance Map (CGM).",
+              "implementation_details": "The method employs self-supervised training combining structural consistency loss and contextual appearance-preservation loss, requiring no pixel-aligned targets. It operates after initial rigid registration.",
+              "code_complexity": "Not specified in summary"
+            },
+            "relevance_tags": [
+              "Medical Image Analysis",
+              "Image Registration",
+              "Self-Supervised Learning",
+              "MRI",
+              "Image Synthesis"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:10:22.675391",
+          "conference_info": {
+            "conference": "AAAI",
+            "year": "2027",
+            "comment": "Accepted at AAAI 2027 (Main Track). 12 pages, 8 figures, including 3 pages of supplementary material. Project page: https://danny4159.github.io/migs-aaai2027/",
+            "raw_comment": "Accepted at AAAI 2027 (Main Track). 12 pages, 8 figures, including 3 pages of supplementary material. Project page: https://danny4159.github.io/migs-aaai2027/",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Do Not Cross the Boundary: Within-Class Whitening for Test-Time Adaptation",
+            "arxiv_id": "2612.46136v1",
+            "authors": [
+              "Mansoo Jung",
+              "Youngwook Kim",
+              "Jungwoo Lee"
+            ],
+            "published": "2026-12-29T07:48:26Z",
+            "updated": "2026-12-29T07:48:26Z",
+            "summary": "Test-time adaptation (TTA) recalibrates a deployed model under domain shift using only unlabeled test data, and recent methods have substantially improved the robustness of such models. However, most existing TTA methods adjust only class-agnostic statistics and overlook the distortion of the feature distribution within each class. Concretely, domain shift elongates the covariance of each class, but existing TTA methods leave it elongated even after adaptation, which can cause some samples to cross the decision boundary and thus remain misclassified. To mitigate this, we propose Within-Class Whitening (WCW), a plug-in method that whitens the penultimate features with the class-averaged within-class covariance, without backpropagation or pre-computed source statistics. We analyze the family of affine feature transformations, design WCW to make the class-averaged within-class covariance isotropic, and verify that it decreases the probability of crossing the decision boundary, both in its theoretical upper bound and in measurement. We also identify that restricting the whitening scope to the within-class component avoids the implicit injection of a uniform class prior caused by the rearrangement of the class means. Extensive experiments on various datasets, backbones, and adaptation scenarios show that WCW consistently improves representative parameter-updating TTA methods, outperforms existing TTA plug-ins in most cases, and substantially stabilizes the adaptation procedure. The source code is publicly available at https://github.com/delta6189/Within-Class-Whitening-for-Test-Time-Adaptation.",
+            "categories": "cs.CV",
+            "comment": "Accepted as a conference paper at ICLR 2027"
+          },
+          "analysis": {
+            "problem_statement": "Existing test-time adaptation methods fail to correct the elongation of within-class feature covariance caused by domain shift, leading to samples crossing decision boundaries and remaining misclassified.",
+            "bottleneck_addressed": "Model robustness and reliability under domain shift without access to labeled data.",
+            "executive_summary": "This paper addresses a critical gap in test-time adaptation by targeting the distortion of feature distributions within individual classes, which previous methods ignored. By proposing Within-Class Whitening (WCW), it offers a plug-in solution that stabilizes adaptation and improves classification accuracy without requiring backpropagation or pre-computed source statistics.",
+            "key_metrics": {
+              "primary_metric": "Consistent improvement in classification accuracy and stability of adaptation procedure across various datasets and backbones.",
+              "metric_value": "Not specified in summary",
+              "baseline": "Representative parameter-updating TTA methods and existing TTA plug-ins",
+              "improvement_percentage": "Not specified in summary"
+            },
+            "technical_breakdown": {
+              "method": "The method applies an affine feature transformation to penultimate features to whiten the class-averaged within-class covariance, making it isotropic.",
+              "architecture": "Plug-in module applied to penultimate features; no changes to the base model architecture.",
+              "implementation_details": "Uses class-averaged within-class covariance for whitening; avoids backpropagation and pre-computed source statistics; restricts whitening scope to within-class components to prevent implicit injection of a uniform class prior.",
+              "code_complexity": "Low computational overhead as it does not require backpropagation; acts as a plug-in to existing TTA methods."
+            },
+            "relevance_tags": [
+              "Test-Time Adaptation",
+              "Domain Shift",
+              "Feature Whitening",
+              "Robustness",
+              "Unsupervised Learning"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T22:53:45.171082",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted as a conference paper at ICLR 2027",
+            "raw_comment": "Accepted as a conference paper at ICLR 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Online Learning of Reliable Shortest Paths: A Combinatorial Bandit Approach",
+            "arxiv_id": "2612.46123v1",
+            "authors": [
+              "Hins Hu",
+              "Samitha Samaranayake",
+              "Hongyi Jiang"
+            ],
+            "published": "2026-12-29T07:37:27Z",
+            "updated": "2026-12-29T07:37:27Z",
+            "summary": "Multi-armed bandit (MAB) algorithms have been widely adopted for solving combinatorial optimization problems with unknown parameters in an online manner, including the classical shortest path problem. However, many real-world applications, such as transportation navigation, packet routing, and supply chain logistics, require not only minimizing the expected path cost but also accounting for variability in edge costs to ensure reliable performance. In this paper, we study the online learning of reliable shortest paths under a risk-aware objective that linearly combines the path mean and standard deviation (M-SD). We show that M-SD is a principled surrogate for Conditional Value-at-Risk (CVaR), exactly under Gaussian path costs and as a distribution-free upper bound in general. We characterize the reliability gap between nominal and reliable routing in terms of the non-diversifiable share of path variance. We propose a Lower Confidence Bound (LCB) algorithm, called Reliable-LCB, with a provable regret bound of $\\widetilde{O}\\big((1+\u03bb)\\sqrt{(mLT)}\\big)$, where $m$ is the number of edges, $L$ is the maximum path length, $T$ is the number of learning rounds, and $\u03bb> 0$ is the risk-aversion parameter. The algorithm further extends to known non-negative correlations among edge costs. Experiments on risk-concentrated synthetic instances demonstrate that Reliable-LCB consistently identifies paths with markedly lower CVaR than nominal bandit algorithms that ignore variability.",
+            "categories": "cs.LG",
+            "comment": "Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27). 39 pages, 9 figures, including a 30-page technical appendix"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the challenge of learning reliable shortest paths in online environments where edge costs are unknown and variable, requiring an objective that balances expected cost with risk (variability) rather than just minimizing mean cost.",
+            "bottleneck_addressed": "Addresses the limitation of standard online combinatorial optimization algorithms that ignore cost variability, leading to unreliable performance in stochastic real-world networks like transportation and logistics.",
+            "executive_summary": "This work bridges the gap between classical shortest path problems and risk-aware decision-making by introducing a principled M-SD (Mean-Standard Deviation) objective as a surrogate for CVaR. It provides a provable regret bound for a new LCB-based algorithm that explicitly accounts for risk aversion, ensuring robust path selection in dynamic, uncertain environments.",
+            "key_metrics": {
+              "primary_metric": "Regret bound for online learning of reliable shortest paths",
+              "metric_value": "\\widetilde{O}((1+\\lambda)\\sqrt{(mLT)})",
+              "baseline": "Nominal bandit algorithms that ignore variability (minimize expected cost only)",
+              "improvement_percentage": "Not quantified as a percentage; demonstrated via lower CVaR in experiments"
+            },
+            "technical_breakdown": {
+              "method": "Proposes Reliable-LCB, a Lower Confidence Bound algorithm that incorporates a risk-aversion parameter \\lambda into the confidence bounds to optimize a linear combination of path mean and standard deviation.",
+              "architecture": "Combinatorial bandit framework applied to graph shortest path problems; utilizes Gaussian path cost assumptions for exact M-SD/CVaR equivalence and distribution-free bounds otherwise.",
+              "implementation_details": "Uses M-SD as a surrogate for Conditional Value-at-Risk (CVaR); handles non-diversifiable variance; extends to known non-negative correlations among edge costs.",
+              "code_complexity": "Regret scales with \\sqrt{mLT}, where m is edges, L is max path length, and T is rounds; linear dependence on risk parameter \\lambda."
+            },
+            "relevance_tags": [
+              "Combinatorial Bandits",
+              "Risk-Aware Optimization",
+              "Online Learning",
+              "Shortest Path",
+              "CVaR"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T22:54:09.453595",
+          "conference_info": {
+            "conference": "AAAI",
+            "year": "Unknown",
+            "comment": "Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27). 39 pages, 9 figures, including a 30-page technical appendix",
+            "raw_comment": "Accepted at the 41st AAAI Conference on Artificial Intelligence (AAAI-27). 39 pages, 9 figures, including a 30-page technical appendix",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "SimpleAD: Exploring Temporal Modeling in Scene-Centric End-to-End Autonomous Driving",
+            "arxiv_id": "2612.46121v1",
+            "authors": [
+              "Xiaoyu Li",
+              "Jiajia Fu",
+              "Xian Wu",
+              "Jianyun Xu",
+              "Chunyong Hu",
+              "Ruihang Li",
+              "Zhiqiang Jiang",
+              "Sheng Yang",
+              "Lijun Zhao",
+              "Lining Sun"
+            ],
+            "published": "2026-12-29T07:35:49Z",
+            "updated": "2026-12-29T07:35:49Z",
+            "summary": "Temporal modeling is fundamental to end-to-end autonomous driving (E2EAD), enabling the reuse of historical context for consistent planning. Existing methods typically incorporate temporal context through bird's-eye-view (BEV) features or task-specific instance queries. In this paper, we present SimpleAD, a scene-centric and perception-free E2EAD framework that integrates latent scene prediction into a temporal driving policy. SimpleAD encodes the environment into sparse scene tokens with global context, from which a lightweight planning decoder directly predicts future waypoints. This compact design dispenses with explicit perception supervision, reducing annotation costs and inference latency while mitigating cascaded perception errors. For temporal modeling, SimpleAD formulates scene propagation as a predict-update estimation process. An action-conditioned transformer-based scene predictor serves as a latent world model, producing task-relevant priors that directly inform planning at subsequent time steps. A cross-attention temporal encoder then updates these priors with current observations, yielding posterior scene representations for planning and further propagation. Trained solely with camera inputs and expert trajectory supervision, SimpleAD achieves 86.7 PDMS at 86.2 FPS on the large-scale NAVSIM benchmark with a ResNet-34 backbone, demonstrating a favorable balance between planning accuracy and computational efficiency. With a stronger self-supervised backbone, SimpleAD achieves state-of-the-art performance among perception-free methods, outperforming many perception-supervised approaches. On the photorealistic closed-loop benchmark, SimpleAD also matches or surpasses current leading baselines.",
+            "categories": "cs.CV",
+            "comment": "Accepted to AAAI 2027. 13 pages, 5 figures, 12 tables, including appendix"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the high computational cost, annotation dependency, and cascaded perception errors in existing end-to-end autonomous driving frameworks by proposing a perception-free, scene-centric approach that leverages temporal modeling for efficient planning.",
+            "bottleneck_addressed": "Reduces reliance on explicit perception supervision and mitigates cascaded errors from modular pipelines while lowering inference latency through a compact, perception-free architecture.",
+            "executive_summary": "SimpleAD demonstrates that high-performance autonomous driving can be achieved without explicit perception modules by using latent scene tokens and a temporal world model. This approach significantly reduces annotation costs and inference latency, offering a more efficient and robust alternative to traditional perception-supervised methods.",
+            "key_metrics": {
+              "primary_metric": "Planning accuracy and computational efficiency on the NAVSIM benchmark",
+              "metric_value": "86.7 PDMS at 86.2 FPS",
+              "baseline": "Perception-supervised approaches and current leading baselines on NAVSIM and photorealistic closed-loop benchmarks",
+              "improvement_percentage": "Not explicitly quantified in percentage, but described as state-of-the-art among perception-free methods and outperforming many perception-supervised approaches."
+            },
+            "technical_breakdown": {
+              "method": "SimpleAD encodes the environment into sparse scene tokens with global context, using an action-conditioned transformer-based scene predictor as a latent world model to generate task-relevant priors. A cross-attention temporal encoder updates these priors with current observations to form posterior scene representations for planning.",
+              "architecture": "Scene-centric, perception-free E2EAD framework with a lightweight planning decoder, action-conditioned transformer-based scene predictor, and cross-attention temporal encoder.",
+              "implementation_details": "Uses sparse scene tokens, global context encoding, and a predict-update estimation process for temporal modeling. Trained solely with camera inputs and expert trajectory supervision.",
+              "code_complexity": "Achieves 86.2 FPS with a ResNet-34 backbone, indicating low inference latency. The compact design reduces computational overhead compared to methods using BEV features or task-specific instance queries."
+            },
+            "relevance_tags": [
+              "Autonomous Driving",
+              "End-to-End Learning",
+              "Temporal Modeling",
+              "Perception-Free",
+              "Efficient AI"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:10:51.711495",
+          "conference_info": {
+            "conference": "AAAI",
+            "year": "2027",
+            "comment": "Accepted to AAAI 2027. 13 pages, 5 figures, 12 tables, including appendix",
+            "raw_comment": "Accepted to AAAI 2027. 13 pages, 5 figures, 12 tables, including appendix",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "TCR-ARM: Tactile Context Representation and Action Refinement for Contact-Rich Robotic Manipulation",
+            "arxiv_id": "2612.46047v1",
+            "authors": [
+              "Shilin Zhu",
+              "Xincheng Yang",
+              "Haonan Jiang",
+              "Hang Sheng",
+              "Jingyi Wu",
+              "Boyan Li",
+              "Qingdong Xu",
+              "Chengpeng Quan",
+              "Zhengxue Cheng",
+              "Daolin Ma"
+            ],
+            "published": "2026-12-29T06:45:52Z",
+            "updated": "2026-12-29T06:45:52Z",
+            "summary": "Contact-rich robotic manipulation depends on touch to resolve contact states that vision alone may fail to reveal. Yet tactile information should not influence control uniformly. Persistent tactile context can represent contact state and interaction progress, whereas tactile-driven local action refinement should be applied selectively. We present TCR-ARM, a vision-language-action policy that realizes this distinction through two tactile interfaces derived from a shared encoder. Compact tactile representations support future latent prediction and provide persistent VLM context for action generation, while spatially dense tactile features adaptively update wrist visual tokens through a learned gate to support local action refinement. Training with both routes always enabled does not explicitly train context to support control without refinement. We therefore introduce route-aware tactile pretraining (RAT), which samples no-tactile, context-only, and full-tactile routes to train tactile context representations with and without tactile-driven action refinement, retaining context whenever refinement is enabled. After pretraining on 1,500 hours of tactile manipulation data and post-training with 100 demonstrations per task, TCR-ARM achieves 70.3% average success across six real-world contact-rich robotic manipulation tasks, outperforming the strongest evaluated baseline by 15.9 percentage points. RAT further improves average success by 10.9 percentage points over full-tactile-only training.",
+            "categories": "cs.RO",
+            "comment": "Accepted at ICLR 2027"
+          },
+          "analysis": {
+            "problem_statement": "How to effectively integrate tactile sensing into vision-language-action policies for contact-rich robotic manipulation by distinguishing between persistent tactile context and selective local action refinement.",
+            "bottleneck_addressed": "The lack of effective mechanisms to selectively utilize multimodal tactile data for both long-horizon state estimation and short-horizon control refinement in robotic manipulation.",
+            "executive_summary": "This paper addresses the challenge of integrating tactile feedback into robotic manipulation policies by proposing a dual-interface architecture that separates persistent context from local action refinement. It introduces a novel pretraining strategy (RAT) that explicitly trains the model to function with or without tactile refinement, improving robustness and performance in contact-rich tasks.",
+            "key_metrics": {
+              "primary_metric": "Average success rate across six real-world contact-rich robotic manipulation tasks",
+              "metric_value": "70.3%",
+              "baseline": "Strongest evaluated baseline",
+              "improvement_percentage": "15.9 percentage points"
+            },
+            "technical_breakdown": {
+              "method": "TCR-ARM uses a shared encoder to derive two tactile interfaces: compact representations for VLM context and spatially dense features for adaptive visual token updates. It employs Route-Aware Tactile Pretraining (RAT) to sample different tactile routes (no-tactile, context-only, full-tactile) during training.",
+              "architecture": "Vision-language-action policy with a shared tactile encoder, a learned gate for adaptive visual token updates, and a VLM backbone for action generation.",
+              "implementation_details": "Route-Aware Tactile Pretraining (RAT) samples no-tactile, context-only, and full-tactile routes to train tactile context representations. Post-training uses 100 demonstrations per task after 1,500 hours of pretraining data.",
+              "code_complexity": "Requires significant computational resources for pretraining on 1,500 hours of tactile data and post-training with demonstrations. The architecture involves additional components for tactile encoding and gating mechanisms."
+            },
+            "relevance_tags": [
+              "Robotic Manipulation",
+              "Tactile Sensing",
+              "Vision-Language-Action Models",
+              "Multimodal Learning",
+              "Contact-Rich Tasks"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:21:53.069025",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted at ICLR 2027",
+            "raw_comment": "Accepted at ICLR 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "FLASHLight: Preserving Accepted Prefixes in Low-Bit Speculative Decoding",
+            "arxiv_id": "2612.46042v1",
+            "authors": [
+              "Taehyun An",
+              "Dongkun Shin"
+            ],
+            "published": "2026-12-29T06:41:14Z",
+            "updated": "2026-12-29T06:41:14Z",
+            "summary": "Target quantization accelerates speculative verification, making draft execution cost increasingly important. W4A4 drafting reduces this cost, but lower verifier agreement can offset the gain. On DFlash and DSpark, the conditional-acceptance gap to a 16-bit draft widens toward later positions even under basis-consistent rotation-based PTQ (Aligned PTQ). We call this phenomenon quantization-induced suffix decay. We propose FLASHLight, which reframes W4A4 draft quantization as selecting a low-bit representation for the deployed verifier rather than relying solely on reconstruction of the high-precision draft. With target and draft weights frozen, FLASHLight calibrates the quantization-sensitive interface, then selects an independent draft basis using verifier guidance and a prefix-coupled overlap objective for accepted-prefix preservation. Across six datasets on DFlash and DSpark, FLASHLight reaches 99.0-100.2% of the greedy-decoding acceptance length (AL) of the 16-bit draft paired with the same W4A4 target, improving average AL over Aligned PTQ by 16.1-23.8%. Under greedy decoding, measurements on a single RTX 4090 show 36.2-36.7% higher mean end-to-end throughput at batch size 1 than that reference. Under $T=1$ stochastic sampling, FLASHLight improves average AL over Aligned PTQ by 7.7-14.6% and achieves 2.9-28.4% higher end-to-end throughput than W4A16 drafts across batch sizes 1-16.",
+            "categories": "cs.CL",
+            "comment": "Accepted to ICLR 2027. 57 pages, 11 figures, 37 tables"
+          },
+          "analysis": {
+            "problem_statement": "How to mitigate the degradation in speculative decoding acceptance length caused by quantization-induced suffix decay when using low-bit (W4A4) draft models.",
+            "bottleneck_addressed": "Inference latency and throughput in large language model serving, specifically the trade-off between quantization speedups and verification accuracy in speculative decoding.",
+            "executive_summary": "As target models are quantized to accelerate verification, the relative cost of draft execution increases, but low-bit drafts often suffer from reduced verifier agreement. This paper addresses the resulting 'quantization-induced suffix decay' by optimizing the draft's representation to better align with the quantized verifier, significantly improving end-to-end throughput without sacrificing acceptance length.",
+            "key_metrics": {
+              "primary_metric": "Average Acceptance Length (AL) and End-to-End Throughput",
+              "metric_value": "99.0-100.2% of 16-bit draft AL; 36.2-36.7% higher throughput (greedy, batch 1)",
+              "baseline": "Aligned PTQ (basis-consistent rotation-based PTQ) and W4A16 drafts",
+              "improvement_percentage": "16.1-23.8% improvement in AL over Aligned PTQ; 2.9-28.4% higher throughput than W4A16 drafts"
+            },
+            "technical_breakdown": {
+              "method": "Reframes W4A4 draft quantization as selecting a low-bit representation for the deployed verifier rather than solely reconstructing the high-precision draft. It calibrates the quantization-sensitive interface and selects an independent draft basis using verifier guidance.",
+              "architecture": "Speculative decoding framework with a W4A4 draft model and a W4A4 target verifier. The draft model is optimized to preserve accepted prefixes through a prefix-coupled overlap objective.",
+              "implementation_details": "Uses Aligned PTQ as a baseline, introduces a prefix-coupled overlap objective for accepted-prefix preservation, and employs verifier guidance for basis selection. Tested on DFlash and DSpark models across six datasets.",
+              "code_complexity": "Requires calibration of the quantization-sensitive interface and basis selection, which may add pre-processing overhead but reduces runtime inference costs. No specific training time provided, but implies a calibration step rather than full retraining."
+            },
+            "relevance_tags": [
+              "Speculative Decoding",
+              "Model Quantization",
+              "LLM Inference Optimization",
+              "W4A4 Quantization",
+              "ICLR 2027"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:03:49.033026",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted to ICLR 2027. 57 pages, 11 figures, 37 tables",
+            "raw_comment": "Accepted to ICLR 2027. 57 pages, 11 figures, 37 tables",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "LAM++: Enhanced LocateAnything via High-Resolution Post-Training and Geometry-Aware Speculative Decoding",
+            "arxiv_id": "2612.46036v1",
+            "authors": [
+              "Xinyu Wei",
+              "Shihao Wang",
+              "Zhiyuan Qi",
+              "Xuyang Liu",
+              "Lei Zhang"
+            ],
+            "published": "2026-12-29T06:38:22Z",
+            "updated": "2026-12-29T06:38:22Z",
+            "summary": "Recent vision-language models, such as the LocateAnything Model (LAM), have enabled universal localization through generative parallel box decoding; yet they still have gaps compared to strong dedicated vision models, such as SAM3, on dense scenes and small targets. We present LAM++, an enhanced LAM with higher accuracy and faster speed via post-training and speculative decoding. We first construct a high-quality corpus of over 30M localization examples. A supervised finetuning recipe that integrates high-resolution visual processing with single-query training is developed to substantially improve localization accuracy across all domains, and a sequence-level GRPO strategy is used to further strengthen performance. We then introduce a geometry-aware speculative decoding (GeoSpec) framework that reuses LAM's native parallel decoder for drafting and employs the autoregressive (AR) policy for verification. Unlike exact token-level verification of speculative decoding, GeoSpec exploits the geometric structure of localization outputs, accepting spatially equivalent coordinate proposals under a relaxed criterion and invoking AR correction only when necessary. GeoSpec achieves a decoding speedup of up to $3.46\\times$ over greedy AR with comparable localization accuracy and even surpasses AR on several localization benchmarks. Across a diverse suite of localization benchmarks that span different task formulations and visual domains, LAM++ outperforms SAM3 and remains competitive with larger and closed-source VLMs. The models, data, code, and training recipes are available at https://github.com/PolyU-VCLab/LAMpp.",
+            "categories": "cs.CV",
+            "comment": "Accepted at ICLR 2027"
+          },
+          "analysis": {
+            "problem_statement": "Vision-language models like LocateAnything (LAM) exhibit inferior localization accuracy on dense scenes and small targets compared to dedicated vision models like SAM3, while also suffering from slow autoregressive decoding speeds.",
+            "bottleneck_addressed": "Inference latency in generative vision-language models and accuracy gaps in fine-grained spatial localization.",
+            "executive_summary": "This paper bridges the performance gap between general-purpose vision-language models and specialized segmentation models by introducing high-resolution post-training and a geometry-aware speculative decoding framework. It is significant for the AI landscape as it enables universal localization tasks to be performed with the speed of speculative decoding and the accuracy of dedicated vision models, potentially unifying detection and segmentation pipelines.",
+            "key_metrics": {
+              "primary_metric": "Decoding speedup over greedy autoregressive decoding",
+              "metric_value": "3.46x",
+              "baseline": "Greedy Autoregressive (AR) decoding",
+              "improvement_percentage": "246%"
+            },
+            "technical_breakdown": {
+              "method": "The solution combines a supervised fine-tuning recipe using a 30M+ example corpus with high-resolution visual processing and single-query training, followed by sequence-level GRPO reinforcement learning. For inference, it introduces GeoSpec, a speculative decoding framework that uses the native parallel decoder for drafting and the AR policy for verification, accepting spatially equivalent coordinate proposals under relaxed geometric criteria.",
+              "architecture": "Enhanced LocateAnything Model (LAM++) featuring a high-resolution visual encoder, a parallel box decoding head for drafting, and an autoregressive verification head.",
+              "implementation_details": "Key techniques include high-resolution visual processing, single-query training, sequence-level Group Relative Policy Optimization (GRPO), and Geometry-Aware Speculative Decoding (GeoSpec) which exploits geometric structure to accept spatially equivalent coordinates without exact token-level matching.",
+              "code_complexity": "Training involves processing a 30M+ example corpus with high-resolution inputs, implying significant computational cost. Inference complexity is reduced by up to 3.46x compared to standard AR decoding due to the speculative acceptance of geometrically valid proposals."
+            },
+            "relevance_tags": [
+              "Vision-Language Models",
+              "Object Localization",
+              "Speculative Decoding",
+              "Post-Training",
+              "Efficient Inference"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:11:21.835983",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted at ICLR 2027",
+            "raw_comment": "Accepted at ICLR 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Autoregressive Models Represent Multi-Token Numbers as Place-Scaled Helices",
+            "arxiv_id": "2612.45987v1",
+            "authors": [
+              "Mukilan Karuppasamy",
+              "Siddesh Choudhary",
+              "Adityan Chembur Gopinathan",
+              "Anirban Chakraborty",
+              "Arjun Jain"
+            ],
+            "published": "2026-12-29T05:53:45Z",
+            "updated": "2026-12-29T05:53:45Z",
+            "summary": "Large numbers are often split across multiple tokens by traditional tokenizers in modern Language Models (LM), raising a fundamental question: how are the numerical values represented when no single token corresponds to the entire number? Prior work reads the whole number from one hidden state, usually the last token. We show that this last token correlates with the number but does not causally control the other digits, and therefore in this work we analyse each token's hidden state separately. We find that every token follows the same helical structure, with the period of the helix growing with the token's place. We call this the Place-Scaled Helix. It correlates with the number representations better than prior structures, and intervening model activations using it changes the output digit, showing causal relevance. We have analysed the number representation across single-digit and multi-digit tokenizers, LLMs and VLMs, on arithmetic tasks showing a generalized numeric structure for autoregressive language models.",
+            "categories": "cs.LG",
+            "comment": "ICLR 2027"
+          },
+          "analysis": {
+            "problem_statement": "How do autoregressive language models internally represent numerical values that are fragmented across multiple tokens by standard tokenizers, specifically when no single token corresponds to the entire number?",
+            "bottleneck_addressed": "Lack of interpretability and causal understanding of numerical representation in multi-token contexts, which hinders reliable arithmetic reasoning and intervention in LLMs.",
+            "executive_summary": "This paper challenges the prevailing assumption that the last token's hidden state causally controls the entire numerical value in multi-token numbers. By identifying a 'Place-Scaled Helix' structure in individual token representations, it provides a more accurate and causally relevant framework for understanding how LLMs and VLMs encode arithmetic information, potentially improving the reliability of numerical tasks.",
+            "key_metrics": {
+              "primary_metric": "Correlation with number representations and causal relevance of interventions",
+              "metric_value": "Not specified in summary",
+              "baseline": "Prior structures that read the whole number from the last token's hidden state",
+              "improvement_percentage": "Not specified in summary"
+            },
+            "technical_breakdown": {
+              "method": "Analyzes each token's hidden state separately to identify a helical structure where the period grows with the token's place value, demonstrating causal relevance through activation interventions.",
+              "architecture": "Autoregressive Language Models (LLMs) and Vision-Language Models (VLMs) using single-digit and multi-digit tokenizers.",
+              "implementation_details": "Identification of Place-Scaled Helix structure in hidden states; causal intervention on model activations to change output digits; analysis across arithmetic tasks.",
+              "code_complexity": "Not specified in summary"
+            },
+            "relevance_tags": [
+              "Interpretability",
+              "Numerical Representation",
+              "Causal Inference",
+              "LLMs",
+              "VLMs",
+              "Arithmetic Reasoning"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T22:57:36.709444",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "ICLR 2027",
+            "raw_comment": "ICLR 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "From In-Distribution to Out-of-Distribution: Rethinking Inference and RoPE in World-Action Models",
+            "arxiv_id": "2612.45950v1",
+            "authors": [
+              "Jiahao Li",
+              "Tinghe Ding",
+              "He Wang"
+            ],
+            "published": "2026-12-29T05:05:57Z",
+            "updated": "2026-12-29T05:05:57Z",
+            "summary": "World-action models couple visual prediction and action generation through mixed video-action attention. We study two design choices governing this interaction: visual-token visibility and action-side positional encoding. Comparing the action-only, joint denoising (Joint), and inverse dynamics (IDM) training-inference conditioning paradigms, we find that access to noisy or denoised future tokens improves OOD robustness over observation-only conditioning. Matched masking and Gaussian future-value corruption further cause all evaluated future-aware variants to collapse when future-token access is blocked or replaced by noise, while removing direct observation access largely preserves performance. Together, these results establish functional dependence on predicted futures and their learned value representations under distribution shift. Beyond which visual tokens are visible, this reliance on spatiotemporal context makes positional alignment between action queries and the 3D video grid critical. Yet heterogeneous 1D action and 3D video RoPE does not guarantee cross-modal relative-position equivariance, motivating 3D Action RoPE in a shared rotary basis. By reshaping spatial attention over visual tokens, properly aligned 3D Action RoPE outperforms 1D RoPE in both Joint and IDM, achieving success rates of up to 99.0% on LIBERO, 70.6% on LIBERO-Plus, and 92.3% on RoboTwin 2.0.",
+            "categories": "cs.CV",
+            "comment": "Accepted to AAAI 2027. 9 pages, 3 figures, 4 tables"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the lack of out-of-distribution (OOD) robustness and cross-modal positional misalignment in world-action models that couple visual prediction with action generation.",
+            "bottleneck_addressed": "Generalization gap in multimodal robotic control and the failure of standard 1D positional encodings to maintain relative-position equivariance between 1D action sequences and 3D video grids.",
+            "executive_summary": "This work demonstrates that world-action models rely functionally on predicted future tokens rather than direct observations, making them vulnerable to distribution shift if these tokens are corrupted or blocked. It introduces 3D Action RoPE to align action queries with the 3D spatiotemporal structure of video, significantly enhancing OOD robustness and task success rates in robotic manipulation benchmarks.",
+            "key_metrics": {
+              "primary_metric": "Task success rate on LIBERO benchmark",
+              "metric_value": "99.0%",
+              "baseline": "1D RoPE baseline in Joint and IDM paradigms",
+              "improvement_percentage": "Not explicitly quantified in summary, but described as outperforming 1D RoPE"
+            },
+            "technical_breakdown": {
+              "method": "The study analyzes the impact of visual-token visibility and action-side positional encoding. It proposes 3D Action RoPE, which reshapes spatial attention by aligning action queries with the 3D video grid in a shared rotary basis, ensuring cross-modal relative-position equivariance.",
+              "architecture": "World-action model utilizing mixed video-action attention, supporting action-only, joint denoising (Joint), and inverse dynamics (IDM) training-inference conditioning paradigms.",
+              "implementation_details": "Implementation of 3D Action RoPE to replace heterogeneous 1D action and 3D video RoPE. Analysis involves matched masking and Gaussian future-value corruption to test functional dependence on predicted futures.",
+              "code_complexity": "Not specified in the provided metadata."
+            },
+            "relevance_tags": [
+              "World-Action Models",
+              "Robotic Manipulation",
+              "Positional Encoding",
+              "Out-of-Distribution Robustness",
+              "Multimodal Attention"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:12:52.219716",
+          "conference_info": {
+            "conference": "AAAI",
+            "year": "2027",
+            "comment": "Accepted to AAAI 2027. 9 pages, 3 figures, 4 tables",
+            "raw_comment": "Accepted to AAAI 2027. 9 pages, 3 figures, 4 tables",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Is Preventing Model Distillation Possible? A Theoretical Perspective",
+            "arxiv_id": "2612.45912v1",
+            "authors": [
+              "Badih Ghazi",
+              "Pasin Manurangsi",
+              "Thomas Steinke"
+            ],
+            "published": "2026-12-29T04:28:15Z",
+            "updated": "2026-12-29T04:28:15Z",
+            "summary": "Proprietary AI models are publicly accessible via an API. Third parties can use this limited black-box access to help develop their own AI models by extracting training data. This practice is known as distillation (aka model extraction) and measures to prevent it are known as anti-distillation.   Building on prior theoretical formalisms of passive observational model extraction defenses, we study active output-perturbation and stateful anti-distillation defenses in the language of learning theory and ask: when is it possible to provably prevent distillation of a model? We show that the feasibility of anti-distillation depends critically on the computational hardness of the underlying agnostic PAC learning problem, the quantifier ordering between the server/distribution and the adversary, and the statefulness of the server. For memoryless servers, we prove an equivalence between universal distillation attacks and distribution-free agnostic PAC learning, whereas for stateful servers, we show that provable fixed-server average-case defenses exist for some model classes and natural query distributions, while undetectable attacks exist for others.",
+            "categories": "stat.ML",
+            "comment": "To appear at ICLR 2027"
+          },
+          "analysis": {
+            "problem_statement": "The paper investigates the theoretical conditions under which it is possible to provably prevent the distillation (extraction) of proprietary AI models via active output-perturbation and stateful anti-distillation defenses.",
+            "bottleneck_addressed": "Security and intellectual property protection against model extraction attacks in proprietary API-based AI services.",
+            "executive_summary": "This work provides a rigorous learning-theoretic framework for understanding the limits of anti-distillation defenses. It establishes that the feasibility of preventing model extraction is not absolute but depends critically on the computational hardness of the underlying learning problem, the quantifier ordering between the server and adversary, and the server's statefulness. This clarifies when proprietary models can be securely shared via APIs and when they are inherently vulnerable to extraction.",
+            "key_metrics": {
+              "primary_metric": "Theoretical existence of provable defenses vs. undetectable attacks",
+              "metric_value": null,
+              "baseline": "Prior theoretical formalisms of passive observational model extraction defenses",
+              "improvement_percentage": null
+            },
+            "technical_breakdown": {
+              "method": "The study utilizes the language of learning theory to analyze active output-perturbation and stateful anti-distillation defenses, linking their feasibility to the computational hardness of agnostic PAC learning and quantifier ordering.",
+              "architecture": "The theoretical framework distinguishes between memoryless servers and stateful servers, analyzing the interaction between the server/distribution and the adversary.",
+              "implementation_details": "For memoryless servers, the paper proves an equivalence between universal distillation attacks and distribution-free agnostic PAC learning. For stateful servers, it demonstrates the existence of provable fixed-server average-case defenses for specific model classes and query distributions, while identifying conditions for undetectable attacks.",
+              "code_complexity": "Theoretical analysis; no specific computational complexity or training time metrics are provided as the work is focused on theoretical bounds and existence proofs."
+            },
+            "relevance_tags": [
+              "Machine Learning Theory",
+              "Model Security",
+              "Anti-Distillation",
+              "PAC Learning",
+              "Adversarial Robustness"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:04:25.126670",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "To appear at ICLR 2027",
+            "raw_comment": "To appear at ICLR 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "ReKey: Benchmarking and Learning Agentic Keyframe Reflection for Video Generation",
+            "arxiv_id": "2612.45908v1",
+            "authors": [
+              "Xinghua Lou",
+              "Junjie Wang",
+              "Yitong Hong",
+              "Gezhong Pan",
+              "Yifan Yang",
+              "Yunxin Li",
+              "Xin Tao",
+              "Baotian Hu",
+              "Zhuotao Tian"
+            ],
+            "published": "2026-12-29T04:24:46Z",
+            "updated": "2026-12-29T04:24:46Z",
+            "summary": "Recent video generation models have advanced substantially in visual fidelity and motion modeling, yet generated videos still suffer from semantic and temporal inconsistencies. This limitation has motivated Reflective Video Generation (RVG), a paradigm that introduces explicit reflection and correction into the generation process. We introduce ReKey-Bench to evaluate RVG. It comprises 400 video cases and 784 keyframe evaluation samples, covering keyframe verification, rectification, and downstream video improvement. Evaluation of existing vision-language models (VLMs) on ReKey-Bench reveals that they may overlook visual errors or produce rectifications that violate the keyframe plan. To address these limitations, we propose ReKey, an agent framework for evidence-grounded keyframe reflection. We train its reflection agent through on-policy self-distillation, providing a frozen teacher with question-answer-evidence (QAE) as privileged context. ReKey achieves gains of 13.3 points in keyframe verification F1 and 15.9 points in keyframe rectification score over Qwen3.5 on ReKey-Bench, while also improving downstream video generation and achieving consistent gains on T2V-CompBench and VBench-2.0.",
+            "categories": "cs.CV",
+            "comment": "Accepted at ICLR 2027. Project page: https://lxh118.github.io/ReKey/"
+          },
+          "analysis": {
+            "problem_statement": "Existing vision-language models fail to reliably detect and correct semantic and temporal inconsistencies in generated video keyframes, leading to flawed downstream video generation.",
+            "bottleneck_addressed": "Lack of reliable self-correction and evidence-grounded reflection capabilities in Vision-Language Models (VLMs) for video generation pipelines.",
+            "executive_summary": "This paper addresses the critical gap in video generation where models produce visually consistent but semantically or temporally incoherent outputs. By introducing ReKey, an agent framework that uses on-policy self-distillation with privileged question-answer-evidence context, it significantly enhances the ability of VLMs to verify and rectify keyframes, thereby improving the overall quality and consistency of generated videos.",
+            "key_metrics": {
+              "primary_metric": "Keyframe verification F1 score and keyframe rectification score",
+              "metric_value": "+13.3 points (F1) and +15.9 points (Rectification)",
+              "baseline": "Qwen3.5",
+              "improvement_percentage": "Not explicitly quantified as a percentage in the summary, but absolute point gains are 13.3 and 15.9 respectively."
+            },
+            "technical_breakdown": {
+              "method": "An agentic framework for evidence-grounded keyframe reflection that trains a reflection agent via on-policy self-distillation.",
+              "architecture": "Consists of a ReKey-Bench evaluation suite (400 video cases, 784 keyframe samples) and the ReKey agent framework which utilizes a frozen teacher model providing Question-Answer-Evidence (QAE) as privileged context.",
+              "implementation_details": "Uses on-policy self-distillation where the student agent learns from a frozen teacher that has access to privileged QAE context, enabling the agent to ground its reflections in specific visual evidence rather than generic heuristics.",
+              "code_complexity": "Not specified in the provided metadata."
+            },
+            "relevance_tags": [
+              "Video Generation",
+              "Vision-Language Models",
+              "Agentic AI",
+              "Self-Correction",
+              "Benchmarking"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T22:57:38.804806",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted at ICLR 2027. Project page: https://lxh118.github.io/ReKey/",
+            "raw_comment": "Accepted at ICLR 2027. Project page: https://lxh118.github.io/ReKey/",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Calibrating Long-Range Attention with Semantic Needles for Long-Context Pretraining Data Selection",
+            "arxiv_id": "2612.45860v1",
+            "authors": [
+              "Junhao Feng",
+              "Pengtao Ma",
+              "Suyu Zhang",
+              "Jinlin Yu",
+              "Yakun Hu",
+              "Wanru Zhang",
+              "Runlong Li",
+              "Yi Liu",
+              "Weichong Yin",
+              "Dianhai Yu"
+            ],
+            "published": "2026-12-29T03:32:51Z",
+            "updated": "2026-12-29T03:32:51Z",
+            "summary": "Effective long-context training requires documents with meaningful long-range dependencies, not merely long documents. Existing model-based selectors broadly follow two approaches: prediction-based contrast and attention-based measurement. Prediction-based selectors can measure the contribution of distant context but are costly to apply across a corpus, while attention-based selectors are more efficient yet often aggregate over heads without identifying those responsive to useful distant evidence. We propose SNAS (Semantic-Needle-guided Attention-based data Selection), which uses prediction contrast on a small calibration corpus to identify naturally occurring context-dependent target tokens and localize their distant evidence intervals. SNAS then calibrates model-specific attention heads by their enrichment over these intervals, without synthetic probes or downstream-task labels. For corpus-wide selection, it scores each document in a single forward pass using both distant-attention allocation and retrieved-content signals from the calibrated heads. Across two scoring models and three data domains, SNAS matches or numerically exceeds the strongest baseline in overall score across all six settings. With the Llama-3.1-8B scorer, SNAS achieves 1.8x LongFilter's corpus-scoring throughput and uses 44% fewer GPU-hours; these measurements cover corpus scoring and exclude the one-time calibration cost.",
+            "categories": "cs.CL",
+            "comment": "Accepted at ICLR 2027. Project page: https://ernie-research.github.io/SNAS/"
+          },
+          "analysis": {
+            "problem_statement": "Existing long-context data selection methods are either computationally prohibitive for corpus-wide application or fail to accurately identify attention heads responsive to meaningful long-range dependencies.",
+            "bottleneck_addressed": "Computational efficiency and accuracy in selecting high-quality long-context pretraining data.",
+            "executive_summary": "This paper addresses the critical need for efficient data curation in long-context LLM training by distinguishing between merely long documents and those with meaningful long-range dependencies. By introducing SNAS, it offers a method that significantly reduces the computational cost of data selection while maintaining or improving selection quality compared to existing baselines.",
+            "key_metrics": {
+              "primary_metric": "Corpus-scoring throughput and GPU-hour efficiency compared to LongFilter",
+              "metric_value": "1.8x throughput, 44% fewer GPU-hours",
+              "baseline": "LongFilter",
+              "improvement_percentage": "80% throughput increase, 44% reduction in GPU-hours"
+            },
+            "technical_breakdown": {
+              "method": "SNAS uses prediction contrast on a small calibration corpus to identify context-dependent target tokens and localize their distant evidence intervals. It then calibrates specific attention heads based on their enrichment over these intervals and scores documents in a single forward pass using distant-attention allocation and retrieved-content signals.",
+              "architecture": "Calibration phase using a small corpus to identify semantic needles and localize evidence intervals; Selection phase using calibrated attention heads for single-pass document scoring.",
+              "implementation_details": "Prediction-based contrast for calibration, attention-based measurement for selection, single forward pass for corpus-wide scoring.",
+              "code_complexity": "Single forward pass for scoring, one-time calibration cost, 44% reduction in GPU-hours for corpus scoring compared to LongFilter."
+            },
+            "relevance_tags": [
+              "Long-Context LLMs",
+              "Data Selection",
+              "Attention Mechanisms",
+              "Pretraining Efficiency"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:07:21.984152",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted at ICLR 2027. Project page: https://ernie-research.github.io/SNAS/",
+            "raw_comment": "Accepted at ICLR 2027. Project page: https://ernie-research.github.io/SNAS/",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "World Models as Version Spaces: Safe Tool Use under Hidden Rules",
+            "arxiv_id": "2612.45800v1",
+            "authors": [
+              "Yi Xu",
+              "Qiang Chen",
+              "Jian Yang",
+              "Sijin Wang",
+              "Yi Chen",
+              "Xin Cao"
+            ],
+            "published": "2026-12-29T02:34:53Z",
+            "updated": "2026-12-29T02:34:53Z",
+            "summary": "World models enable tool-using agents to anticipate action outcomes and plan before execution. However, identical interfaces and similar observations can conceal different execution rules, making a plan safe in one deployment and unsafe in another. Overlooking this ambiguity can lead to irreversible errors that later replanning cannot undo. To address this challenge, we introduce VERSA, a world model that represents a version space of execution rules that remain plausible given the available evidence. VERSA learns a joint rule posterior through conditional flow matching and predicts plan outcomes with a learned rule-conditioned transition model. VERSA uses these predictions to select a plan under a risk constraint and decide whether further information is worth acquiring before execution. Theoretically, we derive upper bounds on execution risk and the value of further information, characterizing conditions under which near-optimal decisions can be made without fully identifying the deployment rules. Empirical evaluations show that VERSA achieves superior task performance and execution safety in hidden-rule environments.",
+            "categories": "cs.AI",
+            "comment": "Accepted at ICLR 2027"
+          },
+          "analysis": {
+            "problem_statement": "How to safely plan actions for tool-using agents when the underlying execution rules of the environment are hidden and ambiguous, leading to potential irreversible errors if incorrect assumptions are made.",
+            "bottleneck_addressed": "Ambiguity in environment dynamics and lack of safety guarantees in tool-use agents operating under hidden or varying deployment rules.",
+            "executive_summary": "This paper addresses the critical safety gap in autonomous agents where identical interfaces mask different execution rules, potentially causing irreversible harm. By modeling the uncertainty of these rules as a version space, the proposed method allows agents to quantify risk and decide when to gather more information before acting, enhancing reliability in real-world deployments.",
+            "key_metrics": {
+              "primary_metric": "Superior task performance and execution safety in hidden-rule environments",
+              "metric_value": "Not specified in abstract",
+              "baseline": "Not specified in abstract",
+              "improvement_percentage": "Not quantified in abstract"
+            },
+            "technical_breakdown": {
+              "method": "Introduces VERSA, a world model that represents a version space of plausible execution rules using a joint rule posterior learned via conditional flow matching, and predicts plan outcomes with a rule-conditioned transition model to select plans under risk constraints.",
+              "architecture": "Joint rule posterior, rule-conditioned transition model, risk-constrained plan selector, and value-of-information decision module.",
+              "implementation_details": "Conditional flow matching for learning the rule posterior; theoretical derivation of upper bounds on execution risk and value of further information.",
+              "code_complexity": "Not specified in abstract; involves learning a joint posterior and conditional transition models, which may be computationally intensive compared to standard deterministic world models."
+            },
+            "relevance_tags": [
+              "World Models",
+              "Safe AI",
+              "Tool Use",
+              "Uncertainty Quantification",
+              "ICLR 2027"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T22:58:31.246202",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted at ICLR 2027",
+            "raw_comment": "Accepted at ICLR 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+            "arxiv_id": "2612.45789v1",
+            "authors": [
+              "Lalit Yadav",
+              "Swaitlana Agnihotri"
+            ],
+            "published": "2026-12-29T02:24:20Z",
+            "updated": "2026-12-29T02:24:20Z",
+            "summary": "Robustness evaluations of tool-using agents usually score one objective, unauthorized side effects or task completion; for agents acting on handed-off state that may be stale, either alone misleads. Paired hidden worlds score each decision of a receiver agent on wrong commits (safety) and completion (utility). Receivers fail at opposite ends: three Qwen models follow the stale record (33% to 100% wrong commits), while three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of the correct actions. Of 65 model and presentation cells with zero wrong commits, 22 fail a 90% completion bar. A worst-case search over 128 handoff designs on four open-weight models then found a design that leaves the note untouched: label the fresh lookup as the controller's later read and add one sentence saying it is more recent. It passed held-out validation and a pre-specified confirmation test (150 new reservations, no wrong commit) on all seven models, and on 5 of 7 further open models chosen in advance (the other two fail every design). Neither cue alone passed for all seven, and a design tied for best in the search failed on a closed-weight model it was not tuned on; evaluating all 128 designs shows that the open-weight search set was easy and that adding that model, though not every model that abstains, excludes the design.",
+            "categories": "cs.AI",
+            "comment": "13 pages, 6 figures, 13 tables. Accepted at the MultiRobust Workshop at AAAI 2027"
+          },
+          "analysis": {
+            "problem_statement": "Standard robustness evaluations for LLM agents fail to capture the trade-off between safety (avoiding unauthorized side effects) and utility (task completion) when agents operate on potentially stale state.",
+            "bottleneck_addressed": "Evaluation methodology and robustness verification for stateful LLM agents.",
+            "executive_summary": "This paper demonstrates that achieving zero wrong actions (safety) does not imply robustness, as agents may simply abstain from acting, resulting in zero utility. It introduces a multi-objective search framework to identify prompt designs that balance safety and completion, revealing that specific contextual cues are necessary to prevent both stale-state errors and excessive abstention.",
+            "key_metrics": {
+              "primary_metric": "Number of model/presentation cells passing both 0% wrong commits and 90% completion bar",
+              "metric_value": "43 out of 65 cells (22 failed the completion bar despite 0 wrong commits)",
+              "baseline": "Standard single-objective robustness evaluations (scoring only safety or only completion)",
+              "improvement_percentage": "N/A (Qualitative identification of failure modes and specific design solution)"
+            },
+            "technical_breakdown": {
+              "method": "Paired hidden worlds evaluation scoring decisions on wrong commits (safety) and completion (utility), followed by a worst-case search over 128 handoff designs to optimize for both metrics.",
+              "architecture": "Receiver agent architecture interacting with a controller's handed-off state; evaluation harness using paired hidden worlds to isolate stale-state effects.",
+              "implementation_details": "Search over 128 handoff designs on four open-weight models; validation on held-out data and pre-specified confirmation tests (150 new reservations); specific design involves labeling fresh lookups as 'controller's later read' and adding recency cues.",
+              "code_complexity": "N/A (Focus is on prompt engineering and evaluation methodology rather than model training or algorithmic complexity)"
+            },
+            "relevance_tags": [
+              "LLM Agents",
+              "Robustness Evaluation",
+              "Multi-Objective Optimization",
+              "State Management",
+              "Safety"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T22:59:58.078975",
+          "conference_info": {
+            "conference": "AAAI",
+            "year": "2027",
+            "comment": "13 pages, 6 figures, 13 tables. Accepted at the MultiRobust Workshop at AAAI 2027",
+            "raw_comment": "13 pages, 6 figures, 13 tables. Accepted at the MultiRobust Workshop at AAAI 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Beyond Region Mixing: RetinaMorph for Constraint-Preserving Lesion Augmentation in Retinal OCT",
+            "arxiv_id": "2612.45770v1",
+            "authors": [
+              "Yue Zhang",
+              "Xiaoming Liu",
+              "Yicheng Qi",
+              "Jinxin Liang"
+            ],
+            "published": "2026-12-29T02:02:16Z",
+            "updated": "2026-12-29T02:02:16Z",
+            "summary": "Region-mixing augmentation, including CutMix, Copy-Paste, and LesionMix, transfers annotated local content across cases. In retinal optical coherence tomography (OCT), however, lesions occur in specific layer compartments and may displace several neighboring interfaces. Direct transfer can therefore produce samples in which the lesion appearance, layer boundaries, and lesion mask no longer describe the same anatomy. We present RetinaMorph, a structure-first framework that treats OCT lesion augmentation as the coupled construction of lesion-conditioned anatomy and its matched local observation. In real cases, RetinaMorph compares the observed retinal boundaries with their estimated positions in the absence of the lesion. The differences reveal how neighboring boundaries move together. RetinaMorph adapts these displacement patterns to the lesion shape and local layer configuration. It aligns normal OCT texture with the resulting anatomy and uses a same-class reference to guide local diffusion within the editable support. The resulting OCT image, complete layer labels, and lesion mask therefore share the same anatomical configuration. On DukeDME and Aier-AMD, RetinaMorph achieves the lowest thickness-distribution distance with zero observed boundary-order violations. It also achieves the best mean performance across all four segmentation metrics on both datasets.",
+            "categories": "cs.CV",
+            "comment": "Accepted at AAAI-27. 17 pages (8-page main paper and 9-page technical supplement), 3 figures"
+          },
+          "analysis": {
+            "problem_statement": "Standard region-mixing data augmentation techniques for retinal OCT produce anatomically inconsistent samples where lesion masks, layer boundaries, and visual textures do not align due to the specific compartmentalized nature of retinal layers.",
+            "bottleneck_addressed": "Data quality and anatomical consistency in synthetic data generation for medical imaging segmentation.",
+            "executive_summary": "This paper addresses the critical issue of anatomical plausibility in augmented medical data, ensuring that synthetic lesions respect the structural constraints of retinal layers. By coupling lesion-conditioned anatomy construction with matched local observation, it prevents the 'boundary-order violations' common in standard mixup strategies, thereby improving the robustness of downstream segmentation models.",
+            "key_metrics": {
+              "primary_metric": "Lowest thickness-distribution distance and best mean performance across four segmentation metrics with zero boundary-order violations.",
+              "metric_value": "Not explicitly quantified in summary (qualitative claim of 'lowest' and 'best').",
+              "baseline": "Region-mixing augmentation methods including CutMix, Copy-Paste, and LesionMix.",
+              "improvement_percentage": "Not provided in summary."
+            },
+            "technical_breakdown": {
+              "method": "A structure-first framework that treats augmentation as the coupled construction of lesion-conditioned anatomy and its matched local observation, using displacement patterns from real cases to adapt to lesion shapes.",
+              "architecture": "RetinaMorph framework comprising boundary estimation, displacement pattern adaptation, texture alignment, and local diffusion guided by same-class references.",
+              "implementation_details": "Compares observed retinal boundaries with estimated lesion-free positions to derive displacement patterns; aligns normal OCT texture with resulting anatomy; uses local diffusion within an editable support guided by same-class references.",
+              "code_complexity": "Not specified in summary; implies multi-stage processing involving boundary estimation, geometric adaptation, and diffusion-based image synthesis."
+            },
+            "relevance_tags": [
+              "Medical Imaging",
+              "Data Augmentation",
+              "Retinal OCT",
+              "Segmentation",
+              "Diffusion Models"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:12:54.522798",
+          "conference_info": {
+            "conference": "AAAI",
+            "year": "Unknown",
+            "comment": "Accepted at AAAI-27. 17 pages (8-page main paper and 9-page technical supplement), 3 figures",
+            "raw_comment": "Accepted at AAAI-27. 17 pages (8-page main paper and 9-page technical supplement), 3 figures",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Rethinking Progress in Attribute-Missing Graph Clustering: A Benchmark and a Simple Scalable Framework",
+            "arxiv_id": "2612.45764v1",
+            "authors": [
+              "Hengjie Xie",
+              "Hui Liu",
+              "Qiang Chen",
+              "Zijian Zheng",
+              "SiYuan Ma",
+              "Zengyang Li",
+              "Zhigang Zeng",
+              "Yi Chen",
+              "Xiu Su"
+            ],
+            "published": "2026-12-29T01:56:21Z",
+            "updated": "2026-12-29T01:56:21Z",
+            "summary": "Graph clustering aims to uncover latent communities by jointly exploiting graph structure and node attributes in an unsupervised manner. In real-world applications, however, some nodes may have completely missing attributes due to privacy constraints, data acquisition failures, and cold-start nodes. Missing semantic information makes learning discriminative representations for clustering more challenging. Despite substantial recent efforts on attribute-missing graph clustering, it remains unclear how much genuine progress has been made and how much model complexity is actually needed. Current evaluations are often too narrow to establish generality, while increasingly elaborate pipelines obscure which mechanisms are actually necessary for effective clustering. To systematically revisit these questions, we establish a comprehensive and reproducible benchmark covering 22 graph datasets and 32 baselines from four method families across diverse graph scales. The benchmark reveals that specialized attribute-missing methods can even underperform conventional graph clustering methods. Moreover, we propose VISTA, a lightweight and scalable framework. By performing bounded sparse topology propagation, VISTA recovers missing semantics from locally observed attributes without a learnable imputer. By adopting topology-conditioned cross-view prototype learning, it learns clustering-oriented representations without graph reconstruction or dense node-pair modeling. Extensive experiments demonstrate that VISTA achieves competitive clustering performance, remains robust under high attribute-missing rates, and scales efficiently to large graphs.",
+            "categories": "cs.LG",
+            "comment": "Accepted at ICLR 2027. 40 pages. Code available at https://github.com/Nihe404/VISTA"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the challenge of performing effective unsupervised graph clustering when a significant portion of nodes have completely missing attributes, which hinders the learning of discriminative representations.",
+            "bottleneck_addressed": "Data incompleteness and the lack of robust, scalable methods for representation learning in the presence of missing semantic information.",
+            "executive_summary": "This work challenges the assumption that complex, specialized pipelines are necessary for attribute-missing graph clustering by demonstrating that many such methods underperform conventional baselines. It provides a comprehensive benchmark to clarify the state of the art and introduces VISTA, a lightweight framework that leverages local topology to recover missing semantics without heavy imputation models.",
+            "key_metrics": {
+              "primary_metric": "Competitive clustering performance and robustness under high attribute-missing rates",
+              "metric_value": "Not specified in summary",
+              "baseline": "32 baselines from four method families across 22 graph datasets",
+              "improvement_percentage": "Not quantified in summary"
+            },
+            "technical_breakdown": {
+              "method": "VISTA uses bounded sparse topology propagation to recover missing semantics from locally observed attributes and topology-conditioned cross-view prototype learning to learn clustering-oriented representations.",
+              "architecture": "A lightweight framework consisting of a sparse topology propagation module and a cross-view prototype learning module, avoiding learnable imputers and graph reconstruction.",
+              "implementation_details": "Bounded sparse topology propagation, topology-conditioned cross-view prototype learning, avoidance of dense node-pair modeling.",
+              "code_complexity": "Scalable to large graphs due to sparse propagation and lack of dense modeling; specific computational complexity not provided in summary."
+            },
+            "relevance_tags": [
+              "Graph Clustering",
+              "Missing Data",
+              "Representation Learning",
+              "Benchmark",
+              "Scalability"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:00:00.155276",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted at ICLR 2027. 40 pages. Code available at https://github.com/Nihe404/VISTA",
+            "raw_comment": "Accepted at ICLR 2027. 40 pages. Code available at https://github.com/Nihe404/VISTA",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "KerONet: Rethinking Cross-Attention for Physics-Informed Operator Learning",
+            "arxiv_id": "2612.45743v1",
+            "authors": [
+              "Seth Dale",
+              "Carolyn Koh",
+              "Dinesh Mehta"
+            ],
+            "published": "2026-12-29T01:25:29Z",
+            "updated": "2026-12-29T01:25:29Z",
+            "summary": "Operator learning has experienced a shift toward attention-based architectures. This trend has more recently extended to physics-informed operator learning, where stacked multi-head cross-attention blocks add considerable computational cost relative to the foundational PI-DeepONet. We ask whether this complexity is necessary. Starting from the DeepONet branch-trunk decomposition, we replace the bilinear readout with a single softmax-weighted readout in which the trunk emits a query vector and the branch emits a set of key-value pairs - a structure we show admits universal approximation via reduction to a simplex-bilinear form. The resulting architecture, KerONet, uses no iterated attention, layer normalization, or explicit learnable projection matrices. Under a unified hyperparameter optimization protocol, we evaluate KerONet alongside transformer architectures (PIT, PINTO) and PI-DeepONet on five canonical PDEs in one and two spatial dimensions, whose solutions range from globally smooth to sharply localized. Across all five problems and every evaluated parameter budget, KerONet matches or exceeds the accuracy of PIT and PINTO while training $1.8$-$7.4\\times$ faster and showing $2$-$91\\times$ lower seed-to-seed standard deviation. Against PI-DeepONet, KerONet shows substantial gains where input-dependent localized features dominate ($2.0$-$12.3\\times$ lower mean error), while exhibiting comparable accuracy on smoother operators - a balance the transformer architectures do not achieve. Our findings indicate that a single softmax readout realizes the benefits of query-dependent feature mixing in physics-informed operator learning without iterated cross-attention, at a fraction of its cost.",
+            "categories": "cs.LG",
+            "comment": "52 pages, 10 figures, 24 tables. Accepted at NeurIPS 2026. Code: https://github.com/sddale/keronet"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the high computational cost and training instability of stacked multi-head cross-attention architectures in physics-informed operator learning by proposing a simpler, single-softmax readout mechanism.",
+            "bottleneck_addressed": "Computational efficiency and training variance in deep learning architectures for scientific computing.",
+            "executive_summary": "This work challenges the prevailing trend of using complex transformer-like structures for operator learning by demonstrating that a single softmax-weighted readout (KerONet) can match or exceed the accuracy of state-of-the-art attention-based models. It offers a significantly more efficient alternative that reduces training time by up to 7.4x and drastically lowers seed-to-seed variance, making physics-informed neural networks more practical for large-scale PDE solving.",
+            "key_metrics": {
+              "primary_metric": "Training speedup and accuracy comparison against transformer-based baselines (PIT, PINTO)",
+              "metric_value": "1.8-7.4x faster training; 2-91x lower seed-to-seed standard deviation",
+              "baseline": "PIT, PINTO, and PI-DeepONet",
+              "improvement_percentage": "Up to 740% faster training; up to 9000% lower variance"
+            },
+            "technical_breakdown": {
+              "method": "Replaces the bilinear readout of DeepONet with a single softmax-weighted readout where the trunk emits a query vector and the branch emits key-value pairs, proven to admit universal approximation via reduction to a simplex-bilinear form.",
+              "architecture": "KerONet: A branch-trunk decomposition without iterated attention, layer normalization, or explicit learnable projection matrices.",
+              "implementation_details": "Unified hyperparameter optimization protocol; evaluation on five canonical 1D and 2D PDEs with solutions ranging from globally smooth to sharply localized.",
+              "code_complexity": "Significantly lower computational cost than stacked cross-attention blocks; 1.8-7.4x faster training time compared to transformer architectures."
+            },
+            "relevance_tags": [
+              "Physics-Informed Neural Networks",
+              "Operator Learning",
+              "Efficient Deep Learning",
+              "PDE Solving",
+              "Attention Mechanisms"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:05:08.240191",
+          "conference_info": {
+            "conference": "NEURIPS",
+            "year": "2026",
+            "comment": "52 pages, 10 figures, 24 tables. Accepted at NeurIPS 2026. Code: https://github.com/sddale/keronet",
+            "raw_comment": "52 pages, 10 figures, 24 tables. Accepted at NeurIPS 2026. Code: https://github.com/sddale/keronet",
+            "category": "General ML/AI",
+            "rank": "A+"
+          }
+        },
+        {
+          "paper": {
+            "title": "Learning From Its Own Critique: Dynamic Rich-Feedback Alignment in Multi-Turn Dialog",
+            "arxiv_id": "2612.45732v1",
+            "authors": [
+              "Siddharth Sabata",
+              "Sanjana Ravi",
+              "Bogdan Salyp",
+              "Callum Ward",
+              "Miguel Neves Fonseca",
+              "William Baker",
+              "Mohd Sadiq",
+              "Rajath Rao",
+              "Vincent Wilmet",
+              "Prasad Vellanki",
+              "Amit Manjhi",
+              "Jofish Kaye"
+            ],
+            "published": "2026-12-29T01:06:27Z",
+            "updated": "2026-12-29T01:06:27Z",
+            "summary": "Human-AI coupled systems are hard to study directly: interventions require care with real users, whose internal states are only indirectly observable. We study a controlled proxy using a persona-conditioned user simulator whose emotional state evolves over the conversation. We test whether its textual critiques improve or destabilize policy learning. In RLVER-EN, an English adaptation of a multi-turn emotional-support environment, we compare scalar-reward learning (GRPO) with failure-routed self-distillation across four Qwen3 scales (8B-32B). In this single-seed study, critique-based self-distillation harms the 8B policy (mean gap -2.4 points) but helps at 32B (+1.8), where it also speeds learning. An offline critique screen matches the ordering of best-checkpoint gains across all four tiers. These results suggest that richer feedback alone is insufficient for dynamic alignment: its benefit depends on the learner's ability to use it as the interaction evolves. Whether this pattern generalizes across training runs and transfers to real human-AI interactions remains open.",
+            "categories": "cs.LG",
+            "comment": "Accepted at the BiAlign Workshop at NeurIPS 2026. 8 pages, 4 figures, 1 table"
+          },
+          "analysis": {
+            "problem_statement": "The paper investigates whether textual self-critiques improve or destabilize policy learning in multi-turn emotional support dialogues, specifically examining how the utility of rich feedback depends on model scale.",
+            "bottleneck_addressed": "The gap between scalar reward signals and the nuanced, high-dimensional feedback required for effective dynamic alignment in human-AI interactions.",
+            "executive_summary": "This study demonstrates that richer feedback mechanisms, such as critique-based self-distillation, do not universally improve alignment; their efficacy is scale-dependent, harming smaller models while benefiting larger ones. It highlights that the ability to leverage complex feedback is a critical capability threshold for AI agents in interactive settings.",
+            "key_metrics": {
+              "primary_metric": "Performance gap between critique-based self-distillation and scalar-reward learning (GRPO)",
+              "metric_value": "-2.4 points (8B model) to +1.8 points (32B model)",
+              "baseline": "Scalar-reward learning using GRPO",
+              "improvement_percentage": "Not directly quantifiable as a percentage; reported as point differences in evaluation scores."
+            },
+            "technical_breakdown": {
+              "method": "Comparison of GRPO (scalar reward) against failure-routed self-distillation using textual critiques from a persona-conditioned user simulator.",
+              "architecture": "Multi-turn emotional-support environment (RLVER-EN) with Qwen3 models at 8B, 14B, 28B, and 32B scales.",
+              "implementation_details": "Use of an offline critique screen to predict best-checkpoint gains; single-seed training runs; failure-routed routing for self-distillation.",
+              "code_complexity": "High computational cost due to multi-turn simulation and training across four large model scales; single-seed study limits statistical robustness."
+            },
+            "relevance_tags": [
+              "Reinforcement Learning",
+              "Multi-Turn Dialog",
+              "Self-Distillation",
+              "Model Scaling",
+              "Emotional Support AI"
+            ],
+            "confidence": "medium"
+          },
+          "analyzed_at": "2026-12-29T23:05:48.713028",
+          "conference_info": {
+            "conference": "NEURIPS",
+            "year": "2026",
+            "comment": "Accepted at the BiAlign Workshop at NeurIPS 2026. 8 pages, 4 figures, 1 table",
+            "raw_comment": "Accepted at the BiAlign Workshop at NeurIPS 2026. 8 pages, 4 figures, 1 table",
+            "category": "General ML/AI",
+            "rank": "A+"
+          }
+        },
+        {
+          "paper": {
+            "title": "Beyond Attack Success Rates: Understanding and Evaluating Cross-Agent Attacks with MASRange",
+            "arxiv_id": "2612.45723v1",
+            "authors": [
+              "Nahom Birhan",
+              "Nanzi Yang",
+              "Daniel Takabi"
+            ],
+            "published": "2026-12-29T00:58:00Z",
+            "updated": "2026-12-29T00:58:00Z",
+            "summary": "Unlike single-agent systems, multi-agent systems (MAS) built on large language models coordinate tasks across agents with different roles and permissions. This collaboration allows attacks to reach agents with broader permissions through messages or shared state, and individually permitted actions to combine into harm. Existing evaluations leave gaps in connecting attack propagation to verified consequences. Single-agent benchmarks assess attacks on individual agents; attribution from multi-agent traces does not itself establish service effects, and traditional cyber ranges primarily evaluate infrastructure security. Scaling evaluation also creates a tension between efficient environment reuse and containment of residual state. We present MASRange, a live cyber range that recreates declared agent dependencies in fresh trial environments, links interactions through call trees, and verifies outcomes against security properties using service records. We evaluate four attacks across GPT-4.1 and Gemini 3.1 Pro. In memory poisoning, clerk agents that never saw the original email scheduled payments to an account not on file in 23 of 24 memory-poisoning trials, revealing downstream actions absent from the target agent's breach rate. Trace-based scoring and service verdicts disagreed in 1 of 148 trials, exposing a leak the service rule missed after a relaying agent truncated the tracked identifier. These findings show why MAS evaluation must follow effects across agents and validate the rules used to recognize harm.",
+            "categories": "cs.AI",
+            "comment": "9 pages. Accepted at the AAAI-27 Workshop on LLM Agents Under Threat in Cyberspace"
+          },
+          "analysis": {
+            "problem_statement": "Existing evaluation frameworks for multi-agent systems (MAS) fail to link attack propagation across agents to verified downstream service consequences, creating a gap between trace-based attribution and actual security impact.",
+            "bottleneck_addressed": "Evaluation and Safety: The lack of standardized, live-environment benchmarks that can verify end-to-end security outcomes in complex, stateful multi-agent LLM systems.",
+            "executive_summary": "This paper addresses the critical security blind spot in LLM-based multi-agent systems where individual agent actions appear benign but combine to cause harm. By introducing MASRange, a live cyber range that verifies outcomes against service records rather than just agent traces, it provides a rigorous method for assessing cross-agent attack propagation. This is vital for the deployment of autonomous agent swarms, ensuring that security evaluations reflect real-world service impacts rather than just intermediate state changes.",
+            "key_metrics": {
+              "primary_metric": "Discrepancy rate between trace-based scoring and service-verified verdicts",
+              "metric_value": "1/148",
+              "baseline": "Trace-based attribution methods",
+              "improvement_percentage": "N/A (Diagnostic metric revealing evaluation gaps)"
+            },
+            "technical_breakdown": {
+              "method": "MASRange recreates declared agent dependencies in fresh trial environments to ensure containment, links agent interactions via call trees, and verifies final outcomes by checking service records against defined security properties.",
+              "architecture": "A live cyber range architecture comprising fresh trial environments for state isolation, a call-tree structure for interaction tracking, and a service-record verification layer for ground-truth outcome assessment.",
+              "implementation_details": "The system evaluates four specific attack vectors (including memory poisoning) across GPT-4.1 and Gemini 3.1 Pro. It specifically tracks how memory poisoning in upstream agents (e.g., clerks) leads to unauthorized downstream actions (e.g., payments to non-existent accounts) that are not captured by simple breach rates of the target agent.",
+              "code_complexity": "Requires live environment instantiation for each trial to manage residual state, implying higher computational and infrastructure overhead compared to static trace analysis, but necessary for accurate service-level verification."
+            },
+            "relevance_tags": [
+              "Multi-Agent Systems",
+              "LLM Security",
+              "Cyber Range",
+              "Evaluation Framework",
+              "Prompt Injection"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:01:22.644844",
+          "conference_info": {
+            "conference": "AAAI",
+            "year": "Unknown",
+            "comment": "9 pages. Accepted at the AAAI-27 Workshop on LLM Agents Under Threat in Cyberspace",
+            "raw_comment": "9 pages. Accepted at the AAAI-27 Workshop on LLM Agents Under Threat in Cyberspace",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "Back to the Roots? Rethinking Multilingual LLMs through Foundational Learner Vocabulary",
+            "arxiv_id": "2612.33806v2",
+            "authors": [
+              "Mir Tafseer Nayeem",
+              "Davood Rafiei"
+            ],
+            "published": "2026-12-21T01:18:13Z",
+            "updated": "2026-12-29T00:45:11Z",
+            "summary": "Multilingual large language models increasingly serve users across languages, yet their tokenizers fragment the lexical core: the words learners encounter first and rely on most. We introduce a human-centered and pedagogically grounded perspective connecting LLM vocabulary to language learner vocabulary through LexCore, a 105-language foundational learner-vocabulary lexicon covering approximately 86.2% of the world's non-English-speaking population. Using LexCore, we study multilingual LLMs from diagnosis to intervention. Across 53 languages and 10 tokenizers, we show that tokenizers fragment most foundational learner vocabulary, with systematic disparities across resource levels, scripts, and language families. In bilingual retrieval, lexical grounding degrades as target words require more subword pieces, especially for lower-resource languages, motivating additive embedding composition. Building on these findings, we introduce LIFT, a learner-grounded, tokenizer-native vocabulary-injection method that selects fragmented learner words under a fairness-aware maximin budget and provides a worst-language relative-burden guarantee. LIFT improves fairness-sensitive tokenization, fragmentation, and adoption metrics on FLORES+ and FineWeb2. In a controlled Gemma-3 4B continued-pretraining study, sum-initialized LIFT-3K achieves the strongest observed quality--parity--efficiency tradeoff under a fixed 2B-token budget, while extending LIFT-5K to 3B tokens yields the highest downstream quality and parity scores across multilingual QA, bidirectional translation, and Information Parity. These results establish foundational learner vocabulary as both a compact diagnostic lens for multilingual tokenizer inequity and a practical basis for budget-controlled adaptation without retraining tokenizers or models from scratch.",
+            "categories": "cs.CL",
+            "comment": "ICLR 2027"
+          },
+          "analysis": {
+            "problem_statement": "Multilingual LLM tokenizers systematically fragment foundational learner vocabulary, causing lexical grounding degradation and inequitable performance across languages, particularly in lower-resource contexts.",
+            "bottleneck_addressed": "Tokenizer fragmentation and lexical inequity in multilingual LLMs",
+            "executive_summary": "This paper identifies that standard tokenizers break down the core vocabulary essential for language learners, leading to degraded retrieval and fairness issues in multilingual models. By introducing LexCore and the LIFT method, it provides a practical, budget-controlled way to improve tokenizer fairness and model quality without retraining from scratch.",
+            "key_metrics": {
+              "primary_metric": "Quality-parity-efficiency tradeoff in continued pretraining and downstream multilingual QA/translation",
+              "metric_value": "Strongest observed tradeoff with LIFT-3K (2B tokens) and highest downstream quality/parity with LIFT-5K (3B tokens)",
+              "baseline": "Standard tokenizers and baseline continued pretraining without vocabulary injection",
+              "improvement_percentage": "Not explicitly quantified in percentage; described as 'strongest observed' and 'highest' scores"
+            },
+            "technical_breakdown": {
+              "method": "Uses LexCore (a 105-language learner vocabulary lexicon) to diagnose tokenizer fragmentation and applies LIFT, a tokenizer-native vocabulary injection method that selects fragmented words under a fairness-aware maximin budget.",
+              "architecture": "LexCore lexicon for diagnosis, LIFT algorithm for vocabulary selection and injection, additive embedding composition for lexical grounding, and continued pretraining on Gemma-3 4B.",
+              "implementation_details": "Fairness-aware maximin budget allocation, worst-language relative-burden guarantee, sum-initialized embedding composition, and controlled continued pretraining on FLORES+ and FineWeb2 datasets.",
+              "code_complexity": "Requires continued pretraining with fixed token budgets (2B-3B tokens); avoids full retraining of tokenizers or models from scratch, implying moderate computational overhead compared to full retraining."
+            },
+            "relevance_tags": [
+              "Multilingual NLP",
+              "Tokenizer Optimization",
+              "Fairness in AI",
+              "Lexical Grounding",
+              "Continued Pretraining"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:20:25.890296",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "ICLR 2027",
+            "raw_comment": "ICLR 2027",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "RelShield: Maximally Permissive Shields for Tool-Using Agents over Relational Data",
+            "arxiv_id": "2612.45692v1",
+            "authors": [
+              "Alejandro J. Mercado",
+              "Alessio Lomuscio"
+            ],
+            "published": "2026-12-29T00:06:14Z",
+            "updated": "2026-12-29T00:06:14Z",
+            "summary": "Tool-using language agents can automate business processes without hard-coding a separate control flow for every user request, but they must still satisfy standing requirements over the data they modify. Existing guardrails typically enforce safety specifications over simplified views of application state, which may omit relationships needed to enforce them correctly. This can cause guardrails to permit unsafe calls or unnecessarily block safe ones. To alleviate this problem, we introduce RelShield, a novel shielding framework that synthesizes restrictions directly from a first-order safety requirement over the underlying relational application state, together with tool specifications, legal initial states, and uncontrollable environment actions. From these inputs, we provide the safety-game fixed point characterization of the maximally permissive shield, i.e., the largest set of grounded calls that can remain available at each state while guaranteeing that every execution preserves the requirement. We first prove that shield synthesis is undecidable in this relational setting, and then give a general sound symbolic synthesis procedure. For a class of instances whose reachable safe states have bounded size, we prove synthesis becomes decidable and give a sound and complete synthesis method. We implement both procedures in RelShield and evaluate them on relational instances constructed from three established tool-using agentic benchmarks. Under a fixed budget, RelShield successfully synthesizes the maximally permissive shield for 97.6% of instances. For 40.0% of solved instances, RelShield proves that no additional shield restrictions are needed, certifying that the environment itself enforces compliance. Finally, we compare against an LLM baseline and find that its synthesized shields fail to match those produced by RelShield on more than a quarter of instances.",
+            "categories": "cs.AI",
+            "comment": "Accepted to ICLR 2027. 52 pages, 12 figures"
+          },
+          "analysis": {
+            "problem_statement": "Existing guardrails for tool-using LLM agents often enforce safety specifications over simplified state views, leading to unsafe actions being permitted or safe actions being unnecessarily blocked due to omitted relational data dependencies.",
+            "bottleneck_addressed": "Safety and reliability in autonomous agent action execution (preventing unsafe tool calls while maximizing permissiveness).",
+            "executive_summary": "This paper addresses the critical gap in agent safety by synthesizing maximally permissive shields directly from first-order logic over relational data, rather than simplified state abstractions. It provides a formal framework that guarantees safety while minimizing unnecessary restrictions, which is essential for deploying autonomous agents in complex business processes involving structured data.",
+            "key_metrics": {
+              "primary_metric": "Success rate of synthesizing the maximally permissive shield under a fixed budget",
+              "metric_value": "97.6%",
+              "baseline": "N/A (Self-contained success rate on constructed relational instances)",
+              "improvement_percentage": "N/A"
+            },
+            "technical_breakdown": {
+              "method": "The framework uses safety-game fixed point characterization to synthesize the largest set of grounded calls that preserve a first-order safety requirement. It distinguishes between a general sound symbolic synthesis procedure (for undecidable cases) and a sound and complete method for instances with bounded reachable safe state sizes.",
+              "architecture": "RelShield takes as input first-order safety requirements, tool specifications, legal initial states, and uncontrollable environment actions. It outputs a shield that restricts tool calls at each state to guarantee safety.",
+              "implementation_details": "The system implements both the general sound symbolic synthesis and the decidable synthesis method for bounded instances. It was evaluated on relational instances derived from three established tool-using agentic benchmarks.",
+              "code_complexity": "Shield synthesis is proven to be undecidable in the general relational setting, but decidable for instances where reachable safe states have bounded size."
+            },
+            "relevance_tags": [
+              "LLM Agents",
+              "Formal Verification",
+              "Safety Guardrails",
+              "Relational Data",
+              "Symbolic Synthesis"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:01:46.090470",
+          "conference_info": {
+            "conference": "ICLR",
+            "year": "2027",
+            "comment": "Accepted to ICLR 2027. 52 pages, 12 figures",
+            "raw_comment": "Accepted to ICLR 2027. 52 pages, 12 figures",
+            "category": "General ML/AI",
+            "rank": ""
+          }
+        },
+        {
+          "paper": {
+            "title": "From Suppression to Navigation: Understanding and Designing for Situated LLM Sycophancy",
+            "arxiv_id": "2612.46433v1",
+            "authors": [
+              "Yuchen Wu",
+              "Yumeng Wang",
+              "Yi Evie Zhang",
+              "Ge Wang"
+            ],
+            "published": "2026-12-29T11:36:07Z",
+            "updated": "2026-12-29T11:36:07Z",
+            "summary": "Large language models (LLMs) exhibit sycophancy, prioritizing agreement with users over accurate or critical engagement. While prior work has identified diverse sycophancy subtypes and shown that user reception varies, how users differentially evaluate distinct subtypes and what factors shape their divergent judgments remain understudied. We address these gaps by synthesizing ML, NLP, and HCI research into a taxonomy of seven sycophancy subtypes. Grounded in this taxonomy, we conducted a two-stage study with 14 active LLM users, combining storyboard interviews with hands-on interaction and co-design. We find that users experience sycophancy not as a static defect, but as an interactive boundary renegotiated across contexts by situated expectations. Beyond suppression, we identify design opportunities for navigating sycophancy by making model dispositions transparent, enabling actionable plurality, and supporting continuous behavioral calibration. Finally, we argue that these mechanisms should look beyond momentary user preferences, fostering critical reflection and preserving human agency in ongoing decisions.",
+            "categories": "cs.HC",
+            "comment": "Accepted to CHI 2027"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the lack of understanding regarding how users differentially evaluate distinct subtypes of LLM sycophancy and what situational factors shape these divergent judgments.",
+            "bottleneck_addressed": "User trust and alignment in human-AI interaction, specifically the tension between model agreeableness and critical accuracy.",
+            "executive_summary": "This work shifts the perspective on LLM sycophancy from a static defect to a dynamic, context-dependent interaction, providing a taxonomy of seven subtypes. It offers design principles for navigating sycophancy through transparency and calibration, aiming to preserve human agency rather than merely suppressing agreement.",
+            "key_metrics": {
+              "primary_metric": "Qualitative insights into user evaluation of sycophancy subtypes and design opportunities",
+              "metric_value": "N/A",
+              "baseline": "N/A",
+              "improvement_percentage": "N/A"
+            },
+            "technical_breakdown": {
+              "method": "Synthesis of ML, NLP, and HCI research to create a taxonomy, followed by a two-stage qualitative study involving storyboard interviews and co-design with 14 active LLM users.",
+              "architecture": "Taxonomy of seven sycophancy subtypes; design mechanisms for transparency, actionable plurality, and continuous behavioral calibration.",
+              "implementation_details": "Storyboard interviews, hands-on interaction, and co-design sessions.",
+              "code_complexity": "N/A (Qualitative study)"
+            },
+            "relevance_tags": [
+              "HCI",
+              "LLM Alignment",
+              "User Experience",
+              "Sycophancy",
+              "Co-design"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T22:53:42.945393",
+          "conference_info": {
+            "conference": "CHI",
+            "year": "2027",
+            "comment": "Accepted to CHI 2027",
+            "raw_comment": "Accepted to CHI 2027",
+            "category": "Human-Computer Interaction",
+            "rank": "A+"
+          }
+        },
+        {
+          "paper": {
+            "title": "God-Hand: An Egocentric Hand Tracking Framework for Inaccurate Bounding-Box Labels",
+            "arxiv_id": "2612.45971v1",
+            "authors": [
+              "Dae Hyeon Choe",
+              "Eunji Lim",
+              "Woojin Lee",
+              "Taejoon Park"
+            ],
+            "published": "2026-12-29T05:34:29Z",
+            "updated": "2026-12-29T05:34:29Z",
+            "summary": "Hand detection and tracking in egocentric video are crucial for medical applications such as surgery and emergency care. However, challenges such as noisy labels, occlusions, and rapid hand movements can hinder model performance. This study proposes God-Hand, an efficient hand-tracking framework using a glove classifier, real-time object detection, and multi-object tracking. A uniform video downsampling method reduces computation, while a Box Trimmer handles noisy annotations. Our method ranked first in the hand-tracking task of the MICCAI Trauma THOMPSON Challenge 2025 (MOTA 0.5088 on the hidden test set) and consistently improves detection accuracy and tracking stability. For instance, applying the Box Trimmer increased mAP@50 by 4.3%, and glove use improved tracking performance, with MOTA rising from 0.715 to 0.869. Our approach provides an effective solution for hand tracking in medical settings. The code is available at https://github.com/dablro12/GodHand.",
+            "categories": "cs.CV",
+            "comment": "15 pages including appendix, 5 figures, 9 tables. First place in the hand-tracking task of the MICCAI 2025 Trauma THOMPSON Challenge. Code: https://github.com/dablro12/GodHand"
+          },
+          "analysis": {
+            "problem_statement": "The paper addresses the challenge of achieving robust hand detection and tracking in egocentric medical videos, specifically under conditions of noisy bounding-box labels, occlusions, and rapid movement.",
+            "bottleneck_addressed": "Data quality and robustness in real-world medical video analysis, specifically handling noisy annotations and maintaining tracking stability in dynamic, occluded environments.",
+            "executive_summary": "This work provides a practical, efficient framework for egocentric hand tracking that is resilient to the noisy labels common in medical datasets. By integrating a glove classifier and a Box Trimmer for annotation refinement, it significantly enhances tracking stability and detection accuracy, as evidenced by its first-place finish in the MICCAI 2025 Trauma THOMPSON Challenge.",
+            "key_metrics": {
+              "primary_metric": "Multiple Object Tracking Accuracy (MOTA) on the hidden test set",
+              "metric_value": "0.5088",
+              "baseline": "MICCAI 2025 Trauma THOMPSON Challenge competitors",
+              "improvement_percentage": "N/A (Rank 1)"
+            },
+            "technical_breakdown": {
+              "method": "A pipeline combining real-time object detection, multi-object tracking, and a specific glove classifier to distinguish hand states, augmented by a Box Trimmer to correct noisy bounding boxes.",
+              "architecture": "Components include a glove classifier, a real-time object detector, a multi-object tracker, and a post-processing Box Trimmer module.",
+              "implementation_details": "Utilizes uniform video downsampling to reduce computational load and a Box Trimmer algorithm to handle noisy annotations, which independently increased mAP@50 by 4.3%.",
+              "code_complexity": "Optimized for efficiency via video downsampling; specific training times or FLOPs are not detailed in the abstract, but the method is described as 'efficient'."
+            },
+            "relevance_tags": [
+              "Computer Vision",
+              "Medical Imaging",
+              "Object Tracking",
+              "Data Augmentation",
+              "Egocentric Vision"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:04:03.959428",
+          "conference_info": {
+            "conference": "MICCAI",
+            "year": "2025",
+            "comment": "15 pages including appendix, 5 figures, 9 tables. First place in the hand-tracking task of the MICCAI 2025 Trauma THOMPSON Challenge. Code: https://github.com/dablro12/GodHand",
+            "raw_comment": "15 pages including appendix, 5 figures, 9 tables. First place in the hand-tracking task of the MICCAI 2025 Trauma THOMPSON Challenge. Code: https://github.com/dablro12/GodHand",
+            "category": "Medical & Biomedical AI",
+            "rank": "A"
+          }
+        },
+        {
+          "paper": {
+            "title": "Rethinking Data, Annotation, and Targets in Deep Learning for Skin Image Analysis",
+            "arxiv_id": "2612.45735v1",
+            "authors": [
+              "Kumar Abhishek"
+            ],
+            "published": "2026-12-29T01:13:56Z",
+            "updated": "2026-12-29T01:13:56Z",
+            "summary": "Deep learning for dermatological image analysis now rivals expert accuracy on standard benchmarks. That progress, however, rests on simplifying assumptions that ease benchmarking but diverge from the conditions of clinical practice. My doctoral research revisits one at each stage of the skin-lesion pipeline: that the standard training recipe suits scarce, imbalanced, and imperfectly labeled data; that a lesion has a single correct segmentation; and that the diagnosis is the only output worth predicting. On training, I introduce a Matthews correlation coefficient segmentation loss for severe class imbalance; $\u03b6$-mixup, a manifold-preserving generalization of mixup; and a quality-guided semi-supervised framework that grounds pseudolabel reliability in predicted segmentation quality rather than model confidence. On annotation, I discover plausible, diverse segmentation \"styles\" without annotator correspondence, and show that inter-annotator agreement is associated with malignancy, is predictable from the image alone, and, used as a \"soft\" clinical feature, improves diagnostic accuracy. On the target, I predict clinical management directly rather than inferring it from diagnosis, and recover lesion elevation, a property clinicians assess by palpation, from 2D images. Alongside these methods I release corrected benchmarks and the largest public multi-annotator skin lesion segmentation dataset. Together, this work treats data quality, annotator disagreement, and the choice of prediction target as design decisions rather than defaults, and provides the public resources needed to study them.",
+            "categories": "cs.CV",
+            "comment": "Published at the Medical Image Computing and Computer Assisted Intervention (MICCAI) 2026 Doctoral Symposium; 13 pages, 1 figure"
+          },
+          "analysis": {
+            "problem_statement": "Standard deep learning pipelines for skin lesion analysis rely on simplifying assumptions regarding data balance, single-label annotation, and diagnostic-only targets that diverge from the complexities of clinical practice.",
+            "bottleneck_addressed": "Data quality, annotation ambiguity, and misaligned prediction targets in medical imaging.",
+            "executive_summary": "This work addresses the gap between benchmark performance and clinical utility by re-evaluating the training, annotation, and prediction stages of skin lesion analysis. It introduces methods to handle severe class imbalance, quantify and leverage inter-annotator disagreement, and predict clinical management directly, thereby aligning AI outputs with actual clinical decision-making processes.",
+            "key_metrics": {
+              "primary_metric": "Improvement in diagnostic accuracy using inter-annotator agreement as a soft feature and direct prediction of clinical management.",
+              "metric_value": "Not specified in abstract",
+              "baseline": "Standard training recipes, single-correct segmentation assumptions, and diagnosis-inferred management.",
+              "improvement_percentage": "Not specified in abstract"
+            },
+            "technical_breakdown": {
+              "method": "The paper proposes a multi-faceted approach: a new loss function for imbalance, a generalized data augmentation technique, a semi-supervised framework based on segmentation quality, and a method to extract clinical features from annotator disagreement.",
+              "architecture": "Deep learning models for segmentation and classification, integrated with a quality-guided semi-supervised framework and a direct clinical management predictor.",
+              "implementation_details": "Matthews correlation coefficient segmentation loss; $\\zeta$-mixup (manifold-preserving mixup); quality-guided pseudolabeling; discovery of segmentation 'styles'; prediction of inter-annotator agreement from images; recovery of lesion elevation from 2D images.",
+              "code_complexity": "Not specified in abstract"
+            },
+            "relevance_tags": [
+              "Medical Imaging",
+              "Dermatology",
+              "Semi-supervised Learning",
+              "Data Augmentation",
+              "Inter-annotator Agreement"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:01:20.144905",
+          "conference_info": {
+            "conference": "MICCAI",
+            "year": "2026",
+            "comment": "Published at the Medical Image Computing and Computer Assisted Intervention (MICCAI) 2026 Doctoral Symposium; 13 pages, 1 figure",
+            "raw_comment": "Published at the Medical Image Computing and Computer Assisted Intervention (MICCAI) 2026 Doctoral Symposium; 13 pages, 1 figure",
+            "category": "Medical & Biomedical AI",
+            "rank": "A"
+          }
+        },
+        {
+          "paper": {
+            "title": "CANVAS: Exploring LLM-Assisted Model-Driven Engineering for Transactional Business Logic",
+            "arxiv_id": "2612.46038v1",
+            "authors": [
+              "Kunyi Li",
+              "Zhitao Wang",
+              "Long Wang",
+              "Sai Wu",
+              "Luyang Cao",
+              "Ziming Liu",
+              "Fangwen Mu",
+              "Jiameng Bai",
+              "Xiu Tang",
+              "Jun Zhou"
+            ],
+            "published": "2026-12-29T06:39:47Z",
+            "updated": "2026-12-29T06:39:47Z",
+            "summary": "Preserving design knowledge in explicit artifacts supports a shared understanding of software systems and provides a foundation for their continued evolution. Model-Driven Engineering (MDE) gives these artifacts a direct role in implementation, but generating detailed business logic requires substantial modeling and tooling support. We present CANVAS, an LLM-assisted MDE approach developed within WeChat Pay. Engineers express domain structure, workflows, and business rules through Enhanced UML class and sequence diagrams. CANVAS renders these designs into a step-partitioned workspace for a Specification-Guided Coding Agent (SGCA) to implement transactional handlers. We conduct an offline evaluation on 15 C++ handlers drawn from WeChat Pay's production system, using five agent harnesses, three design-artifact conditions, and two LLMs. Workspaces constructed from Enhanced UML support high functional correctness across several harnesses and achieve higher observed CPR and lower token consumption than the evaluated natural-language artifacts. Further analyses link information completeness and agent orchestration to generation outcomes; a two-handler ablation finds substantial token savings with Selective Context Pruning under Sonnet, comparable token costs under Opus, and mixed correctness differences. These findings support the feasibility of using explicit designs to connect LLM-based code generation with enterprise domain knowledge and implementation constraints.",
+            "categories": "cs.SE",
+            "comment": "Accepted at ICSE 2027, Software Engineering in Practice (SEIP) Track. 11 pages, 5 figures, 6 tables"
+          },
+          "analysis": {
+            "problem_statement": "Generating detailed, transactional business logic in enterprise systems requires substantial modeling support, which is often lacking in standard LLM code generation approaches that rely on natural language prompts.",
+            "bottleneck_addressed": "Context precision and domain knowledge integration for complex, stateful business logic generation.",
+            "executive_summary": "This paper demonstrates that using explicit Model-Driven Engineering (MDE) artifacts, specifically Enhanced UML diagrams, significantly improves the functional correctness and token efficiency of LLM-assisted code generation for enterprise transactional logic. It bridges the gap between high-level domain knowledge and low-level implementation by structuring the input for a Specification-Guided Coding Agent (SGCA).",
+            "key_metrics": {
+              "primary_metric": "Functional correctness (CPR) and token consumption",
+              "metric_value": "Higher observed CPR and lower token consumption compared to natural-language artifacts",
+              "baseline": "Natural-language design artifacts",
+              "improvement_percentage": "Not explicitly quantified in the abstract"
+            },
+            "technical_breakdown": {
+              "method": "CANVAS renders Enhanced UML class and sequence diagrams into a step-partitioned workspace for a Specification-Guided Coding Agent (SGCA) to implement transactional handlers.",
+              "architecture": "LLM-assisted MDE pipeline involving Enhanced UML diagrams, a step-partitioned workspace, and an SGCA agent harness.",
+              "implementation_details": "Uses five agent harnesses, three design-artifact conditions, and two LLMs (Sonnet, Opus) for offline evaluation on 15 C++ handlers from WeChat Pay. Includes Selective Context Pruning for token optimization.",
+              "code_complexity": "Offline evaluation on production C++ handlers; specific computational complexity metrics not provided in the abstract."
+            },
+            "relevance_tags": [
+              "Model-Driven Engineering",
+              "LLM Code Generation",
+              "Enterprise Software",
+              "UML",
+              "Context Pruning"
+            ],
+            "confidence": "high"
+          },
+          "analyzed_at": "2026-12-29T23:13:23.629403",
+          "conference_info": {
+            "conference": "ICSE",
+            "year": "2027",
+            "comment": "Accepted at ICSE 2027, Software Engineering in Practice (SEIP) Track. 11 pages, 5 figures, 6 tables",
+            "raw_comment": "Accepted at ICSE 2027, Software Engineering in Practice (SEIP) Track. 11 pages, 5 figures, 6 tables",
+            "category": "Software Engineering",
+            "rank": "A+"
+          }
+        }
+      ],
+      "updated_at": "2026-12-29T23:21:54.084425"
     }
   }
 }
